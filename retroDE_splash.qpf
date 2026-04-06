@@ -1,0 +1,6 @@
+QUARTUS_VERSION = "25.3"
+DATE = "18:00:00  April 05, 2026"
+
+# Revisions
+
+PROJECT_REVISION = "retroDE_splash"

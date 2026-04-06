@@ -1,0 +1,29 @@
+# Quartus build artifacts
+db/
+incremental_db/
+dni/
+qdb/
+tmp-clearbox/
+output_files/*.sof
+output_files/*.rbf
+output_files/*.jic
+output_files/*.pof
+output_files/*.map.*
+output_files/*.fit.*
+output_files/*.asm.*
+output_files/*.sta.*
+output_files/*.pow.*
+output_files/*.done
+output_files/*.pin
+output_files/*.summary
+output_files/*.smsg
+output_files/*.qmsgdb
+output_files/*.rdb
+serv_req_info.txt
+
+# Quartus workspace/session
+*.qws
+*.qpta
+
+# Compiled test binaries
+splash_test
