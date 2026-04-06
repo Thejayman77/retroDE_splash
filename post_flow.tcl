@@ -11,7 +11,7 @@ if {$module_name != "quartus_asm" && $module_name != "compile"} {
 
 set sof_file "output_files/${rev_name}.sof"
 set hps_sof_file "output_files/${rev_name}_hps.sof"
-set hps_hex "../retroDE/software/u-boot/spl/u-boot-spl-dtb.hex"
+set hps_hex "software/u-boot/spl/u-boot-spl-dtb.hex"
 
 if {![file exists $sof_file]} {
     post_message -type warning "SOF file not found: $sof_file"

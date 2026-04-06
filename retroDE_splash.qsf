@@ -362,41 +362,39 @@ set_global_assignment -name ON_CHIP_BITSTREAM_DECOMPRESSION OFF
 set_global_assignment -name SYSTEMVERILOG_FILE retroDE_splash.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/splash_hps_bridge.sv
 
-# Shared platform RTL (from RetroDE framework)
-set_global_assignment -name SYSTEMVERILOG_FILE ../retroDE_ao486/rtl/shared/osd_overlay.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../retroDE_ao486/rtl/shared/osd_font_rom.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../retroDE_ao486/rtl/shared/osd_menu_fsm.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../retroDE_ao486/rtl/shared/video_timing.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../retroDE_ao486/rtl/shared/i2s_tx.sv
-set_global_assignment -name VERILOG_FILE ../retroDE_ao486/rtl/shared/I2C_HDMI_Config.v
-set_global_assignment -name VERILOG_FILE ../retroDE_ao486/rtl/shared/I2C_Controller.v
-set_global_assignment -name MIF_FILE ../retroDE_ao486/rtl/shared/cp437_8x8.mem
-set_global_assignment -name VERILOG_FILE ../retroDE/custom_ip/debounce/debounce.v
-
-# ao486's glitchless_clkmux helper (used for vid_clk 1080p/720p switching)
-set_global_assignment -name SYSTEMVERILOG_FILE ../retroDE_ao486/rtl/ao486/glitchless_clkmux.sv
+# Platform shared RTL (canonical copies, owned by this project)
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/osd_overlay.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/osd_font_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/osd_menu_fsm.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/video_timing.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/i2s_tx.sv
+set_global_assignment -name VERILOG_FILE rtl/platform/I2C_HDMI_Config.v
+set_global_assignment -name VERILOG_FILE rtl/platform/I2C_Controller.v
+set_global_assignment -name MIF_FILE rtl/platform/cp437_8x8.mem
+set_global_assignment -name VERILOG_FILE rtl/platform/debounce.v
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/glitchless_clkmux.sv
 
 #============================================================
-# IP / Platform Designer (shared from ../retroDE/)
+# Platform Designer / Qsys (local copies, owned by this project)
 #============================================================
-set_global_assignment -name IP_FILE ../retroDE_ao486/ip/sys_pll.ip
-set_global_assignment -name IP_FILE ../retroDE_ao486/ip/audio_pll.ip
-set_global_assignment -name IP_FILE ../retroDE/ip/qsys_top/clk_100.ip
-set_global_assignment -name IP_FILE ../retroDE/ip/qsys_top/rst_in.ip
-set_global_assignment -name IP_FILE ../retroDE/ip/qsys_top/user_rst_clkgate_0.ip
-set_global_assignment -name IP_FILE ../retroDE/ip/qsys_top/ext_hps_f2sdram_master.ip
-set_global_assignment -name IP_FILE ../retroDE/hps_subsys/ip/hps_subsys/agilex_hps.ip
-set_global_assignment -name IP_FILE ../retroDE/hps_subsys/ip/qsys_top/emif_io96b_hps.ip
-set_global_assignment -name IP_FILE ../retroDE/peripheral_subsys/ip/peripheral_subsys/sysid.ip
-set_global_assignment -name IP_FILE ../retroDE/peripheral_subsys/ip/peripheral_subsys/led_pio.ip
-set_global_assignment -name IP_FILE ../retroDE/peripheral_subsys/ip/peripheral_subsys/button_pio.ip
-set_global_assignment -name IP_FILE ../retroDE/peripheral_subsys/ip/peripheral_subsys/dipsw_pio.ip
-set_global_assignment -name IP_FILE ../retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0.ip
-set_global_assignment -name IP_FILE ../retroDE/peripheral_subsys/ip/peripheral_subsys/periph_clk.ip
-set_global_assignment -name IP_FILE ../retroDE/peripheral_subsys/ip/peripheral_subsys/periph_rst_in.ip
-set_global_assignment -name QSYS_FILE ../retroDE/qsys_top.qsys
-set_global_assignment -name QSYS_FILE ../retroDE/hps_subsys/hps_subsys.qsys
-set_global_assignment -name QSYS_FILE ../retroDE/peripheral_subsys/peripheral_subsys.qsys
+set_global_assignment -name IP_FILE ip/sys_pll.ip
+set_global_assignment -name IP_FILE ip/audio_pll.ip
+set_global_assignment -name IP_FILE qsys/ip/qsys_top/clk_100.ip
+set_global_assignment -name IP_FILE qsys/ip/qsys_top/rst_in.ip
+set_global_assignment -name IP_FILE qsys/ip/qsys_top/user_rst_clkgate_0.ip
+set_global_assignment -name IP_FILE qsys/ip/qsys_top/ext_hps_f2sdram_master.ip
+set_global_assignment -name IP_FILE qsys/hps_subsys/ip/hps_subsys/agilex_hps.ip
+set_global_assignment -name IP_FILE qsys/hps_subsys/ip/qsys_top/emif_io96b_hps.ip
+set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/sysid.ip
+set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/led_pio.ip
+set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/button_pio.ip
+set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/dipsw_pio.ip
+set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0.ip
+set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/periph_clk.ip
+set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/periph_rst_in.ip
+set_global_assignment -name QSYS_FILE qsys/qsys_top.qsys
+set_global_assignment -name QSYS_FILE qsys/hps_subsys/hps_subsys.qsys
+set_global_assignment -name QSYS_FILE qsys/peripheral_subsys/peripheral_subsys.qsys
 
 #============================================================
 # Timing constraints

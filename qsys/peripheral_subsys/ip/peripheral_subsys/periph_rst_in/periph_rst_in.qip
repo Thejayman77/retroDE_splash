@@ -1,0 +1,29 @@
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_TOOL_NAME "QsysPrimePro"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_TOOL_VERSION "25.3.1"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_TOOL_ENV "QsysPrimePro"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_TOOL_VENDOR_NAME "Intel Corporation"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_TOP_LEVEL_COMPONENT_NAME "altera_reset_bridge"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name PRE_COMPILED_MODULE "ON"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name OCS_IP_FILE [file join $::quartus(qip_path) "../periph_rst_in.ip"]
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name OCS_IP_TYPE "altera_reset_bridge"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name OCS_IP_VERSION "19.2.0"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name OCS_IP_HASH "xf2264i"
+set_global_assignment -library "periph_rst_in" -name SOPCINFO_FILE [file join $::quartus(qip_path) "periph_rst_in.sopcinfo"]
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name SLD_INFO "QSYS_NAME periph_rst_in HAS_SOPCINFO 1 GENERATION_ID 0"
+set_global_assignment -library "periph_rst_in" -name MISC_FILE [file join $::quartus(qip_path) "periph_rst_in.cmp"]
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_TARGETED_DEVICE_FAMILY "Agilex 5"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_GENERATED_DEVICE_FAMILY "{Agilex 5}"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_QSYS_MODE "STANDALONE"
+set_global_assignment -name SYNTHESIS_ONLY_QIP ON
+set_global_assignment -library "periph_rst_in" -name MISC_FILE [file join $::quartus(qip_path) "../periph_rst_in.ip"]
+
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_COMPONENT_NAME "cGVyaXBoX3JzdF9pbg=="
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_COMPONENT_DISPLAY_NAME "c3lzdGVt"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_COMPONENT_REPORT_HIERARCHY "On"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_COMPONENT_INTERNAL "Off"
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_COMPONENT_AUTHOR "SW50ZWwgQ29ycG9yYXRpb24="
+set_global_assignment -entity "periph_rst_in" -library "periph_rst_in" -name IP_COMPONENT_VERSION "MS4w"
+
+
+set_global_assignment -library "periph_rst_in" -name VERILOG_FILE [file join $::quartus(qip_path) "synth/periph_rst_in.v"]
+

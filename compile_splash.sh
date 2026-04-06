@@ -10,7 +10,7 @@ set -e
 
 PROJECT=retroDE_splash
 QUARTUS=/home/ubuntu/altera_pro/25.3.1/quartus/bin
-UBOOT_HEX=/home/ubuntu/FPGA_Projects/retroDE/software/u-boot/spl/u-boot-spl-dtb.hex
+UBOOT_HEX=/home/ubuntu/FPGA_Projects/retroDE_splash/software/u-boot/spl/u-boot-spl-dtb.hex
 
 cd "$(dirname "$0")"
 

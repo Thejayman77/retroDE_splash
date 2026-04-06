@@ -1,0 +1,33 @@
+# retrodesd.service.example — systemd unit template for retrodesd
+#
+# This is a TEMPLATE, not an installed unit file. Copy to
+# /etc/systemd/system/retrodesd.service (or equivalent) and
+# systemctl enable on the target system.
+#
+# retrodesd creates /run/retrodesd/input.sock on startup, so any
+# input_daemon.service unit should declare `After=retrodesd.service`
+# and `Requires=retrodesd.service` to get the socket ordering right.
+
+[Unit]
+Description=RetroDE System Daemon (FPGA core supervisor + OSD frontend)
+DefaultDependencies=no
+After=sysinit.target local-fs.target
+Before=input_daemon.service
+
+[Service]
+Type=simple
+ExecStart=/home/terasic/retrodesd
+Restart=on-failure
+RestartSec=2
+
+# retrodesd needs root for /dev/mem and FPGA manager access.
+User=root
+Group=root
+
+# Runtime directory for the IPC socket. systemd creates and
+# cleans this up automatically.
+RuntimeDirectory=retrodesd
+RuntimeDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target

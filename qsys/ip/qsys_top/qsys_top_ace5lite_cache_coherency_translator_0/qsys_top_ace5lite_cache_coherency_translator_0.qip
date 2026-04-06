@@ -1,0 +1,40 @@
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_TOOL_NAME "QsysPrimePro"
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_TOOL_VERSION "25.3.1"
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_TOOL_ENV "QsysPrimePro"
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_TOOL_VENDOR_NAME "Intel Corporation"
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_TOP_LEVEL_COMPONENT_NAME "altera_ace5lite_cache_coherency_translator"
+set_global_assignment -library "qsys_top_ace5lite_cache_coherency_translator_0" -name SOPCINFO_FILE [file join $::quartus(qip_path) "qsys_top_ace5lite_cache_coherency_translator_0.sopcinfo"]
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name SLD_INFO "QSYS_NAME qsys_top_ace5lite_cache_coherency_translator_0 HAS_SOPCINFO 1 GENERATION_ID 0"
+set_global_assignment -library "qsys_top_ace5lite_cache_coherency_translator_0" -name MISC_FILE [file join $::quartus(qip_path) "qsys_top_ace5lite_cache_coherency_translator_0.cmp"]
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_TARGETED_DEVICE_FAMILY "Agilex 5"
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_GENERATED_DEVICE_FAMILY "{Agilex 5}"
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_QSYS_MODE "STANDALONE"
+set_global_assignment -name SYNTHESIS_ONLY_QIP ON
+set_global_assignment -library "qsys_top_ace5lite_cache_coherency_translator_0" -name MISC_FILE [file join $::quartus(qip_path) "../qsys_top_ace5lite_cache_coherency_translator_0.ip"]
+
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_COMPONENT_NAME "YWx0ZXJhX2FjZTVsaXRlX2NhY2hlX2NvaGVyZW5jeV90cmFuc2xhdG9y"
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_COMPONENT_DISPLAY_NAME "QUNFNS1MaXRlIENhY2hlIENvaGVyZW5jeSBUcmFuc2xhdG9y"
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_COMPONENT_INTERNAL "Off"
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_COMPONENT_AUTHOR "SW50ZWwgQ29ycG9yYXRpb24="
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_COMPONENT_VERSION "Mi4xLjQ="
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_COMPONENT_DESCRIPTION "VGhlIENhY2hlIENvaGVyZW5jeSBUcmFuc2xhdG9yIElQIHByb3ZpZGVzIHRoZSBhYmlsaXR5IHRvIHBlcmZvcm0gdHJhbnNsYXRpb24gZnJvbSBBWEktNCBpbnRlcmZhY2UgdG8gQUNFNS1MaXRlIGludGVyZmFjZQ=="
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_COMPONENT_GROUP "UHJvY2Vzc29ycyBhbmQgUGVyaXBoZXJhbHMvSGFyZCBQcm9jZXNzb3IgQ29tcG9uZW50cw=="
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_COMPONENT_NAME "cXN5c190b3BfYWNlNWxpdGVfY2FjaGVfY29oZXJlbmN5X3RyYW5zbGF0b3JfMA=="
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_COMPONENT_DISPLAY_NAME "c3lzdGVt"
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_COMPONENT_REPORT_HIERARCHY "On"
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_COMPONENT_INTERNAL "Off"
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_COMPONENT_AUTHOR "SW50ZWwgQ29ycG9yYXRpb24="
+set_global_assignment -entity "qsys_top_ace5lite_cache_coherency_translator_0" -library "qsys_top_ace5lite_cache_coherency_translator_0" -name IP_COMPONENT_VERSION "MS4w"
+
+
+set_global_assignment -library "altera_ace5lite_cache_coherency_translator_214" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_ace5lite_cache_coherency_translator_214/synth/altera_ace5lite_cache_coherency_translator.sv"]
+set_global_assignment -library "altera_ace5lite_cache_coherency_translator_214" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_ace5lite_cache_coherency_translator_214/synth/mux_data_synchronizer.sv"]
+set_global_assignment -library "altera_ace5lite_cache_coherency_translator_214" -name VERILOG_FILE [file join $::quartus(qip_path) "altera_ace5lite_cache_coherency_translator_214/synth/altera_std_synchronizer_nocut.v"]
+set_global_assignment -library "qsys_top_ace5lite_cache_coherency_translator_0" -name VERILOG_FILE [file join $::quartus(qip_path) "synth/qsys_top_ace5lite_cache_coherency_translator_0.v"]
+
+
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_TOOL_NAME "altera_ace5lite_cache_coherency_translator"
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_TOOL_VERSION "2.1.4"
+set_global_assignment -entity "altera_ace5lite_cache_coherency_translator" -library "altera_ace5lite_cache_coherency_translator_214" -name IP_TOOL_ENV "QsysPrimePro"
+

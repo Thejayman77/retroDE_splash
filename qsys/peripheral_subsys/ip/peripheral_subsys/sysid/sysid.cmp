@@ -1,0 +1,12 @@
+	component sysid is
+		generic (
+			MANUAL_ID : integer := -1395275010
+		);
+		port (
+			clock    : in  std_logic                     := 'X'; -- clk
+			reset_n  : in  std_logic                     := 'X'; -- reset_n
+			readdata : out std_logic_vector(31 downto 0);        -- readdata
+			address  : in  std_logic                     := 'X'  -- address
+		);
+	end component sysid;
+

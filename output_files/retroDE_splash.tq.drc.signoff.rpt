@@ -1,5 +1,5 @@
 Design Assistant report for retroDE_splash
-Mon Apr  6 06:49:43 2026
+Mon Apr  6 13:18:18 2026
 Quartus Prime Version 25.3.1 Build 100 12/19/2025 Patches 1.02 SC Pro Edition
 
 
@@ -1444,7 +1444,6 @@ Rule Parameters:      	max_violations = 500
 ; u_hdmi_i2c|mI2C_CLK_DIV[8]   u_hdmi_i2c|mI2C_CLK_DIV[7]   u_hdmi_i2c|mI2C_CLK_DIV[6]   u_hdmi_i2c|mI2C_CLK_DIV[3]   u_hdmi_i2c|mI2C_CLK_DIV[2]      ; u_hdmi_i2c|mI2C_CLK_DIV[0]  ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CLK_DIV[8]   u_hdmi_i2c|mI2C_CLK_DIV[7]   u_hdmi_i2c|mI2C_CLK_DIV[6]   u_hdmi_i2c|mI2C_CLK_DIV[3]   u_hdmi_i2c|mI2C_CLK_DIV[2]      ; u_hdmi_i2c|mI2C_CLK_DIV[10] ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CLK_DIV[8]   u_hdmi_i2c|mI2C_CLK_DIV[7]   u_hdmi_i2c|mI2C_CLK_DIV[6]   u_hdmi_i2c|mI2C_CLK_DIV[3]   u_hdmi_i2c|mI2C_CLK_DIV[2]      ; u_hdmi_i2c|mI2C_CLK_DIV[11] ; u_sys_pll|iopll_0_refclk ;        ;
-; u_hdmi_i2c|mI2C_CLK_DIV[8]   u_hdmi_i2c|mI2C_CLK_DIV[7]   u_hdmi_i2c|mI2C_CLK_DIV[6]   u_hdmi_i2c|mI2C_CLK_DIV[3]   u_hdmi_i2c|mI2C_CLK_DIV[2]      ; u_hdmi_i2c|mI2C_CLK_DIV[12] ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CLK_DIV[8]   u_hdmi_i2c|mI2C_CLK_DIV[7]   u_hdmi_i2c|mI2C_CLK_DIV[6]   u_hdmi_i2c|mI2C_CLK_DIV[3]   u_hdmi_i2c|mI2C_CLK_DIV[2]      ; u_hdmi_i2c|mI2C_CLK_DIV[13] ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CLK_DIV[8]   u_hdmi_i2c|mI2C_CLK_DIV[7]   u_hdmi_i2c|mI2C_CLK_DIV[6]   u_hdmi_i2c|mI2C_CLK_DIV[3]   u_hdmi_i2c|mI2C_CLK_DIV[2]      ; u_hdmi_i2c|mI2C_CLK_DIV[14] ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CLK_DIV[8]   u_hdmi_i2c|mI2C_CLK_DIV[7]   u_hdmi_i2c|mI2C_CLK_DIV[6]   u_hdmi_i2c|mI2C_CLK_DIV[3]   u_hdmi_i2c|mI2C_CLK_DIV[2]      ; u_hdmi_i2c|mI2C_CLK_DIV[15] ; u_sys_pll|iopll_0_refclk ;        ;
@@ -1458,9 +1457,11 @@ Rule Parameters:      	max_violations = 500
 ; u_hdmi_i2c|mI2C_CLK_DIV[8]   u_hdmi_i2c|mI2C_CLK_DIV[7]   u_hdmi_i2c|mI2C_CLK_DIV[6]   u_hdmi_i2c|mI2C_CLK_DIV[3]   u_hdmi_i2c|mI2C_CLK_DIV[2]      ; u_hdmi_i2c|mI2C_CLK_DIV[8]  ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CLK_DIV[8]   u_hdmi_i2c|mI2C_CLK_DIV[7]   u_hdmi_i2c|mI2C_CLK_DIV[6]   u_hdmi_i2c|mI2C_CLK_DIV[3]   u_hdmi_i2c|mI2C_CLK_DIV[2]      ; u_hdmi_i2c|mI2C_CLK_DIV[9]  ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CLK_DIV[8]   u_hdmi_i2c|mI2C_CLK_DIV[7]   u_hdmi_i2c|mI2C_CLK_DIV[6]   u_hdmi_i2c|mI2C_CLK_DIV[5]   u_hdmi_i2c|mI2C_CLK_DIV[2]      ; u_hdmi_i2c|mI2C_CTRL_CLK    ; u_sys_pll|iopll_0_refclk ;        ;
+; u_hdmi_i2c|mI2C_CLK_DIV[9]   u_hdmi_i2c|mI2C_CLK_DIV[15]   u_hdmi_i2c|mI2C_CLK_DIV[14]   u_hdmi_i2c|mI2C_CLK_DIV[13]   u_hdmi_i2c|mI2C_CLK_DIV[12]  ; u_hdmi_i2c|mI2C_CLK_DIV[12] ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CTRL_CLK                                                                                                                            ; u_hdmi_i2c|mI2C_CTRL_CLK_d  ; u_sys_pll|iopll_0_refclk ;        ;
+; u_hdmi_i2c|mI2C_CTRL_CLK   u_hdmi_i2c|u0|SCLK   u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[4]   u_hdmi_i2c|u0|SD_COUNTER[0]             ; u_hdmi_i2c|u0|SCLK          ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CTRL_CLK_d   u_hdmi_i2c|mI2C_CTRL_CLK   u_hdmi_i2c|mSetup_ST.0010   u_hdmi_i2c|mSetup_ST.0000   u_hdmi_i2c|u0|END                   ; u_hdmi_i2c|mSetup_ST.0001   ; u_sys_pll|iopll_0_refclk ;        ;
-; u_hdmi_i2c|mI2C_CTRL_CLK_d   u_hdmi_i2c|mI2C_CTRL_CLK   u_hdmi_i2c|u0|SD_COUNTER[1]   u_hdmi_i2c|u0|SD[12]   u_hdmi_i2c|u0|SD[14]                   ; u_hdmi_i2c|u0|SDO           ; u_sys_pll|iopll_0_refclk ;        ;
+; u_hdmi_i2c|mI2C_CTRL_CLK_d   u_hdmi_i2c|mI2C_CTRL_CLK   u_hdmi_i2c|u0|SD_COUNTER[2]   u_hdmi_i2c|u0|SD[13]                                          ; u_hdmi_i2c|u0|SDO           ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CTRL_CLK_d   u_hdmi_i2c|mI2C_CTRL_CLK   u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[2]   u_hdmi_i2c|u0|SD_COUNTER[0]     ; u_hdmi_i2c|u0|END           ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CTRL_CLK_d   u_hdmi_i2c|mI2C_CTRL_CLK   u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[2]   u_hdmi_i2c|u0|SD_COUNTER[0]     ; u_hdmi_i2c|u0|SD[10]        ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CTRL_CLK_d   u_hdmi_i2c|mI2C_CTRL_CLK   u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[2]   u_hdmi_i2c|u0|SD_COUNTER[0]     ; u_hdmi_i2c|u0|SD[11]        ; u_sys_pll|iopll_0_refclk ;        ;
@@ -1480,11 +1481,10 @@ Rule Parameters:      	max_violations = 500
 ; u_hdmi_i2c|mI2C_CTRL_CLK_d   u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[2]   u_hdmi_i2c|u0|SD_COUNTER[0]   u_hdmi_i2c|mI2C_DATA[8]      ; u_hdmi_i2c|u0|SD[8]         ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CTRL_CLK_d   u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[2]   u_hdmi_i2c|u0|SD_COUNTER[0]   u_hdmi_i2c|mI2C_DATA[9]      ; u_hdmi_i2c|u0|SD[9]         ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|mI2C_CTRL_CLK_d   u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[4]   u_hdmi_i2c|u0|SD_COUNTER[3]   u_hdmi_i2c|mI2C_GO           ; u_hdmi_i2c|u0|SD_COUNTER[5] ; u_sys_pll|iopll_0_refclk ;        ;
-; u_hdmi_i2c|u0|SCLK   u_hdmi_i2c|u0|SD_COUNTER[2]   u_hdmi_i2c|u0|SD_COUNTER[3]   u_hdmi_i2c|u0|SD_COUNTER[0]   u_hdmi_i2c|u0|SD_COUNTER[1]          ; u_hdmi_i2c|u0|SCLK          ; u_sys_pll|iopll_0_refclk ;        ;
-; u_hdmi_i2c|u0|SD_COUNTER[4]   u_hdmi_i2c|u0|SD_COUNTER[2]   u_hdmi_i2c|u0|SD_COUNTER[3]   u_hdmi_i2c|u0|SD_COUNTER[0]   u_hdmi_i2c|u0|SD_COUNTER[1] ; u_hdmi_i2c|u0|SD_COUNTER[0] ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|u0|SD_COUNTER[4]   u_hdmi_i2c|u0|SD_COUNTER[2]   u_hdmi_i2c|u0|SD_COUNTER[3]   u_hdmi_i2c|u0|SD_COUNTER[0]   u_hdmi_i2c|u0|SD_COUNTER[1] ; u_hdmi_i2c|u0|SD_COUNTER[2] ; u_sys_pll|iopll_0_refclk ;        ;
-; u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[0]   u_hdmi_i2c|u0|SD_COUNTER[1]   u_hdmi_i2c|mI2C_GO                                        ; u_hdmi_i2c|u0|SD_COUNTER[1] ; u_sys_pll|iopll_0_refclk ;        ;
+; u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[0]   u_hdmi_i2c|u0|SD_COUNTER[1]   u_hdmi_i2c|mI2C_GO                                        ; u_hdmi_i2c|u0|SD_COUNTER[0] ; u_sys_pll|iopll_0_refclk ;        ;
 ; u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[2]   u_hdmi_i2c|u0|SD_COUNTER[3]   u_hdmi_i2c|u0|SD_COUNTER[0]   u_hdmi_i2c|mI2C_GO          ; u_hdmi_i2c|u0|SD_COUNTER[3] ; u_sys_pll|iopll_0_refclk ;        ;
+; u_hdmi_i2c|u0|SD_COUNTER[5]   u_hdmi_i2c|u0|SD_COUNTER[3]   u_hdmi_i2c|u0|SD_COUNTER[0]   u_hdmi_i2c|u0|SD_COUNTER[1]   u_hdmi_i2c|mI2C_GO          ; u_hdmi_i2c|u0|SD_COUNTER[1] ; u_sys_pll|iopll_0_refclk ;        ;
 +-----------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------+--------------------------+--------+
 
 
