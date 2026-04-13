@@ -10,7 +10,8 @@ module I2C_HDMI_Config (	//	Host Side
 //	Host Side
 input				iCLK;
 input				iRST_N;
-//	I2C Side
+//	I2C Side: SCL is actively driven by the master; SDA is open-drain
+//	(master drives low / releases to 1'bz; slave drives ACK).
 output			I2C_SCLK;
 inout				I2C_SDAT;
 input				HDMI_TX_INT;
@@ -19,9 +20,7 @@ output READY ;
 //	Internal Registers/Wires
 reg	[15:0]	mI2C_CLK_DIV;
 reg	[23:0]	mI2C_DATA;
-reg				mI2C_CTRL_CLK;     // Phase reference (NOT used as clock)
-reg				mI2C_CTRL_CLK_d;   // Delayed copy for edge detection
-wire				ctrl_clk_rise;     // Rising-edge pulse = clock enable
+reg				mI2C_CTRL_CLK;
 reg				mI2C_GO;
 wire				mI2C_END;
 wire				mI2C_ACK;
@@ -36,20 +35,16 @@ parameter	I2C_Freq	=	20000;		//	20	KHz
 //	LUT Data Number
 parameter	LUT_SIZE	=	38;
 
-/////////////////////	Clock-Enable Generation	////////////////////////
-// mI2C_CTRL_CLK toggles at the I2C rate — used as a phase reference
-// for SCL generation in I2C_Controller, NOT as a clock.
+/////////////////////	I2C Control Clock	////////////////////////
 always@(posedge iCLK or negedge iRST_N)
 begin
 	if(!iRST_N)
 	begin
-		mI2C_CTRL_CLK		<=	0;
-		mI2C_CTRL_CLK_d	<=	0;
+		mI2C_CTRL_CLK	<=	0;
 		mI2C_CLK_DIV		<=	0;
 	end
 	else
 	begin
-		mI2C_CTRL_CLK_d	<=	mI2C_CTRL_CLK;
 		if( mI2C_CLK_DIV	< (CLK_Freq/I2C_Freq) )
 			mI2C_CLK_DIV	<=	mI2C_CLK_DIV+1;
 		else
@@ -60,12 +55,9 @@ begin
 	end
 end
 
-// Rising-edge detect on phase reference = clock enable for I2C logic
-assign ctrl_clk_rise = mI2C_CTRL_CLK & ~mI2C_CTRL_CLK_d;
-
 ////////////////////////////////////////////////////////////////////
-I2C_Controller 	u0	(	.CLK(iCLK),						//	Parent clock
-						.CLK_EN(ctrl_clk_rise),			//	Clock enable
+I2C_Controller 	u0	(	.CLK(mI2C_CTRL_CLK),			//	Controller work clock
+						.CLK_EN(1'b1),					//	Advance every controller clock
 						.CLK_PHASE(mI2C_CTRL_CLK),		//	Phase for SCL generation
 						.I2C_SCLK(I2C_SCLK),				//	I2C CLOCK
  	 	 	 	 	 	.I2C_SDAT(I2C_SDAT),				//	I2C DATA
@@ -76,7 +68,7 @@ I2C_Controller 	u0	(	.CLK(iCLK),						//	Parent clock
 						.RESET(iRST_N)	);
 ////////////////////////////////////////////////////////////////////
 //////////////////////	Config Control	////////////////////////////
-always@(posedge iCLK or negedge iRST_N)
+always@(posedge mI2C_CTRL_CLK or negedge iRST_N)
 begin
 	if(!iRST_N)
 	begin
@@ -85,11 +77,11 @@ begin
 		mSetup_ST	<=	0;
 		mI2C_GO		<=	0;
 	end
-	else if(ctrl_clk_rise)
+	else
 	begin
 		if(LUT_INDEX<LUT_SIZE)
 		begin
-		READY<=0;
+			READY<=0;
 			case(mSetup_ST)
 			0:	begin
 					mI2C_DATA	<=	{8'h72,LUT_DATA};
@@ -115,10 +107,12 @@ begin
 		else
 		begin
 		  READY<=1;
-		  // One-shot: hold position after init completes.
-		  // Previously reset LUT_INDEX on !HDMI_TX_INT, causing full ADV7513
-		  // re-init (including power control) that forced monitor reboot.
-		  LUT_INDEX <= LUT_INDEX;
+		  if(!HDMI_TX_INT)
+		  begin
+		    LUT_INDEX <= 0;
+		  end
+		  else
+		    LUT_INDEX <= LUT_INDEX;
 		end
 	end
 end

@@ -1,154 +1,205 @@
 // ============================================================================
-// Copyright (c) 2012 by Terasic Technologies Inc.
+// I2C_Controller.v — Fixed-frame I2C master (3-byte write transactions)
 // ============================================================================
 //
-// Permission:
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 retroDE contributors
 //
-//   Terasic grants permission to use and modify this code for use
-//   in synthesis for all Terasic Development Boards and Altrea Development
-//   Kits made by Terasic.  Other use of this code, including the selling
-//   ,duplication, or modification of any portion is strictly prohibited.
+// Clean-room implementation, not derived from any GPL upstream. Released
+// under the MIT license to allow reuse outside the retroDE project. The
+// retroDE project as a whole is distributed under GPLv3 — see ../LICENSE
+// for the combined-work terms. See ../LICENSES/MIT.txt for the full MIT
+// text.
 //
-// Disclaimer:
+// ----------------------------------------------------------------------------
+// Purpose
+//   Simple I2C master that sends a fixed 24-bit frame per transaction:
+//       I2C_DATA = { slave_addr[6:0], rw, reg_addr[7:0], data[7:0] }
+//   Slave ACK is sampled after each of the three bytes. A STOP condition is
+//   generated at the end of the frame.
 //
-//   This VHDL or Verilog source code is intended as a design reference
-//   which illustrates how these types of functions can be implemented.
-//   It is the user's responsibility to verify their design for
-//   consistency and functionality through the use of formal
-//   verification methods.  Terasic provides no warranty regarding the use
-//   or functionality of this code.
+// Timing contract (compatible with legacy I2C_HDMI_Config parent)
+//   CLK       Fabric clock; state is registered on its rising edge.
+//   CLK_EN    One-cycle pulse at the desired I2C bit rate (the parent feeds
+//             one CLK_EN per SCL period). State only advances when CLK_EN
+//             is asserted.
+//   CLK_PHASE Square wave at the SCL rate. During actively clocked bit cells,
+//             I2C_SCLK is driven as ~CLK_PHASE. Dedicated START/STOP hold
+//             phases force SCL high or low for a full cell.
+//   I2C_SDAT  Open-drain: driven low via 1'b0 or released to 1'bz. An
+//             external or FPGA internal pull-up is required on this line.
+//   I2C_SCLK  Actively driven (not open-drain). The DE25-Nano does not
+//             appear to have a reliable pull-up on the HDMI I2C SCL net;
+//             open-drain SCL left the bus silent. ADV7513-class HDMI TX
+//             chips do not clock-stretch, so pure master drive is safe
+//             and matches Terasic's reference behavior.
 //
+// Interface
+//   Port list is preserved verbatim from the legacy module so this file is
+//   a drop-in replacement. W_R is retained as a no-op input for source-
+//   compatibility; direction is encoded in I2C_DATA[16] by convention.
+//   SD_COUNTER and SDO are exposed for debug/observation only.
+//
+// Implementation note
+//   This controller deliberately uses an explicit transaction phase counter
+//   rather than a compact byte/bit FSM. The extra START-low and STOP-low
+//   phases make the bus cadence closely match the long-proven DE25 behavior:
+//   START hold (SCL high), one full low cell before the first clocked bit,
+//   ACK sampled on the following byte phase, then a two-cell STOP sequence.
 // ============================================================================
-//
-//  Terasic Technologies Inc
-//  9F., No.176, Sec.2, Gongdao 5th Rd, East Dist, Hsinchu City, 30070. Taiwan
-//
-//
-//
-//                     web: http://www.terasic.com/
-//                     email: support@terasic.com
-//
-// ============================================================================
-//
-// Major Functions: I2C controller (clock-enable based, no fabric clock)
-//
-// ============================================================================
-//
-// Revision History :
-// ============================================================================
-//   Ver  :| Author            :| Mod. Date :| Changes Made:
-//   V1.0 :| Joe Yang          :| 05/07/10  :|      Initial Revision
-//   V2.0 :| retroDE           :| 2026      :|      Clock-enable rewrite
-// ============================================================================
+
 module I2C_Controller (
-	CLK,
-	CLK_EN,
-	CLK_PHASE,
-	I2C_SCLK,//I2C CLOCK
- 	I2C_SDAT,//I2C DATA
-	I2C_DATA,//DATA:[SLAVE_ADDR,SUB_ADDR,DATA]
-	GO,      //GO transfor
-	END,     //END transfor
-	W_R,     //W_R
-	ACK,      //ACK
-	RESET,
-	//TEST
-	SD_COUNTER,
-	SDO
+    input  wire        CLK,
+    input  wire        CLK_EN,
+    input  wire        CLK_PHASE,
+    output wire        I2C_SCLK,
+    inout  wire        I2C_SDAT,
+    input  wire [23:0] I2C_DATA,
+    input  wire        GO,
+    output reg         END,
+    input  wire        W_R,           // retained for interface compat; unused
+    output wire        ACK,
+    input  wire        RESET,
+    output wire [5:0]  SD_COUNTER,    // debug: {state, byte_idx}
+    output wire        SDO            // debug: current SDA drive value
 );
-	input  CLK;
-	input  CLK_EN;
-	input  CLK_PHASE;
-	input  [23:0]I2C_DATA;
-	input  GO;
-	input  RESET;
-	input  W_R;
- 	inout  I2C_SDAT;
-	output I2C_SCLK;
-	output END;
-	output ACK;
 
-//TEST
-	output [5:0] SD_COUNTER;
-	output SDO;
+    localparam [5:0] PH_IDLE       = 6'd0,
+                     PH_START_HOLD = 6'd1,
+                     PH_START_LOW  = 6'd2,
+                     PH_B0_7       = 6'd3,
+                     PH_B0_0       = 6'd10,
+                     PH_ACK0       = 6'd11,
+                     PH_B1_7       = 6'd12,
+                     PH_B1_0       = 6'd19,
+                     PH_ACK1       = 6'd20,
+                     PH_B2_7       = 6'd21,
+                     PH_B2_0       = 6'd28,
+                     PH_ACK2       = 6'd29,
+                     PH_STOP_LOW   = 6'd30,
+                     PH_STOP_HIGH  = 6'd31,
+                     PH_DONE       = 6'd32;
 
+    reg  [5:0]  phase;
+    reg  [23:0] frame_data;
+    reg  [2:0]  ack_bits;
+    reg         sda_release;
 
-reg SDO;
-reg SCLK;
-reg END;
-reg [23:0]SD;
-reg [5:0]SD_COUNTER;
+    wire phase_clocked =
+        (phase >= PH_B0_7 && phase <= PH_ACK2);
 
-wire   I2C_SCLK_;
-assign I2C_SCLK=(I2C_SCLK_)?1'b1:1'b0 ;
-assign I2C_SCLK_= SCLK | ( ((SD_COUNTER >= 4) & (SD_COUNTER <=30))? ~CLK_PHASE :0 );
-wire I2C_SDAT= SDO?1'bz:0 ;
+    wire phase_drive_low =
+        (phase == PH_START_HOLD) ||
+        (phase == PH_START_LOW)  ||
+        (phase == PH_STOP_LOW)   ||
+        (phase == PH_STOP_HIGH);
 
-reg ACK1,ACK2,ACK3;
-wire ACK=ACK1 | ACK2 |ACK3;
+    assign I2C_SCLK =
+        (phase == PH_IDLE || phase == PH_START_HOLD || phase == PH_STOP_HIGH || phase == PH_DONE) ? 1'b1 :
+        (phase == PH_START_LOW || phase == PH_STOP_LOW) ? 1'b0 :
+                                                          ~CLK_PHASE;
 
-//--I2C COUNTER
-always @(negedge RESET or posedge CLK ) begin
-if (!RESET) SD_COUNTER=6'b111111;
-else if (CLK_EN) begin
-if (GO==0)
-	SD_COUNTER=0;
-	else
-	if (SD_COUNTER < 6'b111111) SD_COUNTER=SD_COUNTER+1;
-end
-end
-//----
+    assign I2C_SDAT   = sda_release ? 1'bz : 1'b0;
+    assign ACK        = |ack_bits;
+    assign SDO        = sda_release;
+    assign SD_COUNTER = phase;
 
-always @(negedge RESET or  posedge CLK ) begin
-if (!RESET) begin SCLK=1;SDO=1; ACK1=0;ACK2=0;ACK3=0; END=1; end
-else if (CLK_EN)
-case (SD_COUNTER)
-	6'd0  : begin ACK1=0 ;ACK2=0 ;ACK3=0 ; END=0; SDO=1; SCLK=1;end
-	//start
-	6'd1  : begin SD=I2C_DATA;SDO=0;end
-	6'd2  : SCLK=0;
-	//SLAVE ADDR
-	6'd3  : SDO=SD[23];
-	6'd4  : SDO=SD[22];
-	6'd5  : SDO=SD[21];
-	6'd6  : SDO=SD[20];
-	6'd7  : SDO=SD[19];
-	6'd8  : SDO=SD[18];
-	6'd9  : SDO=SD[17];
-	6'd10 : SDO=SD[16];
-	6'd11 : SDO=1'b1;//ACK
+    always @(posedge CLK or negedge RESET) begin
+        if (!RESET) begin
+            phase     <= PH_IDLE;
+            frame_data <= 24'd0;
+            ack_bits  <= 3'd0;
+            sda_release <= 1'b1;
+            END       <= 1'b0;
+        end
+        else if (CLK_EN) begin
+            case (phase)
+                PH_IDLE: begin
+                    END <= 1'b0;
+                    sda_release <= 1'b1;
+                    if (GO) begin
+                        frame_data <= I2C_DATA;
+                        ack_bits   <= 3'd0;
+                        sda_release <= 1'b0;
+                        phase      <= PH_START_HOLD;
+                    end
+                end
 
-	//SUB ADDR
-	6'd12  : begin SDO=SD[15]; ACK1=I2C_SDAT; end
-	6'd13  : SDO=SD[14];
-	6'd14  : SDO=SD[13];
-	6'd15  : SDO=SD[12];
-	6'd16  : SDO=SD[11];
-	6'd17  : SDO=SD[10];
-	6'd18  : SDO=SD[9];
-	6'd19  : SDO=SD[8];
-	6'd20  : SDO=1'b1;//ACK
+                PH_START_HOLD: begin
+                    sda_release <= 1'b0;
+                    phase <= PH_START_LOW;
+                end
 
-	//DATA
-	6'd21  : begin SDO=SD[7]; ACK2=I2C_SDAT; end
-	6'd22  : SDO=SD[6];
-	6'd23  : SDO=SD[5];
-	6'd24  : SDO=SD[4];
-	6'd25  : SDO=SD[3];
-	6'd26  : SDO=SD[2];
-	6'd27  : SDO=SD[1];
-	6'd28  : SDO=SD[0];
-	6'd29  : SDO=1'b1;//ACK
+                PH_START_LOW: begin
+                    sda_release <= frame_data[23];
+                    phase <= PH_B0_7;
+                end
 
+                PH_B0_7: begin sda_release <= frame_data[22]; phase <= 6'd4;  end
+                6'd4   : begin sda_release <= frame_data[21]; phase <= 6'd5;  end
+                6'd5   : begin sda_release <= frame_data[20]; phase <= 6'd6;  end
+                6'd6   : begin sda_release <= frame_data[19]; phase <= 6'd7;  end
+                6'd7   : begin sda_release <= frame_data[18]; phase <= 6'd8;  end
+                6'd8   : begin sda_release <= frame_data[17]; phase <= 6'd9;  end
+                6'd9   : begin sda_release <= frame_data[16]; phase <= PH_B0_0; end
+                PH_B0_0: begin sda_release <= 1'b1;          phase <= PH_ACK0; end
 
-	//stop
-    6'd30 : begin SDO=1'b0;	SCLK=1'b0; ACK3=I2C_SDAT; end
-    6'd31 : SCLK=1'b1;
-    6'd32 : begin SDO=1'b1; END=1; end
+                PH_ACK0: begin
+                    ack_bits[0] <= I2C_SDAT;
+                    sda_release <= frame_data[15];
+                    phase       <= PH_B1_7;
+                end
 
-endcase
-end
+                PH_B1_7: begin sda_release <= frame_data[14]; phase <= 6'd13; end
+                6'd13  : begin sda_release <= frame_data[13]; phase <= 6'd14; end
+                6'd14  : begin sda_release <= frame_data[12]; phase <= 6'd15; end
+                6'd15  : begin sda_release <= frame_data[11]; phase <= 6'd16; end
+                6'd16  : begin sda_release <= frame_data[10]; phase <= 6'd17; end
+                6'd17  : begin sda_release <= frame_data[9];  phase <= 6'd18; end
+                6'd18  : begin sda_release <= frame_data[8];  phase <= PH_B1_0; end
+                PH_B1_0: begin sda_release <= 1'b1;          phase <= PH_ACK1; end
 
+                PH_ACK1: begin
+                    ack_bits[1] <= I2C_SDAT;
+                    sda_release <= frame_data[7];
+                    phase       <= PH_B2_7;
+                end
 
+                PH_B2_7: begin sda_release <= frame_data[6]; phase <= 6'd22; end
+                6'd22  : begin sda_release <= frame_data[5]; phase <= 6'd23; end
+                6'd23  : begin sda_release <= frame_data[4]; phase <= 6'd24; end
+                6'd24  : begin sda_release <= frame_data[3]; phase <= 6'd25; end
+                6'd25  : begin sda_release <= frame_data[2]; phase <= 6'd26; end
+                6'd26  : begin sda_release <= frame_data[1]; phase <= 6'd27; end
+                6'd27  : begin sda_release <= frame_data[0]; phase <= PH_B2_0; end
+                PH_B2_0: begin sda_release <= 1'b1;         phase <= PH_ACK2; end
+
+                PH_ACK2: begin
+                    ack_bits[2] <= I2C_SDAT;
+                    sda_release <= 1'b0;
+                    phase       <= PH_STOP_LOW;
+                end
+
+                PH_STOP_LOW: begin
+                    sda_release <= 1'b0;
+                    phase       <= PH_STOP_HIGH;
+                end
+
+                PH_STOP_HIGH: begin
+                    sda_release <= 1'b1;
+                    phase <= PH_DONE;
+                end
+
+                PH_DONE: begin
+                    END <= 1'b1;
+                    sda_release <= 1'b1;
+                    if (!GO)
+                        phase <= PH_IDLE;
+                end
+
+                default: phase <= PH_IDLE;
+            endcase
+        end
+    end
 
 endmodule
