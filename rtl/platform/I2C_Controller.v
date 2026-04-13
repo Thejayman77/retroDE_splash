@@ -20,19 +20,15 @@
 //
 // Timing contract (compatible with legacy I2C_HDMI_Config parent)
 //   CLK       Fabric clock; state is registered on its rising edge.
-//   CLK_EN    One-cycle pulse at the desired I2C bit rate (the parent feeds
-//             one CLK_EN per SCL period). State only advances when CLK_EN
-//             is asserted.
+//   CLK_EN    One-cycle pulse at the desired I2C bit rate. State only advances
+//             when CLK_EN is asserted.
 //   CLK_PHASE Square wave at the SCL rate. During actively clocked bit cells,
 //             I2C_SCLK is driven as ~CLK_PHASE. Dedicated START/STOP hold
 //             phases force SCL high or low for a full cell.
 //   I2C_SDAT  Open-drain: driven low via 1'b0 or released to 1'bz. An
 //             external or FPGA internal pull-up is required on this line.
-//   I2C_SCLK  Actively driven (not open-drain). The DE25-Nano does not
-//             appear to have a reliable pull-up on the HDMI I2C SCL net;
-//             open-drain SCL left the bus silent. ADV7513-class HDMI TX
-//             chips do not clock-stretch, so pure master drive is safe
-//             and matches Terasic's reference behavior.
+//   I2C_SCLK  Actively driven (not open-drain). This matches the known-good
+//             DE25-Nano HDMI path and avoids relying on board-side pull-ups.
 //
 // Interface
 //   Port list is preserved verbatim from the legacy module so this file is
@@ -41,11 +37,9 @@
 //   SD_COUNTER and SDO are exposed for debug/observation only.
 //
 // Implementation note
-//   This controller deliberately uses an explicit transaction phase counter
-//   rather than a compact byte/bit FSM. The extra START-low and STOP-low
-//   phases make the bus cadence closely match the long-proven DE25 behavior:
-//   START hold (SCL high), one full low cell before the first clocked bit,
-//   ACK sampled on the following byte phase, then a two-cell STOP sequence.
+//   The transaction is modeled as explicit phases rather than implicit state
+//   updates. This keeps the START, bit, ACK, and STOP cells easy to inspect
+//   while preserving the known-good bus waveform used by retroDE_splash.
 // ============================================================================
 
 module I2C_Controller (
@@ -60,20 +54,38 @@ module I2C_Controller (
     input  wire        W_R,           // retained for interface compat; unused
     output wire        ACK,
     input  wire        RESET,
-    output wire [5:0]  SD_COUNTER,    // debug: {state, byte_idx}
-    output wire        SDO            // debug: current SDA drive value
+    output wire [5:0]  SD_COUNTER,    // debug: current transaction phase
+    output wire        SDO            // debug: current SDA release state
 );
 
     localparam [5:0] PH_IDLE       = 6'd0,
                      PH_START_HOLD = 6'd1,
                      PH_START_LOW  = 6'd2,
                      PH_B0_7       = 6'd3,
+                     PH_B0_6       = 6'd4,
+                     PH_B0_5       = 6'd5,
+                     PH_B0_4       = 6'd6,
+                     PH_B0_3       = 6'd7,
+                     PH_B0_2       = 6'd8,
+                     PH_B0_1       = 6'd9,
                      PH_B0_0       = 6'd10,
                      PH_ACK0       = 6'd11,
                      PH_B1_7       = 6'd12,
+                     PH_B1_6       = 6'd13,
+                     PH_B1_5       = 6'd14,
+                     PH_B1_4       = 6'd15,
+                     PH_B1_3       = 6'd16,
+                     PH_B1_2       = 6'd17,
+                     PH_B1_1       = 6'd18,
                      PH_B1_0       = 6'd19,
                      PH_ACK1       = 6'd20,
                      PH_B2_7       = 6'd21,
+                     PH_B2_6       = 6'd22,
+                     PH_B2_5       = 6'd23,
+                     PH_B2_4       = 6'd24,
+                     PH_B2_3       = 6'd25,
+                     PH_B2_2       = 6'd26,
+                     PH_B2_1       = 6'd27,
                      PH_B2_0       = 6'd28,
                      PH_ACK2       = 6'd29,
                      PH_STOP_LOW   = 6'd30,
@@ -85,14 +97,11 @@ module I2C_Controller (
     reg  [2:0]  ack_bits;
     reg         sda_release;
 
-    wire phase_clocked =
-        (phase >= PH_B0_7 && phase <= PH_ACK2);
-
-    wire phase_drive_low =
-        (phase == PH_START_HOLD) ||
-        (phase == PH_START_LOW)  ||
-        (phase == PH_STOP_LOW)   ||
-        (phase == PH_STOP_HIGH);
+    reg  [5:0]  phase_next;
+    reg  [23:0] frame_data_next;
+    reg  [2:0]  ack_bits_next;
+    reg         sda_release_next;
+    reg         end_next;
 
     assign I2C_SCLK =
         (phase == PH_IDLE || phase == PH_START_HOLD || phase == PH_STOP_HIGH || phase == PH_DONE) ? 1'b1 :
@@ -104,101 +113,119 @@ module I2C_Controller (
     assign SDO        = sda_release;
     assign SD_COUNTER = phase;
 
+    always @(*) begin
+        phase_next       = phase;
+        frame_data_next  = frame_data;
+        ack_bits_next    = ack_bits;
+        sda_release_next = sda_release;
+        end_next         = END;
+
+        case (phase)
+            PH_IDLE: begin
+                end_next         = 1'b0;
+                sda_release_next = 1'b1;
+                if (GO) begin
+                    phase_next       = PH_START_HOLD;
+                    frame_data_next  = I2C_DATA;
+                    ack_bits_next    = 3'd0;
+                    sda_release_next = 1'b0;
+                end
+            end
+
+            PH_START_HOLD: begin
+                phase_next       = PH_START_LOW;
+                sda_release_next = 1'b0;
+            end
+
+            PH_START_LOW: begin
+                phase_next       = PH_B0_7;
+                sda_release_next = frame_data[23];
+            end
+
+            PH_B0_7: begin phase_next = PH_B0_6; sda_release_next = frame_data[22]; end
+            PH_B0_6: begin phase_next = PH_B0_5; sda_release_next = frame_data[21]; end
+            PH_B0_5: begin phase_next = PH_B0_4; sda_release_next = frame_data[20]; end
+            PH_B0_4: begin phase_next = PH_B0_3; sda_release_next = frame_data[19]; end
+            PH_B0_3: begin phase_next = PH_B0_2; sda_release_next = frame_data[18]; end
+            PH_B0_2: begin phase_next = PH_B0_1; sda_release_next = frame_data[17]; end
+            PH_B0_1: begin phase_next = PH_B0_0; sda_release_next = frame_data[16]; end
+            PH_B0_0: begin phase_next = PH_ACK0; sda_release_next = 1'b1;           end
+
+            PH_ACK0: begin
+                phase_next       = PH_B1_7;
+                ack_bits_next[0] = I2C_SDAT;
+                sda_release_next = frame_data[15];
+            end
+
+            PH_B1_7: begin phase_next = PH_B1_6; sda_release_next = frame_data[14]; end
+            PH_B1_6: begin phase_next = PH_B1_5; sda_release_next = frame_data[13]; end
+            PH_B1_5: begin phase_next = PH_B1_4; sda_release_next = frame_data[12]; end
+            PH_B1_4: begin phase_next = PH_B1_3; sda_release_next = frame_data[11]; end
+            PH_B1_3: begin phase_next = PH_B1_2; sda_release_next = frame_data[10]; end
+            PH_B1_2: begin phase_next = PH_B1_1; sda_release_next = frame_data[9];  end
+            PH_B1_1: begin phase_next = PH_B1_0; sda_release_next = frame_data[8];  end
+            PH_B1_0: begin phase_next = PH_ACK1; sda_release_next = 1'b1;           end
+
+            PH_ACK1: begin
+                phase_next       = PH_B2_7;
+                ack_bits_next[1] = I2C_SDAT;
+                sda_release_next = frame_data[7];
+            end
+
+            PH_B2_7: begin phase_next = PH_B2_6; sda_release_next = frame_data[6]; end
+            PH_B2_6: begin phase_next = PH_B2_5; sda_release_next = frame_data[5]; end
+            PH_B2_5: begin phase_next = PH_B2_4; sda_release_next = frame_data[4]; end
+            PH_B2_4: begin phase_next = PH_B2_3; sda_release_next = frame_data[3]; end
+            PH_B2_3: begin phase_next = PH_B2_2; sda_release_next = frame_data[2]; end
+            PH_B2_2: begin phase_next = PH_B2_1; sda_release_next = frame_data[1]; end
+            PH_B2_1: begin phase_next = PH_B2_0; sda_release_next = frame_data[0]; end
+            PH_B2_0: begin phase_next = PH_ACK2; sda_release_next = 1'b1;          end
+
+            PH_ACK2: begin
+                phase_next       = PH_STOP_LOW;
+                ack_bits_next[2] = I2C_SDAT;
+                sda_release_next = 1'b0;
+            end
+
+            PH_STOP_LOW: begin
+                phase_next       = PH_STOP_HIGH;
+                sda_release_next = 1'b0;
+            end
+
+            PH_STOP_HIGH: begin
+                phase_next       = PH_DONE;
+                sda_release_next = 1'b1;
+            end
+
+            PH_DONE: begin
+                end_next         = 1'b1;
+                sda_release_next = 1'b1;
+                if (!GO)
+                    phase_next = PH_IDLE;
+            end
+
+            default: begin
+                phase_next       = PH_IDLE;
+                sda_release_next = 1'b1;
+                end_next         = 1'b0;
+            end
+        endcase
+    end
+
     always @(posedge CLK or negedge RESET) begin
         if (!RESET) begin
-            phase     <= PH_IDLE;
-            frame_data <= 24'd0;
-            ack_bits  <= 3'd0;
+            phase       <= PH_IDLE;
+            frame_data  <= 24'd0;
+            ack_bits    <= 3'd0;
             sda_release <= 1'b1;
-            END       <= 1'b0;
+            END         <= 1'b0;
         end
         else if (CLK_EN) begin
-            case (phase)
-                PH_IDLE: begin
-                    END <= 1'b0;
-                    sda_release <= 1'b1;
-                    if (GO) begin
-                        frame_data <= I2C_DATA;
-                        ack_bits   <= 3'd0;
-                        sda_release <= 1'b0;
-                        phase      <= PH_START_HOLD;
-                    end
-                end
-
-                PH_START_HOLD: begin
-                    sda_release <= 1'b0;
-                    phase <= PH_START_LOW;
-                end
-
-                PH_START_LOW: begin
-                    sda_release <= frame_data[23];
-                    phase <= PH_B0_7;
-                end
-
-                PH_B0_7: begin sda_release <= frame_data[22]; phase <= 6'd4;  end
-                6'd4   : begin sda_release <= frame_data[21]; phase <= 6'd5;  end
-                6'd5   : begin sda_release <= frame_data[20]; phase <= 6'd6;  end
-                6'd6   : begin sda_release <= frame_data[19]; phase <= 6'd7;  end
-                6'd7   : begin sda_release <= frame_data[18]; phase <= 6'd8;  end
-                6'd8   : begin sda_release <= frame_data[17]; phase <= 6'd9;  end
-                6'd9   : begin sda_release <= frame_data[16]; phase <= PH_B0_0; end
-                PH_B0_0: begin sda_release <= 1'b1;          phase <= PH_ACK0; end
-
-                PH_ACK0: begin
-                    ack_bits[0] <= I2C_SDAT;
-                    sda_release <= frame_data[15];
-                    phase       <= PH_B1_7;
-                end
-
-                PH_B1_7: begin sda_release <= frame_data[14]; phase <= 6'd13; end
-                6'd13  : begin sda_release <= frame_data[13]; phase <= 6'd14; end
-                6'd14  : begin sda_release <= frame_data[12]; phase <= 6'd15; end
-                6'd15  : begin sda_release <= frame_data[11]; phase <= 6'd16; end
-                6'd16  : begin sda_release <= frame_data[10]; phase <= 6'd17; end
-                6'd17  : begin sda_release <= frame_data[9];  phase <= 6'd18; end
-                6'd18  : begin sda_release <= frame_data[8];  phase <= PH_B1_0; end
-                PH_B1_0: begin sda_release <= 1'b1;          phase <= PH_ACK1; end
-
-                PH_ACK1: begin
-                    ack_bits[1] <= I2C_SDAT;
-                    sda_release <= frame_data[7];
-                    phase       <= PH_B2_7;
-                end
-
-                PH_B2_7: begin sda_release <= frame_data[6]; phase <= 6'd22; end
-                6'd22  : begin sda_release <= frame_data[5]; phase <= 6'd23; end
-                6'd23  : begin sda_release <= frame_data[4]; phase <= 6'd24; end
-                6'd24  : begin sda_release <= frame_data[3]; phase <= 6'd25; end
-                6'd25  : begin sda_release <= frame_data[2]; phase <= 6'd26; end
-                6'd26  : begin sda_release <= frame_data[1]; phase <= 6'd27; end
-                6'd27  : begin sda_release <= frame_data[0]; phase <= PH_B2_0; end
-                PH_B2_0: begin sda_release <= 1'b1;         phase <= PH_ACK2; end
-
-                PH_ACK2: begin
-                    ack_bits[2] <= I2C_SDAT;
-                    sda_release <= 1'b0;
-                    phase       <= PH_STOP_LOW;
-                end
-
-                PH_STOP_LOW: begin
-                    sda_release <= 1'b0;
-                    phase       <= PH_STOP_HIGH;
-                end
-
-                PH_STOP_HIGH: begin
-                    sda_release <= 1'b1;
-                    phase <= PH_DONE;
-                end
-
-                PH_DONE: begin
-                    END <= 1'b1;
-                    sda_release <= 1'b1;
-                    if (!GO)
-                        phase <= PH_IDLE;
-                end
-
-                default: phase <= PH_IDLE;
-            endcase
+            phase       <= phase_next;
+            frame_data  <= frame_data_next;
+            ack_bits    <= ack_bits_next;
+            sda_release <= sda_release_next;
+            END         <= end_next;
         end
     end
 
