@@ -31,6 +31,10 @@ set_false_path -from [get_ports {SW[*]}]
 set_false_path -to   [get_ports {LED[*]}]
 set_false_path -from [get_ports {HDMI_I2C_SDA}]
 
+# DS2 wired controller — slow SPI outputs, async input via 2-FF synchronizer
+set_false_path -to [get_ports {GPIO_0_DS2_CLK GPIO_0_DS2_CMD GPIO_0_DS2_ATTN}]
+set_false_path -to [get_registers {u_ds2|ds2_data_sync[0]}]
+
 # Audio I2S outputs relative to forwarded MCLK
 set_output_delay -clock {u_audio_pll|iopll_0_outclk0} -reference_pin [get_ports {HDMI_MCLK}] -max 3.0 [get_ports {HDMI_SCLK HDMI_LRCLK HDMI_I2S}]
 set_output_delay -clock {u_audio_pll|iopll_0_outclk0} -reference_pin [get_ports {HDMI_MCLK}] -min -1.0 [get_ports {HDMI_SCLK HDMI_LRCLK HDMI_I2S}]

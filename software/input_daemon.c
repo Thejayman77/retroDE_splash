@@ -57,9 +57,23 @@ typedef struct {
     int      present;
     int      hat_seen;
     int      shield_profile;
+    uint8_t  analog_x;      // 0-255, 128 = stick centered
+    uint8_t  analog_y;      // 0-255, 128 = stick centered
 } gamepad_state_t;
 
-static gamepad_state_t joy[2] = {0};
+// Per-gamepad_state_t default constructor — used on (re)connect to reset
+// analog axes to the centered position, which is what the CoCo2 DAC
+// comparator expects when no stick input is present.
+static void gamepad_state_reset_analog(gamepad_state_t *s)
+{
+    s->analog_x = 128;
+    s->analog_y = 128;
+}
+
+static gamepad_state_t joy[2] = {
+    { .analog_x = 128, .analog_y = 128 },
+    { .analog_x = 128, .analog_y = 128 },
+};
 static uint32_t kb_keys[4] = {0};
 static int kb_present = 0;
 
@@ -73,6 +87,9 @@ static int kb_osd_dirty = 0;
 // after a snapshot is sent for that source. Guarantees we always send fresh
 // state on SYN_REPORT boundaries without sending redundant messages.
 static int joy_dirty[2] = {0, 0};
+// Separate dirty flag for the analog-stick snapshot so analog updates don't
+// force a redundant button-snapshot resend and vice versa.
+static int joy_analog_dirty[2] = {0, 0};
 
 static int is_nvidia_shield(const char *name)
 {
@@ -159,8 +176,29 @@ static void process_gamepad_event(int player, struct input_event *ev)
                 if (ev->value < 0)  { joy[player].buttons |= JOY_UP;   joy[player].raw_buttons |= JOY_UP;   }
                 break;
             case ABS_X:
-                // Skip analog stick entirely when HAT D-pad is available —
-                // prevents event queue flooding from stick drift (SYN_DROPPED)
+                // Compute the scaled 0-255 analog value for the CoCo2 DAC
+                // comparator (CoCo2_JOY_ANALOG reg @ bridge offset 0x028).
+                // This happens even when hat_seen is set, so games that
+                // want analog input (Downland) get fresh values regardless
+                // of whether a HAT is providing the D-pad view.
+                {
+                    uint8_t new_x;
+                    if (ev->value >= -128 && ev->value <= 127) {
+                        new_x = (uint8_t)(ev->value + 128); // 8-bit signed -> 0..255
+                    } else {
+                        // 16-bit signed -> 0..255, clamp at edges
+                        int v = ev->value;
+                        if (v < -32768) v = -32768;
+                        if (v >  32767) v =  32767;
+                        new_x = (uint8_t)(((v + 32768) >> 8) & 0xFF);
+                    }
+                    if (new_x != joy[player].analog_x) {
+                        joy[player].analog_x = new_x;
+                        joy_analog_dirty[player] = 1;
+                    }
+                }
+                // D-pad view — skip when HAT D-pad is available to prevent
+                // event-queue flooding from stick drift (SYN_DROPPED).
                 if (joy[player].hat_seen) break;
                 joy[player].buttons &= ~(JOY_RIGHT | JOY_LEFT);
                 joy[player].raw_buttons &= ~(JOY_RIGHT | JOY_LEFT);
@@ -174,6 +212,21 @@ static void process_gamepad_event(int player, struct input_event *ev)
                 }
                 break;
             case ABS_Y:
+                {
+                    uint8_t new_y;
+                    if (ev->value >= -128 && ev->value <= 127) {
+                        new_y = (uint8_t)(ev->value + 128);
+                    } else {
+                        int v = ev->value;
+                        if (v < -32768) v = -32768;
+                        if (v >  32767) v =  32767;
+                        new_y = (uint8_t)(((v + 32768) >> 8) & 0xFF);
+                    }
+                    if (new_y != joy[player].analog_y) {
+                        joy[player].analog_y = new_y;
+                        joy_analog_dirty[player] = 1;
+                    }
+                }
                 if (joy[player].hat_seen) break;
                 joy[player].buttons &= ~(JOY_DOWN | JOY_UP);
                 joy[player].raw_buttons &= ~(JOY_DOWN | JOY_UP);
@@ -289,10 +342,14 @@ static int try_connect(int verbose)
         printf("input_daemon: connected to retrodesd at %s\n", OSD_INPUT_SOCK_PATH);
 
     // Re-send all current state after a connect/reconnect so retrodesd's
-    // per-source state matches ours immediately. Mark all sources dirty.
-    joy_dirty[0] = 1;
-    joy_dirty[1] = 1;
-    kb_osd_dirty = 1;
+    // per-source state matches ours immediately. Mark all sources dirty
+    // (buttons AND analog) so a cold retrodesd sees a centered-stick
+    // initial position.
+    joy_dirty[0]        = 1;
+    joy_dirty[1]        = 1;
+    joy_analog_dirty[0] = 1;
+    joy_analog_dirty[1] = 1;
+    kb_osd_dirty        = 1;
 
     return 0;
 }
@@ -329,6 +386,31 @@ static void send_snapshot_for_player(int player, int verbose)
         drop_connection(verbose);
     } else {
         joy_dirty[player] = 0;
+    }
+}
+
+static void send_analog_for_player(int player, int verbose)
+{
+    if (g_sock_fd < 0) return;
+    if (player < 0 || player > 1) return;
+
+    osd_input_msg_analog_t msg;
+    memset(&msg, 0, sizeof(msg));
+    osd_input_proto_fill_hdr(&msg.hdr, OSD_INPUT_MSG_ANALOG, ++g_seq);
+    msg.src      = (player == 0) ? OSD_INPUT_SRC_REMOTE_P1_GP
+                                 : OSD_INPUT_SRC_REMOTE_P2_GP;
+    msg.flags    = joy[player].present ? 1 : 0;
+    msg.analog_x = joy[player].analog_x;
+    msg.analog_y = joy[player].analog_y;
+
+    ssize_t n = send(g_sock_fd, &msg, sizeof(msg), MSG_NOSIGNAL);
+    if (n != (ssize_t)sizeof(msg)) {
+        if (verbose)
+            fprintf(stderr, "input_daemon: send(analog p%d) failed: %s\n",
+                    player, strerror(errno));
+        drop_connection(verbose);
+    } else {
+        joy_analog_dirty[player] = 0;
     }
 }
 
@@ -375,6 +457,8 @@ static void flush_dirty_snapshots(int verbose)
     for (int p = 0; p < 2; p++) {
         if (joy_dirty[p])
             send_snapshot_for_player(p, verbose);
+        if (joy_analog_dirty[p])
+            send_analog_for_player(p, verbose);
     }
     if (kb_osd_dirty)
         send_keyboard_osd_snapshot(verbose);
@@ -490,7 +574,11 @@ static int rescan_devices(input_dev_t devs[], int *ndevs, struct pollfd pfds[],
 
             // Always mark dirty after rescan so the first snapshot after
             // hot-plug (or daemon restart) matches hardware state.
-            joy_dirty[p] = 1;
+            joy_dirty[p]        = 1;
+            joy_analog_dirty[p] = 1;
+            // Reset analog axes to centered on hot-plug; fresh stick reads
+            // will update them.
+            gamepad_state_reset_analog(&joy[p]);
         } else {
             kb_present = 1;
         }
@@ -513,10 +601,14 @@ static int rescan_devices(input_dev_t devs[], int *ndevs, struct pollfd pfds[],
                        p + 1);
             // joy[p] is already zeroed by the memset at the top, so the
             // outgoing snapshot will carry flags=0 (not-present) and
-            // buttons=0. Just mark dirty so the flush happens.
+            // buttons=0. Just mark dirty so the flush happens. Also
+            // re-center analog axes so retrodesd doesn't carry a stale
+            // deflection value for a disconnected pad.
             (void)saved_buttons[p];
             (void)saved_raw[p];
-            joy_dirty[p] = 1;
+            gamepad_state_reset_analog(&joy[p]);
+            joy_dirty[p]        = 1;
+            joy_analog_dirty[p] = 1;
         }
     }
 
@@ -758,11 +850,15 @@ int main(int argc, char *argv[])
         joy[1].present = 0;
         joy[0].buttons = joy[0].raw_buttons = 0;
         joy[1].buttons = joy[1].raw_buttons = 0;
+        gamepad_state_reset_analog(&joy[0]);
+        gamepad_state_reset_analog(&joy[1]);
         kb_osd_buttons = 0;
         kb_present = 0;
-        joy_dirty[0] = 1;
-        joy_dirty[1] = 1;
-        kb_osd_dirty = 1;
+        joy_dirty[0]        = 1;
+        joy_dirty[1]        = 1;
+        joy_analog_dirty[0] = 1;
+        joy_analog_dirty[1] = 1;
+        kb_osd_dirty        = 1;
         flush_dirty_snapshots(0);
 
         osd_input_msg_goodbye_t bye;

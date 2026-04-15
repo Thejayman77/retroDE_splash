@@ -57,11 +57,16 @@
 #define SAVE_STATUS_OFF  0x080            // SAVE_STATUS: [0]=save_dirty
 #define SAVE_SEQ_OFF     0x084            // SAVE_SEQ: write sequence counter (read-only)
 
+// DS2 wired controller (platform shell — read-only)
+#define DS2_STATUS_OFF   0x0F0            // DS2_STATUS: [0]=connected, [1]=error
+#define DS2_BUTTONS_OFF  0x0F4            // DS2_BUTTONS: RetroDE joy bitmap (active-high)
+
 // OSD registers (bridge address space)
 #define OSD_CTRL_OFF     0x000100         // OSD_CTRL: [0]=enable, [2]=force_open, [3]=force_close, [4]=input_lock
                                          //           [5]=save_pause
 #define OSD_STATUS_OFF   0x000104         // OSD_STATUS: [0]=active, [12:8]=cursor_row
-#define OSD_TRIGGER_OFF  0x000108         // OSD_TRIGGER: W1C, [4]=action_pending, [12:8]=action_row
+#define OSD_TRIGGER_OFF  0x000108         // OSD_TRIGGER: W1C, [4]=action, [5]=back, [6]=scroll_down,
+                                         //   [7]=scroll_up, [12:8]=action_row, [16]=osd_open
 #define OSD_INPUT_OFF    0x00010C         // OSD_INPUT: debug override
 #define OSD_CFG0_OFF     0x000110         // OSD_CFG0: [5:0]=cols, [12:8]=rows, [23:16]=x_chars, [31:24]=y_chars
 #define OSD_CFG1_OFF     0x000114         // OSD_CFG1: [4:0]=first_row, [12:8]=last_row, [23:16]=highlight_attr, [31:24]=normal_attr
@@ -77,6 +82,20 @@
 #define SS_DATA_HI_OFF       0x00020C     // SS_DATA_HI: write=auto-push {hi,lo} to load FIFO,
                                          //             read=return upper 32 of last pop
 #define SS_TOTAL_OFF         0x000210     // SS_TOTAL: read=165473 (64-bit words per savestate)
+
+// Atari BRAM-path alias for the SS_TOTAL slot (same register, transport-specific name).
+// For BRAM-transport cores the value is the savestate payload size in BYTES,
+// not 64-bit words — software dispatches based on CORE_CAPS_SS_TRANSPORT_BRAM.
+#define SS_PAYLOAD_LEN_OFF   SS_TOTAL_OFF
+
+// Direct-BRAM window base for small-state cores (Atari2600 etc.)
+// Range: 0x300..0xCFF = 2560 bytes = 640 × 32-bit words (little-endian)
+#define SS_BRAM_OFF          0x000300
+
+// CORE_CAPS bit for transport selection:
+//   1 = direct-BRAM window (ss_save_direct / ss_load_direct)
+//   0 = FIFO streaming path (ss_save_fifo / ss_load_fifo, legacy NES path)
+#define CORE_CAPS_SS_TRANSPORT_BRAM (1u << 21)
 
 // SS_STATUS bit definitions
 #define SS_STATUS_BUSY       (1u << 0)
@@ -469,6 +488,7 @@ typedef struct {
     char name[256];
     int  type;     // DEV_GAMEPAD or DEV_KEYBOARD
     int  player;   // 0 or 1 for gamepads
+    int  syn_dropped; // 1 = device out-of-sync, discard events until SYN_REPORT
 } input_dev_t;
 
 static int discover_devices(input_dev_t devs[], int max_devs)

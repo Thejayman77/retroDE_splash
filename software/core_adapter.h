@@ -46,8 +46,23 @@ typedef struct {
 typedef struct {
     const char *label;               // display text (max ~34 chars)
     int         enabled;             // 1=selectable, 0=grayed out
+    int         close_osd;           // 1=close OSD after action, 0=stay open
     void      (*action)(menu_action_ctx_t *ctx);  // callback on select
 } menu_item_t;
+
+// ---------------------------------------------------------------
+// Adapter-provided video setting (used in Video Settings submenu)
+// ---------------------------------------------------------------
+#define MAX_ADAPTER_VIDEO_ITEMS 8
+#define VIDEO_SETTING_MAX_VALS  8    // max discrete values per setting
+
+typedef struct {
+    const char *label;                               // setting name (e.g., "Scale")
+    const char *values[VIDEO_SETTING_MAX_VALS];      // value labels (e.g., "Integer", "Fit", "Full")
+    int         num_values;                          // how many valid entries in values[]
+    int         current;                             // current selection index
+    void      (*apply)(menu_action_ctx_t *ctx, int val); // write new value to bridge
+} video_setting_t;
 
 // ---------------------------------------------------------------
 // ROM region — one contiguous block to push to a bridge window
@@ -116,6 +131,10 @@ typedef struct core_adapter_s {
     // Optional: core-specific menu items injected into main OSD menu.
     // Returns item count (0..max). NULL pointer = no items.
     int  (*get_menu_items)(const rom_info_t *info, menu_item_t items[], int max);
+
+    // Optional: core-specific video settings (replaces generic video submenu).
+    // Returns setting count (0..max). NULL pointer = use generic submenu.
+    int  (*get_video_settings)(video_setting_t settings[], int max);
 } core_adapter_t;
 
 // ---------------------------------------------------------------

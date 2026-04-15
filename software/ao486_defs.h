@@ -155,15 +155,25 @@
 #define IDE0_REG(n)          IDE_CH_REG(IDE_PRIMARY, (n))
 #define IDE1_REG(n)          IDE_CH_REG(IDE_SECONDARY, (n))
 
-// Floppy registers: FDD0=0xF400, FDD1=0xF500 (mgmt_address[7] selects)
-// But configure_floppy_drive uses 0xF200/0xF280 — match the actual RTL.
+// Management-bus register bases — these MUST match the decode in
+// retroDE_ao486/rtl/ao486/system.v:
+//     mgmt_ide0_cs = addr[15:8] == 8'hF0
+//     mgmt_ide1_cs = addr[15:8] == 8'hF1
+//     mgmt_fdd_cs  = addr[15:8] == 8'hF2
+//     mgmt_rtc_cs  = addr[15:8] == 8'hF4
+//
+// Floppy uses 0xF200 (drive 0) / 0xF280 (drive 1).
 #define FDD0_REG(n)          (0xF200 + (n))
 #define FDD1_REG(n)          (0xF280 + (n))
 
-#define RTC_REG(n)           (0xF200 + (n))
-// Note: RTC_REG and FDD0_REG share the 0xF2xx space — different subaddresses.
-// RTC uses 0xF200+offset (CMOS addresses), FDD uses 0xF200+0/1/2/3/4/5 (drive params).
-// The mgmt mux in RTL distinguishes by address range.
+// RTC/CMOS lives at 0xF4xx — do NOT put this at 0xF200 or writes will
+// land in the floppy management block instead of CMOS, which manifests
+// as "DOS reports only 640K and extended memory is missing" because
+// the CMOS memory-size bytes (0x15-0x18, 0x30-0x35) never get written.
+// Historical bug: splash centralization originally set this to 0xF200
+// to match FDD, which clobbered floppy regs and silently dropped all
+// CMOS writes.
+#define RTC_REG(n)           (0xF400 | (n))
 
 // IDE request codes (from MGMT_STATUS bit fields)
 #define IDE_REQ_IDLE        0

@@ -39,7 +39,8 @@ module osd_menu_fsm #(
     output logic        act_select,      // user pressed A on current row
     output logic        act_back,        // user pressed B (back/navigate)
     output logic        act_scroll_down, // cursor tried to move past last row
-    output logic        act_scroll_up    // cursor tried to move past first row
+    output logic        act_scroll_up,   // cursor tried to move past first row
+    output logic        act_open         // OSD just became visible (rising edge)
 );
 
 // ---------------------------------------------------------------
@@ -125,6 +126,18 @@ always_ff @(posedge clk or negedge reset_n) begin
             osd_active <= ~osd_active;
     end
 end
+
+// ---------------------------------------------------------------
+// OSD open pulse — single-cycle on osd_active rising edge
+// ---------------------------------------------------------------
+logic osd_active_prev;
+always_ff @(posedge clk or negedge reset_n) begin
+    if (!reset_n)
+        osd_active_prev <= 1'b0;
+    else
+        osd_active_prev <= osd_active;
+end
+assign act_open = osd_active & ~osd_active_prev;
 
 // ---------------------------------------------------------------
 // Auto-repeat for D-pad: initial delay ~0.4s, repeat at ~8 Hz

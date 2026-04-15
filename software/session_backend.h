@@ -47,6 +47,7 @@ typedef struct {
     char rbf[512];
     char backend[64];
     char config[512];               // path to per-core config file, or empty
+    char rom_dir[512];              // ROM browse directory (rom_simple cores), or empty
     uint32_t expected_core_id;      // expected CORE_ID register value (0=skip check)
     uint32_t min_abi_version;       // minimum ABI_VERSION required (0=skip check)
     char media[MAX_MEDIA_TYPES][32]; // "ide", "floppy", "cdrom", "rom", etc.
@@ -133,6 +134,13 @@ typedef struct session_backend_s {
     // draws the supervisor core-selection menu immediately, skips
     // backend->osd_enter(), and does NOT persist this core to state file.
     int supervisor_first_boot;
+
+    // Whether this backend owns keyboard evdev directly.
+    // When set, the global input thread must NOT enumerate keyboard
+    // devices or publish keyboard-derived OSD bits in parallel.
+    // Use for backends that translate keyboard events themselves
+    // (e.g. PS/2-emulating cores such as ao486 and CoCo2).
+    int owns_keyboard_evdev;
 
     // ---- OSD register descriptor ----
     // All OSD register offsets relative to the bridge base. The common ABI

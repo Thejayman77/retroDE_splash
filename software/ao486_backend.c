@@ -600,6 +600,7 @@ static const session_visible_t *ao486_get_visible_cb(void *session)
 session_backend_t ao486_backend = {
     .name                 = "ao486",
     .needs_service_thread = 1,
+    .owns_keyboard_evdev  = 1,
     // ao486 legacy OSD register map (0x400+) — new cores use the common
     // ABI at 0x100+. This is a compatibility shim, not the long-term model.
     .osd_ctrl_off         = 0x400,

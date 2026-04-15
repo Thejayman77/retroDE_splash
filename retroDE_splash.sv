@@ -73,7 +73,13 @@ module retroDE_splash (
     input              HPS_USB_NXT,
     output             HPS_USB_STP,
 
-    input              FAN_ALERT_n
+    input              FAN_ALERT_n,
+
+    // DS2 Wired Controller (GPIO 0 header, JP1)
+    output             GPIO_0_DS2_CLK,
+    output             GPIO_0_DS2_CMD,
+    input              GPIO_0_DS2_DATA,
+    output             GPIO_0_DS2_ATTN
 );
 
 // ============================================================================
@@ -214,6 +220,47 @@ wire         h2f_axi_rlast;
 wire         h2f_axi_rvalid;
 wire         h2f_axi_rready;
 
+// Terminate unused HPS F2SDRAM return channels locally so Quartus sees
+// a fully connected bridge even when splash leaves the interface idle.
+wire         h2f_warm_reset_req_unused;
+wire         f2sdram_arready_unused;
+wire         f2sdram_awready_unused;
+wire [4:0]   f2sdram_bid_unused;
+wire [1:0]   f2sdram_bresp_unused;
+wire         f2sdram_bvalid_unused;
+wire [255:0] f2sdram_rdata_unused;
+wire [4:0]   f2sdram_rid_unused;
+wire         f2sdram_rlast_unused;
+wire [1:0]   f2sdram_rresp_unused;
+wire         f2sdram_rvalid_unused;
+wire         f2sdram_wready_unused;
+wire [7:0]   f2sdram_buser_unused;
+wire [7:0]   f2sdram_ruser_unused;
+(* preserve *) logic f2sdram_sink_ff;
+
+// Give the idle F2SDRAM return channels real fanout so Quartus does not treat
+// the exported interface as floating when splash is not using it.
+always_ff @(posedge CLOCK0_50 or negedge reset_n) begin
+    if (!reset_n)
+        f2sdram_sink_ff <= 1'b0;
+    else
+        f2sdram_sink_ff <= f2sdram_sink_ff ^
+            ^{f2sdram_arready_unused,
+              f2sdram_awready_unused,
+              f2sdram_bid_unused,
+              f2sdram_bresp_unused,
+              f2sdram_bvalid_unused,
+              f2sdram_rdata_unused,
+              f2sdram_rid_unused,
+              f2sdram_rlast_unused,
+              f2sdram_rresp_unused,
+              f2sdram_rvalid_unused,
+              f2sdram_wready_unused,
+              f2sdram_buser_unused,
+              f2sdram_ruser_unused,
+              h2f_warm_reset_req_unused};
+end
+
 qsys_top soc_inst (
     .clk_100_clk                               (sys_clk),
     .reset_reset_n                             (reset_n),
@@ -306,6 +353,56 @@ qsys_top soc_inst (
 
     .f2h_irq1_in_irq                           (32'd0),
 
+    // HPS warm reset handshake — idle (no warm reset support yet)
+    .subsys_hps_h2f_warm_reset_handshake_reset_req (h2f_warm_reset_req_unused),
+    .subsys_hps_h2f_warm_reset_handshake_reset_ack (1'b0),
+
+    // FPGA-to-SDRAM AXI4 bridge — idle in splash (active in cores that use LPDDR4 from fabric)
+    .f2sdram_araddr                            (32'd0),
+    .f2sdram_arburst                           (2'b01),
+    .f2sdram_arcache                           (4'd0),
+    .f2sdram_arid                              (5'd0),
+    .f2sdram_arlen                             (8'd0),
+    .f2sdram_arlock                            (1'b0),
+    .f2sdram_arprot                            (3'd0),
+    .f2sdram_arqos                             (4'd0),
+    .f2sdram_arready                           (f2sdram_arready_unused),
+    .f2sdram_arsize                            (3'd0),
+    .f2sdram_arvalid                           (1'b0),
+    .f2sdram_awaddr                            (32'd0),
+    .f2sdram_awburst                           (2'b01),
+    .f2sdram_awcache                           (4'd0),
+    .f2sdram_awid                              (5'd0),
+    .f2sdram_awlen                             (8'd0),
+    .f2sdram_awlock                            (1'b0),
+    .f2sdram_awprot                            (3'd0),
+    .f2sdram_awqos                             (4'd0),
+    .f2sdram_awready                           (f2sdram_awready_unused),
+    .f2sdram_awsize                            (3'd0),
+    .f2sdram_awvalid                           (1'b0),
+    .f2sdram_bid                               (f2sdram_bid_unused),
+    .f2sdram_bready                            (1'b1),
+    .f2sdram_bresp                             (f2sdram_bresp_unused),
+    .f2sdram_bvalid                            (f2sdram_bvalid_unused),
+    .f2sdram_rdata                             (f2sdram_rdata_unused),
+    .f2sdram_rid                               (f2sdram_rid_unused),
+    .f2sdram_rlast                             (f2sdram_rlast_unused),
+    .f2sdram_rready                            (1'b1),
+    .f2sdram_rresp                             (f2sdram_rresp_unused),
+    .f2sdram_rvalid                            (f2sdram_rvalid_unused),
+    .f2sdram_wdata                             (256'd0),
+    .f2sdram_wlast                             (1'b0),
+    .f2sdram_wready                            (f2sdram_wready_unused),
+    .f2sdram_wstrb                             (32'd0),
+    .f2sdram_wvalid                            (1'b0),
+    .f2sdram_aruser                            (8'd0),
+    .f2sdram_awuser                            (8'd0),
+    .f2sdram_wuser                             (8'd0),
+    .f2sdram_buser                             (f2sdram_buser_unused),
+    .f2sdram_arregion                          (4'd0),
+    .f2sdram_ruser                             (f2sdram_ruser_unused),
+    .f2sdram_awregion                          (4'd0),
+
     .emif_hps_emif_mem_0_mem_cs                (LPDDR4A_CS_n),
     .emif_hps_emif_mem_0_mem_ca                (LPDDR4A_CA),
     .emif_hps_emif_mem_0_mem_cke               (LPDDR4A_CKE),
@@ -397,6 +494,43 @@ always_ff @(posedge sys_clk or negedge sys_reset_n) begin
     end
 end
 
+// ============================================================================
+// DS2 Wired Controller
+// ============================================================================
+wire [31:0] ds2_buttons;
+wire [31:0] ds2_analog;
+wire [31:0] ds2_rx_dbg0;
+wire [31:0] ds2_rx_dbg1;
+wire [7:0]  ds2_rx_dbg2;
+wire        ds2_connected;
+wire        ds2_error;
+wire [7:0]  ds2_id;
+wire [2:0]  ds2_cmd_phase;
+wire [3:0]  ds2_init_retry;
+wire [1:0]  ds2_init_variant;
+
+ds2_controller #(
+    .CLK_HZ (148_500_000)   // splash sys_clk is 148.5 MHz
+) u_ds2 (
+    .clk           (sys_clk),
+    .reset_n       (sys_reset_n),
+    .ds2_clk       (GPIO_0_DS2_CLK),
+    .ds2_cmd       (GPIO_0_DS2_CMD),
+    .ds2_data      (GPIO_0_DS2_DATA),
+    .ds2_attn      (GPIO_0_DS2_ATTN),
+    .ds2_buttons   (ds2_buttons),
+    .ds2_analog    (ds2_analog),
+    .ds2_connected (ds2_connected),
+    .ds2_error     (ds2_error),
+    .ds2_rx_dbg0   (ds2_rx_dbg0),
+    .ds2_rx_dbg1   (ds2_rx_dbg1),
+    .ds2_rx_dbg2   (ds2_rx_dbg2),
+    .ds2_id        (ds2_id),
+    .ds2_cmd_phase_dbg    (ds2_cmd_phase),
+    .ds2_init_retry_dbg   (ds2_init_retry),
+    .ds2_init_variant_dbg (ds2_init_variant)
+);
+
 splash_hps_bridge u_hps_bridge (
     .clk             (sys_clk),
     .reset_n         (sys_reset_n),
@@ -474,7 +608,20 @@ splash_hps_bridge u_hps_bridge (
     .hdmi_int_ever_low     (hdmi_int_ever_low),
 
     .video_recover_pulse   (video_recover_pulse),
-    .hdmi_diag_clear       (hdmi_diag_clear)
+    .hdmi_diag_clear       (hdmi_diag_clear),
+
+    // DS2 wired controller (read-only bridge registers at 0x0F0/0x0F8)
+    .ds2_buttons           (ds2_buttons),
+    .ds2_analog            (ds2_analog),
+    .ds2_connected         (ds2_connected),
+    .ds2_error             (ds2_error),
+    .ds2_rx_dbg0           (ds2_rx_dbg0),
+    .ds2_rx_dbg1           (ds2_rx_dbg1),
+    .ds2_rx_dbg2           (ds2_rx_dbg2),
+    .ds2_id                (ds2_id),
+    .ds2_cmd_phase         (ds2_cmd_phase),
+    .ds2_init_retry        (ds2_init_retry),
+    .ds2_init_variant      (ds2_init_variant)
 );
 
 // ============================================================================

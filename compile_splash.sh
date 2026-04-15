@@ -9,10 +9,24 @@
 set -e
 
 PROJECT=retroDE_splash
-QUARTUS=/home/ubuntu/altera_pro/25.3.1/quartus/bin
-UBOOT_HEX=/home/ubuntu/FPGA_Projects/retroDE_splash/software/u-boot/spl/u-boot-spl-dtb.hex
+# Resolve paths relative to the script's location so the project tree can be
+# placed anywhere.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-cd "$(dirname "$0")"
+# Quartus binaries: honor QUARTUS_ROOTDIR (Quartus-standard env var), else PATH.
+if [ -n "${QUARTUS_ROOTDIR:-}" ]; then
+    QUARTUS="$QUARTUS_ROOTDIR/bin"
+elif command -v quartus_sh >/dev/null 2>&1; then
+    QUARTUS="$(dirname "$(command -v quartus_sh)")"
+else
+    echo "error: Quartus not found. Set QUARTUS_ROOTDIR or add quartus to PATH." >&2
+    exit 1
+fi
+
+# U-Boot SPL hex: honor UBOOT_HEX env var, else look inside this project.
+UBOOT_HEX="${UBOOT_HEX:-$SCRIPT_DIR/software/u-boot/spl/u-boot-spl-dtb.hex}"
+
+cd "$SCRIPT_DIR"
 
 if [ "${1:-}" = "clean" ]; then
     echo "=== Cleaning output_files ==="

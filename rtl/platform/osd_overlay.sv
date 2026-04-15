@@ -120,7 +120,17 @@ reg        in_osd_x;  // pixel_x is within OSD horizontal range
 reg        in_osd_y;  // pixel_y is within OSD vertical range
 
 // Detect edges
-wire at_osd_x_start = (pixel_x == osd_x);
+//
+// at_osd_x_start MUST be gated with vid_de. Outside of active video,
+// video_timing.sv forces pixel_x to 0 (see video_timing.sv:97), so
+// without this gate a core that sets osd_x=0 would have
+// (pixel_x == osd_x) asserted throughout every hblank/vblank — firing
+// y_advance hundreds of times per scanline and ripping the Y counter
+// through all rows before the first active pixel, producing a
+// single-row OSD in the top-left corner. Gating with vid_de makes
+// osd_x=0 a legal (though unusual) configuration by construction,
+// instead of a silent landmine every future core would have to avoid.
+wire at_osd_x_start = vid_de && (pixel_x == osd_x);
 wire at_osd_y_start = (pixel_y == osd_y) && at_osd_x_start;
 wire past_osd_x_end = (x_col >= osd_cols);
 

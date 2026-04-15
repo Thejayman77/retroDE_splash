@@ -30,6 +30,7 @@
 #include "osd_input.h"
 #include "osd_draw.h"
 #include "input_thread.h"
+#include "ds2_poll_thread.h"
 
 // ---------------------------------------------------------------
 // Defaults
@@ -67,6 +68,9 @@
 #define OSD_TRIG_ROW_MASK    0x1F00u
 #define OSD_TRIG_ROW_SHIFT   8
 #endif
+#ifndef OSD_TRIG_OPEN
+#define OSD_TRIG_OPEN        (1u << 16)
+#endif
 
 // ---------------------------------------------------------------
 // Backend registry
@@ -78,6 +82,7 @@ int g_num_backends = 0;
 extern session_backend_t ao486_backend;
 extern session_backend_t rom_simple_backend;
 extern session_backend_t splash_backend;
+extern session_backend_t coco2_backend;
 
 // ---------------------------------------------------------------
 // Adapter registry (used by rom_simple_backend for ROM parsing)
@@ -96,6 +101,7 @@ static void register_backends(void)
     g_backends[g_num_backends++] = &ao486_backend;
     g_backends[g_num_backends++] = &rom_simple_backend;
     g_backends[g_num_backends++] = &splash_backend;
+    g_backends[g_num_backends++] = &coco2_backend;
 
     // ROM adapters (for rom_simple_backend's ROM parsing)
     g_adapters[g_num_adapters++] = &nes_adapter;
@@ -191,6 +197,8 @@ static int parse_manifest(const char *path)
             strncpy(cur->backend, val, sizeof(cur->backend) - 1);
         } else if (strcmp(key, "config") == 0) {
             strncpy(cur->config, val, sizeof(cur->config) - 1);
+        } else if (strcmp(key, "rom_dir") == 0) {
+            strncpy(cur->rom_dir, val, sizeof(cur->rom_dir) - 1);
         } else if (strcmp(key, "core_id") == 0) {
             cur->expected_core_id = (uint32_t)strtoul(val, NULL, 0);
         } else if (strcmp(key, "min_abi") == 0) {
@@ -599,6 +607,13 @@ int main(int argc, char *argv[])
         core = &g_cores[0];
     }
 
+    session_backend_t *configured_backend = find_backend(core->backend);
+    if (!configured_backend) {
+        fprintf(stderr, "retrodesd: no backend '%s' for core '%s'\n",
+                core->backend, core->id);
+        return 1;
+    }
+
     // ---- Core lifecycle ----
 
     volatile uint8_t *bridge = NULL;
@@ -638,11 +653,22 @@ int main(int argc, char *argv[])
         fprintf(stderr, "retrodesd: warning — osd_input_init failed\n");
     }
 
+    // Start the input thread (evdev gamepad + optional keyboard reading).
+    // Keyboard-derived OSD input is disabled for backends that own
+    // keyboard evdev directly (e.g. ao486, CoCo2).
+    input_thread_set_keyboard_osd_enabled(!configured_backend->owns_keyboard_evdev);
+
     // Start the input thread (evdev gamepad + keyboard reading).
     // Runs inside retrodesd — no separate input_daemon process needed.
     if (input_thread_start() != 0) {
         fprintf(stderr, "retrodesd: warning — input thread failed to start; "
                         "gamepad/keyboard input will be unavailable\n");
+    }
+
+    // Start the DS2 wired controller poll thread (reads FPGA bridge at 1 kHz).
+    if (ds2_poll_thread_start() != 0) {
+        fprintf(stderr, "retrodesd: warning — DS2 poll thread failed to start; "
+                        "wired controller will be unavailable\n");
     }
 
     // Wait for core ready (non-fatal — not all cores assert this bit before
@@ -663,7 +689,7 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    backend = find_backend(core->backend);
+    backend = configured_backend;
     if (!backend) {
         fprintf(stderr, "retrodesd: no backend '%s' for core '%s'\n",
                 core->backend, core->id);
@@ -810,6 +836,12 @@ int main(int argc, char *argv[])
                 backend->osd_scroll(session, -1);
         }
 
+        if (trig & OSD_TRIG_OPEN) {
+            *trigger = OSD_TRIG_OPEN;  // W1C
+            if (osd_owner == OSD_OWNER_BACKEND && backend->osd_enter)
+                backend->osd_enter(session);
+        }
+
         // ---- Handle supervisor requests ----
 handle_svr:
         if (pending_svr.type == SVR_RELOAD_CORE) {
@@ -847,6 +879,8 @@ handle_svr:
                 g_running = 0;
                 break;
             }
+
+            input_thread_set_keyboard_osd_enabled(!backend->owns_keyboard_evdev);
 
             // Reattach osd_input to the new bridge and clear stale state.
             osd_input_rebind(bridge, backend->osd_status_off);
@@ -951,6 +985,17 @@ handle_svr:
                 break;
             }
 
+            session_backend_t *new_backend = find_backend(new_core->backend);
+            if (!new_backend) {
+                fprintf(stderr, "retrodesd: no backend for '%s' — exiting\n", new_core->id);
+                bridge_unmap(bridge, bridge_fd, BRIDGE_SPAN_FULL);
+                bridge = NULL;
+                fabric_unload();
+                g_running = 0;
+                break;
+            }
+            input_thread_set_keyboard_osd_enabled(!new_backend->owns_keyboard_evdev);
+
             // Redirect input owner + clear stale source state. At this
             // point in the switch path, `backend` still points at the OLD
             // backend (the new one isn't selected until after validation
@@ -976,15 +1021,7 @@ handle_svr:
             }
 
             core = new_core;
-            backend = find_backend(core->backend);
-            if (!backend) {
-                fprintf(stderr, "retrodesd: no backend for '%s' — exiting\n", core->id);
-                bridge_unmap(bridge, bridge_fd, BRIDGE_SPAN_FULL);
-                bridge = NULL;
-                fabric_unload();
-                g_running = 0;
-                break;
-            }
+            backend = new_backend;
 
             // Update osd_input with the new backend's OSD_STATUS offset so
             // the debounce gate targets the correct register for this core.
@@ -1069,7 +1106,8 @@ handle_svr:
         backend->destroy(session);
     }
 
-    // Stop the input thread first, then the merge owner, then unmap.
+    // Stop input threads first, then the merge owner, then unmap.
+    ds2_poll_thread_stop();
     input_thread_stop();
     osd_input_shutdown();
 

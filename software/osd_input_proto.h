@@ -51,6 +51,8 @@ enum {
     OSD_INPUT_MSG_SNAPSHOT     = 2,  // client → server: full state of one source
     OSD_INPUT_MSG_HEARTBEAT    = 3,  // client → server: liveness (~2 Hz)
     OSD_INPUT_MSG_GOODBYE      = 4,  // client → server: graceful shutdown
+    OSD_INPUT_MSG_ANALOG       = 5,  // client → server: analog stick state for
+                                     //                  one source (CoCo2, etc.)
 };
 
 // ---------------------------------------------------------------
@@ -124,6 +126,20 @@ typedef struct {
     uint32_t reason;           // future: shutdown code
     uint32_t reserved;
 } __attribute__((packed)) osd_input_msg_goodbye_t;
+
+// ANALOG — full analog-stick state for ONE source. Sent whenever either axis
+// changes outside a deadzone. Separate from SNAPSHOT so analog updates don't
+// force a button-snapshot resend and vice versa. 8-bit per axis, 0-255 range,
+// 128 = stick centered. Matches the CoCo2 hardware DAC comparator range
+// directly; other cores can reinterpret the range as needed.
+typedef struct {
+    osd_input_msg_hdr_t hdr;
+    uint16_t src;              // OSD_INPUT_SRC_REMOTE_*
+    uint16_t flags;            // bit 0 = source connected/present
+    uint8_t  analog_x;         // 0-255, 128 = center
+    uint8_t  analog_y;         // 0-255, 128 = center
+    uint16_t reserved;
+} __attribute__((packed)) osd_input_msg_analog_t;
 
 // Largest message size — used to size the receive buffer on the server side.
 #define OSD_INPUT_MSG_MAX_SIZE 64

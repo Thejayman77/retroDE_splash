@@ -15,6 +15,11 @@
 // osd_input_init(). Returns 0 on success, -1 on error.
 int input_thread_start(void);
 
+// Enable or disable keyboard-driven OSD input in the global input thread.
+// Backends that own keyboard evdev directly should disable this so there is
+// exactly one keyboard reader in the process.
+void input_thread_set_keyboard_osd_enabled(int enabled);
+
 // Signal the input thread to stop and join it. Call from retrodesd
 // shutdown path before osd_input_shutdown().
 void input_thread_stop(void);

@@ -10,6 +10,8 @@
 // Bridge config registers (ABI v1.0, A2600 core):
 //   0x020: CFG0 — packed bitfield (PAL, decomb, color, difficulty, etc.)
 //   0x024: ROM_SIZE_CFG — ROM size in bytes (0 = auto-count from writes)
+//   0x028: CONSOLE_ACTION — write-only, [0]=game_reset, [1]=game_select
+//          (bridge stretches pulse for CDC; auto-clears after 64 sys_clk cycles)
 //
 // ROM window: 0x100000, max 64KB.
 //
@@ -20,6 +22,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include "bridge_common.h"   // for dmb()
 #include <ctype.h>
 #include <sys/stat.h>
 
@@ -28,8 +31,9 @@
 // ---------------------------------------------------------------
 // Bridge layout (A2600-specific)
 // ---------------------------------------------------------------
-#define A2600_ROM_OFF       0x100000        // ROM staging window
-#define A2600_ROM_MAX       (64U * 1024U)   // 64KB max cart
+#define A2600_ROM_OFF           0x100000        // ROM staging window
+#define A2600_ROM_MAX           (64U * 1024U)   // 64KB max cart
+#define A2600_CONSOLE_ACTION    0x028           // write-only: [0]=game_reset, [1]=game_select
 
 // ---------------------------------------------------------------
 // CFG0 bitfield layout (matches a2600_hps_bridge.sv)
@@ -102,14 +106,59 @@ static const char *bs_name(int bs)
     return "??";
 }
 
+// Persistent setting state — survives across ROM loads AND daemon restarts
+// via a2600_settings.cfg on disk.
+static int a2600_scale_mode = 0;   // 0=Integer, 1=Fit, 2=Full
+static int a2600_gamma_en   = 0;   // 0=Off, 1=On
+static int a2600_p1_diff    = 1;   // 0=B(easy), 1=A(hard) — default A like real hardware
+static int a2600_p2_diff    = 1;   // 0=B(easy), 1=A(hard)
+static int a2600_color_bw   = 1;   // 0=B&W, 1=Color — default Color
+static int a2600_settings_loaded = 0;
+
+#define A2600_SETTINGS_PATH "/home/terasic/cores/a2600_settings.cfg"
+
+static void a2600_save_settings(void)
+{
+    FILE *fp = fopen(A2600_SETTINGS_PATH, "w");
+    if (!fp) return;
+    fprintf(fp, "scale=%d\n", a2600_scale_mode);
+    fprintf(fp, "gamma=%d\n", a2600_gamma_en);
+    fprintf(fp, "p1_diff=%d\n", a2600_p1_diff);
+    fprintf(fp, "p2_diff=%d\n", a2600_p2_diff);
+    fprintf(fp, "color=%d\n", a2600_color_bw);
+    fclose(fp);
+}
+
+static void a2600_load_settings(void)
+{
+    if (a2600_settings_loaded) return;
+    a2600_settings_loaded = 1;
+
+    FILE *fp = fopen(A2600_SETTINGS_PATH, "r");
+    if (!fp) return;
+
+    char line[64];
+    while (fgets(line, sizeof(line), fp)) {
+        int val;
+        if (sscanf(line, "scale=%d", &val) == 1) a2600_scale_mode = val & 3;
+        else if (sscanf(line, "gamma=%d", &val) == 1) a2600_gamma_en = val & 1;
+        else if (sscanf(line, "p1_diff=%d", &val) == 1) a2600_p1_diff = val & 1;
+        else if (sscanf(line, "p2_diff=%d", &val) == 1) a2600_p2_diff = val & 1;
+        else if (sscanf(line, "color=%d", &val) == 1) a2600_color_bw = val & 1;
+    }
+    fclose(fp);
+    printf("a2600: loaded settings from %s\n", A2600_SETTINGS_PATH);
+}
+
 static uint32_t build_cfg0(int pal, int decomb, int superchip, int force_bs,
                             int scale_mode, int gamma_en)
 {
     uint32_t cfg = 0;
     cfg |= (pal ? 1u : 0u) << CFG0_PAL_SHIFT;
     cfg |= (decomb ? 1u : 0u) << CFG0_DECOMB_SHIFT;
-    cfg |= 1u << CFG0_COLOR_SHIFT;           // default to color mode
-    cfg |= 3u << CFG0_DIFFICULTY_SHIFT;      // default both difficulty switches high
+    cfg |= (a2600_color_bw ? 1u : 0u) << CFG0_COLOR_SHIFT;
+    cfg |= ((uint32_t)(a2600_p1_diff & 1)) << 3;
+    cfg |= ((uint32_t)(a2600_p2_diff & 1)) << 4;
     cfg |= (superchip ? 1u : 0u) << CFG0_SUPERCHIP_SHIFT;
     cfg |= ((uint32_t)(force_bs & 0xF)) << CFG0_FORCE_BS_SHIFT;
     cfg |= ((uint32_t)(scale_mode & 0x3)) << CFG0_SCALE_SHIFT;
@@ -122,6 +171,7 @@ static uint32_t build_cfg0(int pal, int decomb, int superchip, int force_bs,
 // ---------------------------------------------------------------
 static int a2600_parse_rom(const char *path, rom_info_t *info)
 {
+    a2600_load_settings();  // restore saved preferences from disk
     memset(info, 0, sizeof(*info));
 
     FILE *fp = fopen(path, "rb");
@@ -159,10 +209,10 @@ static int a2600_parse_rom(const char *path, rom_info_t *info)
     // Detect bank-switching from file extension
     int force_bs = detect_force_bs_from_ext(path);
 
-    // Build CFG0 with safe defaults
-    // (PAL=0, decomb=0, superchip=0, scale=integer, vivid=off)
-    int pal = 0, decomb = 0, superchip = 0, scale_mode = 0, gamma_en = 0;
-    uint32_t cfg0 = build_cfg0(pal, decomb, superchip, force_bs, scale_mode, gamma_en);
+    // Build CFG0 using persisted video settings + safe defaults for the rest
+    int pal = 0, decomb = 0, superchip = 0;
+    uint32_t cfg0 = build_cfg0(pal, decomb, superchip, force_bs,
+                                a2600_scale_mode, a2600_gamma_en);
 
     // Config registers:
     //   config[0] = CFG0           (0x020)
@@ -197,8 +247,8 @@ static int a2600_parse_rom(const char *path, rom_info_t *info)
     priv->pal        = pal;
     priv->decomb     = decomb;
     priv->superchip  = superchip;
-    priv->scale_mode = scale_mode;
-    priv->gamma_en   = gamma_en;
+    priv->scale_mode = a2600_scale_mode;
+    priv->gamma_en   = a2600_gamma_en;
     priv->rom_bytes  = (uint32_t)file_size;
     priv->cfg0       = cfg0;
 
@@ -244,6 +294,166 @@ static void a2600_free_info(rom_info_t *info)
 }
 
 // ---------------------------------------------------------------
+// Adapter: video settings — Scale Mode + Vivid/Gamma
+// ---------------------------------------------------------------
+static void a2600_apply_scale(menu_action_ctx_t *ctx, int val)
+{
+    a2600_scale_mode = val;
+    volatile uint32_t *cfg0 = (volatile uint32_t *)(ctx->base + 0x020);
+    uint32_t v = *cfg0;
+    v = (v & ~(0x3u << CFG0_SCALE_SHIFT)) | ((uint32_t)(val & 0x3) << CFG0_SCALE_SHIFT);
+    *cfg0 = v;
+    dmb();
+    a2600_save_settings();
+    printf("a2600: scale_mode set to %d\n", val);
+}
+
+static void a2600_apply_gamma(menu_action_ctx_t *ctx, int val)
+{
+    a2600_gamma_en = val;
+    volatile uint32_t *cfg0 = (volatile uint32_t *)(ctx->base + 0x020);
+    uint32_t v = *cfg0;
+    v = (v & ~(1u << CFG0_GAMMA_SHIFT)) | ((uint32_t)(val & 1) << CFG0_GAMMA_SHIFT);
+    *cfg0 = v;
+    dmb();
+    a2600_save_settings();
+    printf("a2600: gamma_en set to %d\n", val);
+}
+
+static void a2600_apply_p1_diff(menu_action_ctx_t *ctx, int val)
+{
+    a2600_p1_diff = val;
+    volatile uint32_t *cfg0 = (volatile uint32_t *)(ctx->base + 0x020);
+    uint32_t v = *cfg0;
+    v = (v & ~(1u << 3)) | ((uint32_t)(val & 1) << 3);
+    *cfg0 = v;
+    dmb();
+    a2600_save_settings();
+    printf("a2600: P1 difficulty set to %s\n", val ? "A (hard)" : "B (easy)");
+}
+
+static void a2600_apply_p2_diff(menu_action_ctx_t *ctx, int val)
+{
+    a2600_p2_diff = val;
+    volatile uint32_t *cfg0 = (volatile uint32_t *)(ctx->base + 0x020);
+    uint32_t v = *cfg0;
+    v = (v & ~(1u << 4)) | ((uint32_t)(val & 1) << 4);
+    *cfg0 = v;
+    dmb();
+    a2600_save_settings();
+    printf("a2600: P2 difficulty set to %s\n", val ? "A (hard)" : "B (easy)");
+}
+
+static void a2600_apply_color_bw(menu_action_ctx_t *ctx, int val)
+{
+    a2600_color_bw = val;
+    volatile uint32_t *cfg0 = (volatile uint32_t *)(ctx->base + 0x020);
+    uint32_t v = *cfg0;
+    v = (v & ~(1u << CFG0_COLOR_SHIFT)) | ((uint32_t)(val & 1) << CFG0_COLOR_SHIFT);
+    *cfg0 = v;
+    dmb();
+    a2600_save_settings();
+    printf("a2600: Color/BW set to %s\n", val ? "Color" : "B&W");
+}
+
+static int a2600_get_video_settings(video_setting_t settings[], int max)
+{
+    a2600_load_settings();
+    int n = 0;
+    if (n < max) {
+        settings[n] = (video_setting_t){
+            .label      = "Scale",
+            .values     = { "Integer", "Fit", "Full" },
+            .num_values = 3,
+            .current    = a2600_scale_mode,
+            .apply      = a2600_apply_scale,
+        };
+        n++;
+    }
+    if (n < max) {
+        settings[n] = (video_setting_t){
+            .label      = "Vivid Mode",
+            .values     = { "Off", "On" },
+            .num_values = 2,
+            .current    = a2600_gamma_en,
+            .apply      = a2600_apply_gamma,
+        };
+        n++;
+    }
+    if (n < max) {
+        settings[n] = (video_setting_t){
+            .label      = "P1 Difficulty",
+            .values     = { "B (Easy)", "A (Hard)" },
+            .num_values = 2,
+            .current    = a2600_p1_diff,
+            .apply      = a2600_apply_p1_diff,
+        };
+        n++;
+    }
+    if (n < max) {
+        settings[n] = (video_setting_t){
+            .label      = "P2 Difficulty",
+            .values     = { "B (Easy)", "A (Hard)" },
+            .num_values = 2,
+            .current    = a2600_p2_diff,
+            .apply      = a2600_apply_p2_diff,
+        };
+        n++;
+    }
+    if (n < max) {
+        settings[n] = (video_setting_t){
+            .label      = "Color / B&W",
+            .values     = { "B&W", "Color" },
+            .num_values = 2,
+            .current    = a2600_color_bw,
+            .apply      = a2600_apply_color_bw,
+        };
+        n++;
+    }
+    return n;
+}
+
+// ---------------------------------------------------------------
+// Adapter: menu items — Atari console switch actions via OSD
+// ---------------------------------------------------------------
+static void a2600_action_game_reset(menu_action_ctx_t *ctx)
+{
+    volatile uint32_t *reg = (volatile uint32_t *)(ctx->base + A2600_CONSOLE_ACTION);
+    *reg = 0x1;  // bit 0: game reset pulse
+    dmb();
+    printf("a2600: Game Reset triggered\n");
+}
+
+static void a2600_action_game_select(menu_action_ctx_t *ctx)
+{
+    volatile uint32_t *reg = (volatile uint32_t *)(ctx->base + A2600_CONSOLE_ACTION);
+    *reg = 0x2;  // bit 1: game select pulse
+    dmb();
+    printf("a2600: Game Select triggered\n");
+}
+
+static int a2600_get_menu_items(const rom_info_t *info, menu_item_t items[], int max)
+{
+    (void)info;
+    int n = 0;
+    if (n < max) {
+        items[n].label     = "Game Select";
+        items[n].enabled   = 1;
+        items[n].close_osd = 0;  // stay open for rapid multi-press cycling
+        items[n].action    = a2600_action_game_select;
+        n++;
+    }
+    if (n < max) {
+        items[n].label     = "Game Reset";
+        items[n].enabled   = 1;
+        items[n].close_osd = 1;  // close OSD to see game restart
+        items[n].action    = a2600_action_game_reset;
+        n++;
+    }
+    return n;
+}
+
+// ---------------------------------------------------------------
 // A2600 adapter instance
 // ---------------------------------------------------------------
 static const char *a2600_exts[] = {
@@ -263,5 +473,6 @@ core_adapter_t a2600_adapter = {
     .print_info     = a2600_print_info,
     .get_save_size_from_header = a2600_get_save_size_from_header,
     .free_info      = a2600_free_info,
-    .get_menu_items = NULL,
+    .get_menu_items     = a2600_get_menu_items,
+    .get_video_settings = a2600_get_video_settings,
 };

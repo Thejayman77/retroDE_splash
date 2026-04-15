@@ -27,6 +27,7 @@
 
 #include "input_common.h"
 #include "core_adapter.h"
+#include "save_helpers.h"
 
 // ---------------------------------------------------------------
 // Adapter registry
@@ -49,8 +50,6 @@ static void register_adapters(void)
 // Globals
 // ---------------------------------------------------------------
 #define BRIDGE_SPAN       0x200000        // 2MB bridge window
-#define SAVE_BRAM_OFF     0x080000        // ABI v1.0: Save BRAM data window (64KB)
-#define SAVE_BRAM_MAX     65536           // 64KB max save BRAM (hardware backing)
 #define CONFIG_BASE_OFF   0x00020         // ABI v1.0: Core-specific config base (0x020–0x03C)
 
 #define dmb()  __asm__ volatile("dmb oshst" ::: "memory")
@@ -118,31 +117,7 @@ typedef struct {
 static osd_item_t g_menu[MAX_MENU_ITEMS];
 static int g_menu_count;
 
-// ---------------------------------------------------------------
-// CRC32 (table-based, IEEE 802.3 polynomial)
-// ---------------------------------------------------------------
-static uint32_t crc32_table[256];
-static int crc32_ready = 0;
-
-static void crc32_init(void)
-{
-    for (uint32_t i = 0; i < 256; i++) {
-        uint32_t c = i;
-        for (int j = 0; j < 8; j++)
-            c = (c >> 1) ^ ((c & 1) ? 0xEDB88320u : 0);
-        crc32_table[i] = c;
-    }
-    crc32_ready = 1;
-}
-
-static uint32_t crc32_calc(const uint8_t *data, size_t len)
-{
-    if (!crc32_ready) crc32_init();
-    uint32_t crc = 0xFFFFFFFF;
-    for (size_t i = 0; i < len; i++)
-        crc = crc32_table[(crc ^ data[i]) & 0xFF] ^ (crc >> 8);
-    return crc ^ 0xFFFFFFFF;
-}
+// CRC32 — now in save_helpers.c (save_crc32)
 
 // ---------------------------------------------------------------
 // SHA-256 (minimal, public domain)
@@ -237,58 +212,7 @@ static void compute_rom_hash(rom_info_t *info)
     free(buf);
 }
 
-// ---------------------------------------------------------------
-// Savestate file header (80 bytes, backward-compatible with NES)
-// ---------------------------------------------------------------
-#define SS_FORMAT_VER  1
-#define SS_MAGIC       "RDS\x01"
-
-typedef struct __attribute__((packed)) {
-    uint8_t  magic[4];          // "RDS\x01"
-    uint32_t format_version;    // 1
-    uint32_t payload_size;      // bytes
-    uint32_t payload_crc32;
-    uint8_t  rom_sha256[32];
-    uint32_t core_u32_0;        // NES: mapper_number
-    uint32_t core_u32_1;        // NES: prg_size
-    uint32_t core_u32_2;        // NES: chr_size
-    uint32_t core_u32_3;        // NES: save_bram_size
-    uint64_t core_u64;          // NES: mapper_flags
-    uint32_t core_build_id;
-    uint32_t reserved;
-} ss_header_t;
-
-// ---------------------------------------------------------------
-// Path helpers
-// ---------------------------------------------------------------
-static char *derive_path_ext(const char *rom_path, const char *ext)
-{
-    size_t len = strlen(rom_path);
-    size_t ext_len = strlen(ext);
-    char *path = (char *)malloc(len + ext_len + 2);
-    if (!path) return NULL;
-    strcpy(path, rom_path);
-    char *dot = strrchr(path, '.');
-    char *slash = strrchr(path, '/');
-    if (dot && (!slash || dot > slash))
-        strcpy(dot, ext);
-    else
-        strcat(path, ext);
-    return path;
-}
-
-static char *derive_save_path(const char *rom_path)
-{
-    const char *ext = g_adapter->save_ext ? g_adapter->save_ext : ".srm";
-    return derive_path_ext(rom_path, ext);
-}
-
-static char *derive_ss_path(const char *rom_path, int slot)
-{
-    char ext[8];
-    snprintf(ext, sizeof(ext), ".ss%d", slot);
-    return derive_path_ext(rom_path, ext);
-}
+// ss_header_t, SS_MAGIC, SS_FORMAT_VER, path helpers — now in save_helpers.h/c
 
 // ---------------------------------------------------------------
 // Save BRAM helpers (generic — any core with ABI v1.0 save window)
@@ -307,429 +231,47 @@ static void push_rom_data(volatile uint8_t *base, uint32_t window_off,
     }
 }
 
+// SRAM + savestate I/O — now in save_helpers.c/h
+// Thin wrappers for call-site compatibility (pass globals to shared helpers)
+static char *derive_save_path(const char *rom_path)
+{
+    return save_derive_srm_path(rom_path, g_adapter ? g_adapter->save_ext : NULL);
+}
+
+static char *derive_ss_path(const char *rom_path, int slot)
+{
+    return save_derive_ss_path(rom_path, slot);
+}
+
+// Thin wrappers for remaining call-site compatibility
 static int load_srm(volatile uint8_t *base, const char *srm_path, int save_size)
 {
-    FILE *fp = fopen(srm_path, "rb");
-    if (!fp) return -1;
-
-    uint8_t buf[SAVE_BRAM_MAX];
-    memset(buf, 0, save_size);
-    size_t n = fread(buf, 1, save_size, fp);
-    fclose(fp);
-
-    if (n == 0) return -1;
-
-    printf("[LOAD-DIAG] Loading %d bytes from %s (file had %zu). First 32:", save_size, srm_path, n);
-    for (int i = 0; i < 32 && i < save_size; i++)
-        printf(" %02X", buf[i]);
-    printf("\n");
-
-    volatile uint32_t *dst = (volatile uint32_t *)(base + SAVE_BRAM_OFF);
-    for (uint32_t i = 0; i < (uint32_t)save_size / 4; i++) {
-        uint32_t word;
-        memcpy(&word, buf + i * 4, 4);
-        dst[i] = word;
-    }
-    dmb();
-
-    // Readback verification
-    volatile uint32_t *vrfy = (volatile uint32_t *)(base + SAVE_BRAM_OFF);
-    int mismatch = 0;
-    for (uint32_t i = 0; i < 8; i++) {
-        uint32_t expected, actual;
-        memcpy(&expected, buf + i * 4, 4);
-        actual = vrfy[i];
-        if (actual != expected) {
-            printf("[LOAD-DIAG] MISMATCH word %u: wrote 0x%08X, read 0x%08X\n", i, expected, actual);
-            mismatch++;
-        }
-    }
-    if (!mismatch)
-        printf("[LOAD-DIAG] Readback OK (first 32 bytes verified)\n");
-
-    return (int)n;
+    return save_load_srm(base, srm_path, save_size);
 }
 
 static void zero_save_bram(volatile uint8_t *base, int size)
 {
-    volatile uint32_t *dst = (volatile uint32_t *)(base + SAVE_BRAM_OFF);
-    for (uint32_t i = 0; i < (uint32_t)size / 4; i++)
-        dst[i] = 0;
-    dmb();
+    save_zero_bram(base, size);
 }
 
 static uint32_t read_save_seq(volatile uint8_t *base)
 {
-    volatile uint32_t *reg = (volatile uint32_t *)(base + SAVE_SEQ_OFF);
-    return *reg;
+    return save_read_seq(base);
 }
 
 static int save_srm(volatile uint8_t *base, const char *srm_path, int save_size)
 {
-    uint8_t buf[SAVE_BRAM_MAX];
-    volatile uint32_t *src = (volatile uint32_t *)(base + SAVE_BRAM_OFF);
-    int consistent = 0;
-
-    for (int attempt = 0; attempt < 5; attempt++) {
-        uint32_t seq0 = read_save_seq(base);
-        dmb();
-
-        for (uint32_t i = 0; i < (uint32_t)save_size / 4; i++) {
-            uint32_t word = src[i];
-            memcpy(buf + i * 4, &word, 4);
-        }
-
-        dmb();
-        uint32_t seq1 = read_save_seq(base);
-
-        if (seq0 == seq1) {
-            consistent = 1;
-            break;
-        }
-        printf("[SAVE] Seq mismatch (%u->%u), retry %d/5\n", seq0, seq1, attempt + 1);
-        usleep(1000);
-    }
-
-    if (!consistent) {
-        fprintf(stderr, "[SAVE] Failed to get consistent snapshot after 5 retries\n");
-        return -1;
-    }
-
-    int nonzero = 0;
-    for (int i = 0; i < save_size; i++)
-        if (buf[i]) nonzero++;
-    printf("[SAVE-DIAG] %d/%d bytes non-zero. First 32:", nonzero, save_size);
-    for (int i = 0; i < 32 && i < save_size; i++)
-        printf(" %02X", buf[i]);
-    printf("\n");
-
-    char tmp_path[512];
-    snprintf(tmp_path, sizeof(tmp_path), "%s.tmp", srm_path);
-
-    int fd_srm = open(tmp_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-    if (fd_srm < 0) {
-        perror("open .srm.tmp for write");
-        return -1;
-    }
-
-    ssize_t n = write(fd_srm, buf, save_size);
-    if (n != save_size) {
-        perror("write .srm.tmp");
-        close(fd_srm);
-        unlink(tmp_path);
-        return -1;
-    }
-
-    fsync(fd_srm);
-    close(fd_srm);
-
-    if (rename(tmp_path, srm_path) != 0) {
-        perror("rename .srm.tmp -> .srm");
-        unlink(tmp_path);
-        return -1;
-    }
-
-    volatile uint32_t *pulse_reg = (volatile uint32_t *)(base + CORE_PULSE_OFF);
-    *pulse_reg = CORE_PULSE_DIRTY_CLR;
-    dmb();
-
-    return 0;
+    return save_save_srm(base, srm_path, save_size);
 }
 
-// ---------------------------------------------------------------
-// Savestate save/load (generic FIFO streaming)
-// ---------------------------------------------------------------
 static int save_state(volatile uint8_t *base, const char *rom_path, int slot)
 {
-    volatile uint32_t *ss_cmd    = (volatile uint32_t *)(base + SS_CMD_OFF);
-    volatile uint32_t *ss_status = (volatile uint32_t *)(base + SS_STATUS_OFF_SS);
-    volatile uint32_t *ss_lo     = (volatile uint32_t *)(base + SS_DATA_LO_OFF);
-    volatile uint32_t *ss_hi     = (volatile uint32_t *)(base + SS_DATA_HI_OFF);
-    volatile uint32_t *ss_total  = (volatile uint32_t *)(base + SS_TOTAL_OFF);
-
-    uint32_t st = *ss_status;
-    if (!(st & SS_STATUS_MAPPER_SS)) {
-        printf("[SS] Core does not support savestates\n");
-        return -1;
-    }
-    if (st & SS_STATUS_BUSY) {
-        printf("[SS] Savestate operation already in progress\n");
-        return -1;
-    }
-
-    uint32_t total_words = *ss_total;
-    size_t payload_bytes = (size_t)total_words * 8;
-    uint8_t *payload = (uint8_t *)malloc(payload_bytes);
-    if (!payload) {
-        fprintf(stderr, "[SS] Failed to allocate %zu bytes for payload\n", payload_bytes);
-        return -1;
-    }
-
-    printf("[SS] Save slot %d: triggering save (%u words = %zu bytes)...\n",
-           slot, total_words, payload_bytes);
-
-    *ss_cmd = 0x01;
-    dmb();
-
-    // Drain save FIFO
-    uint32_t idx = 0;
-    int timeout_ms = 5000;
-    struct timespec t_start;
-    clock_gettime(CLOCK_MONOTONIC, &t_start);
-
-    while (idx < total_words) {
-        st = *ss_status;
-
-        if (!(st & SS_STATUS_SAVE_EMPTY)) {
-            int usedw = (st >> SS_SAVE_USEDW_SHIFT) & 0xFF;
-            if (usedw == 0 && (st & SS_STATUS_SAVE_FULL))
-                usedw = 256;
-            if (usedw == 0) usedw = 1;
-            int batch = usedw;
-            if (idx + (uint32_t)batch > total_words)
-                batch = (int)(total_words - idx);
-            for (int i = 0; i < batch; i++) {
-                uint32_t lo = *ss_lo;
-                uint32_t hi = *ss_hi;
-                memcpy(payload + idx * 8, &lo, 4);
-                memcpy(payload + idx * 8 + 4, &hi, 4);
-                idx++;
-            }
-        } else if (st & SS_STATUS_DONE) {
-            break;
-        }
-
-        struct timespec now;
-        clock_gettime(CLOCK_MONOTONIC, &now);
-        long elapsed = (now.tv_sec - t_start.tv_sec) * 1000 +
-                       (now.tv_nsec - t_start.tv_nsec) / 1000000;
-        if (elapsed > timeout_ms) {
-            fprintf(stderr, "[SS] Save timeout (%u/%u words drained)\n", idx, total_words);
-            free(payload);
-            return -1;
-        }
-    }
-
-    if (idx < total_words) {
-        fprintf(stderr, "[SS] Short drain: got %u/%u words\n", idx, total_words);
-        free(payload);
-        return -1;
-    }
-
-    printf("[SS] Drained %u words\n", idx);
-
-    // Rotate: move last word (header) to front (load order)
-    {
-        uint8_t hdr_word[8];
-        memcpy(hdr_word, payload + (total_words - 1) * 8, 8);
-        memmove(payload + 8, payload, (total_words - 1) * 8);
-        memcpy(payload, hdr_word, 8);
-    }
-
-    // Build file header
-    ss_header_t hdr;
-    memset(&hdr, 0, sizeof(hdr));
-    memcpy(hdr.magic, SS_MAGIC, 4);
-    hdr.format_version = SS_FORMAT_VER;
-    hdr.payload_size   = (uint32_t)payload_bytes;
-    hdr.payload_crc32  = crc32_calc(payload, payload_bytes);
-    memcpy(hdr.rom_sha256, g_rom_info.rom_sha256, 32);
-    hdr.core_u32_0     = g_rom_info.ss_meta_u32[0];
-    hdr.core_u32_1     = g_rom_info.ss_meta_u32[1];
-    hdr.core_u32_2     = g_rom_info.ss_meta_u32[2];
-    hdr.core_u32_3     = g_rom_info.ss_meta_u32[3];
-    hdr.core_u64       = g_rom_info.ss_meta_u64;
-    hdr.core_build_id  = g_adapter->core_build_id;
-
-    char *ss_path = derive_ss_path(rom_path, slot);
-    if (!ss_path) { free(payload); return -1; }
-
-    char tmp_path[512];
-    snprintf(tmp_path, sizeof(tmp_path), "%s.tmp", ss_path);
-
-    int fd_ss = open(tmp_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-    if (fd_ss < 0) {
-        perror("[SS] open tmp");
-        free(payload); free(ss_path);
-        return -1;
-    }
-
-    ssize_t n = write(fd_ss, &hdr, sizeof(hdr));
-    if (n != sizeof(hdr)) { perror("[SS] write header"); goto fail_write; }
-    n = write(fd_ss, payload, payload_bytes);
-    if (n != (ssize_t)payload_bytes) { perror("[SS] write payload"); goto fail_write; }
-
-    fsync(fd_ss);
-    close(fd_ss);
-    free(payload);
-
-    if (rename(tmp_path, ss_path) != 0) {
-        perror("[SS] rename");
-        unlink(tmp_path);
-        free(ss_path);
-        return -1;
-    }
-
-    printf("[SS] Saved slot %d: %s (CRC32=%08X)\n", slot, ss_path, hdr.payload_crc32);
-    free(ss_path);
-    return 0;
-
-fail_write:
-    close(fd_ss);
-    unlink(tmp_path);
-    free(payload);
-    free(ss_path);
-    return -1;
+    return save_save_state(base, rom_path, slot, &g_rom_info, g_adapter);
 }
 
 static int load_state(volatile uint8_t *base, const char *rom_path, int slot)
 {
-    volatile uint32_t *ss_cmd    = (volatile uint32_t *)(base + SS_CMD_OFF);
-    volatile uint32_t *ss_status = (volatile uint32_t *)(base + SS_STATUS_OFF_SS);
-    volatile uint32_t *ss_lo     = (volatile uint32_t *)(base + SS_DATA_LO_OFF);
-    volatile uint32_t *ss_hi     = (volatile uint32_t *)(base + SS_DATA_HI_OFF);
-    volatile uint32_t *ss_total  = (volatile uint32_t *)(base + SS_TOTAL_OFF);
-
-    char *ss_path = derive_ss_path(rom_path, slot);
-    if (!ss_path) return -1;
-
-    FILE *fp = fopen(ss_path, "rb");
-    if (!fp) {
-        printf("[SS] Slot %d empty: %s\n", slot, ss_path);
-        free(ss_path);
-        return -1;
-    }
-
-    ss_header_t hdr;
-    if (fread(&hdr, 1, sizeof(hdr), fp) != sizeof(hdr)) {
-        fprintf(stderr, "[SS] Truncated header in %s\n", ss_path);
-        fclose(fp); free(ss_path);
-        return -1;
-    }
-
-    if (memcmp(hdr.magic, SS_MAGIC, 4) != 0 || hdr.format_version != SS_FORMAT_VER) {
-        fprintf(stderr, "[SS] Invalid magic/version in %s\n", ss_path);
-        fclose(fp); free(ss_path);
-        return -1;
-    }
-
-    if (memcmp(hdr.rom_sha256, g_rom_info.rom_sha256, 32) != 0) {
-        fprintf(stderr, "[SS] ROM hash mismatch — savestate is for a different game\n");
-        fclose(fp); free(ss_path);
-        return -1;
-    }
-
-    if (hdr.core_build_id != g_adapter->core_build_id) {
-        fprintf(stderr, "[SS] Core build ID mismatch (file=%u, running=%u)\n",
-                hdr.core_build_id, g_adapter->core_build_id);
-        fclose(fp); free(ss_path);
-        return -1;
-    }
-
-    uint8_t *payload = (uint8_t *)malloc(hdr.payload_size);
-    if (!payload) {
-        fprintf(stderr, "[SS] Failed to allocate %u bytes\n", hdr.payload_size);
-        fclose(fp); free(ss_path);
-        return -1;
-    }
-    if (fread(payload, 1, hdr.payload_size, fp) != hdr.payload_size) {
-        fprintf(stderr, "[SS] Truncated payload in %s\n", ss_path);
-        free(payload); fclose(fp); free(ss_path);
-        return -1;
-    }
-    fclose(fp);
-
-    uint32_t crc = crc32_calc(payload, hdr.payload_size);
-    if (crc != hdr.payload_crc32) {
-        fprintf(stderr, "[SS] CRC32 mismatch (file=%08X, calc=%08X)\n",
-                hdr.payload_crc32, crc);
-        free(payload); free(ss_path);
-        return -1;
-    }
-
-    uint32_t st = *ss_status;
-    if (st & SS_STATUS_BUSY) {
-        fprintf(stderr, "[SS] Hardware busy\n");
-        free(payload); free(ss_path);
-        return -1;
-    }
-
-    if (hdr.payload_size % 8 != 0) {
-        fprintf(stderr, "[SS] Payload size %u not 8-byte aligned\n", hdr.payload_size);
-        free(payload); free(ss_path);
-        return -1;
-    }
-    uint32_t total_words = hdr.payload_size / 8;
-    uint32_t hw_total = *ss_total;
-    if (total_words != hw_total) {
-        fprintf(stderr, "[SS] Payload word count mismatch (file=%u, hw=%u)\n",
-                total_words, hw_total);
-        free(payload); free(ss_path);
-        return -1;
-    }
-
-    printf("[SS] Loading slot %d: %s (%u words)...\n", slot, ss_path, total_words);
-
-    *ss_cmd = 0x02;
-    dmb();
-
-    uint32_t idx = 0;
-    int timeout_ms = 5000;
-    struct timespec t_start;
-    clock_gettime(CLOCK_MONOTONIC, &t_start);
-
-    while (idx < total_words) {
-        st = *ss_status;
-
-        if (!(st & SS_STATUS_LOAD_FULL)) {
-            int load_usedw = (st >> SS_LOAD_USEDW_SHIFT) & 0xFF;
-            int space = 256 - load_usedw;
-            if (space > 16) space -= 16;
-            else space = 1;
-            int batch = space;
-            if (idx + (uint32_t)batch > total_words)
-                batch = (int)(total_words - idx);
-            for (int i = 0; i < batch; i++) {
-                uint32_t lo, hi;
-                memcpy(&lo, payload + idx * 8, 4);
-                memcpy(&hi, payload + idx * 8 + 4, 4);
-                *ss_lo = lo;
-                *ss_hi = hi;
-                idx++;
-            }
-            dmb();
-        }
-
-        struct timespec now;
-        clock_gettime(CLOCK_MONOTONIC, &now);
-        long elapsed = (now.tv_sec - t_start.tv_sec) * 1000 +
-                       (now.tv_nsec - t_start.tv_nsec) / 1000000;
-        if (elapsed > timeout_ms) {
-            st = *ss_status;
-            fprintf(stderr, "[SS] Load timeout (%u/%u words pushed) SS_STATUS=0x%08X\n",
-                    idx, total_words, st);
-            free(payload); free(ss_path);
-            return -1;
-        }
-    }
-
-    free(payload);
-
-    for (int w = 0; w < 500; w++) {
-        st = *ss_status;
-        if (st & SS_STATUS_DONE) break;
-        usleep(1000);
-    }
-
-    if (!(st & SS_STATUS_DONE)) {
-        fprintf(stderr, "[SS] Load did not complete SS_STATUS=0x%08X\n", st);
-        free(ss_path);
-        return -1;
-    }
-
-    printf("[SS] Loaded slot %d OK\n", slot);
-    free(ss_path);
-    return 0;
+    return save_load_state(base, rom_path, slot, &g_rom_info, g_adapter);
 }
 
 // ---------------------------------------------------------------

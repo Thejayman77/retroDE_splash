@@ -426,5 +426,6 @@ core_adapter_t nes_adapter = {
     .print_info     = nes_print_info,
     .get_save_size_from_header = nes_get_save_size_from_header,
     .free_info      = nes_free_info,
-    .get_menu_items = NULL,
+    .get_menu_items     = NULL,
+    .get_video_settings = NULL,
 };

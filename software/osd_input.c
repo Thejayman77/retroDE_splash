@@ -30,6 +30,14 @@ typedef struct {
     uint32_t buttons_raw;      // contributes to INPUT_P1_RAW (P1 sources only)
     int      connected;        // 0 after explicit disconnect / never seen
     uint64_t last_update_ms;
+
+    // Analog stick state — primarily used by CoCo2 (DAC comparator via
+    // bridge offset 0x028) but stored generically in case other cores
+    // grow analog needs. Range 0-255, 128 = stick centered. Updated
+    // independently of buttons_* so a cart can use analog and digital
+    // simultaneously without one pathway invalidating the other.
+    uint8_t  analog_x;
+    uint8_t  analog_y;
 } osd_input_src_state_t;
 
 // ---------------------------------------------------------------
@@ -86,6 +94,9 @@ static struct {
     uint32_t              last_p2;
     uint32_t              last_raw;
 
+    // Input source filter for diagnostic isolation
+    osd_input_filter_t    filter;
+
     // Test mode: when set, use this clock instead of CLOCK_MONOTONIC.
     // The test advances it manually via osd_input_test_advance_clock().
     int                   test_clock_enabled;
@@ -114,6 +125,11 @@ static uint64_t now_ms(void)
 // Must be called with g.lock held.
 static uint32_t debounce_apply(osd_input_debounce_t *d, uint32_t raw)
 {
+#if OSD_INPUT_RELEASE_DEBOUNCE_MS == 0
+    // Debounce disabled — pass through unchanged
+    d->prev_raw = raw;
+    return raw;
+#endif
     uint64_t ms = now_ms();
     uint32_t falling = d->prev_raw & ~raw & DEBOUNCE_BIT_MASK;
     uint32_t out = raw;
@@ -149,60 +165,62 @@ static void recompute_and_write_locked(void)
 {
     if (!g.bridge) return;
 
-    // ---- Assemble P1-facing state ----
-    // INPUT_P1 (0x040, core-facing, remapped) = keyboard + remapped P1 gamepad
-    // INPUT_P1_RAW (0x048, OSD-facing)        = keyboard + raw P1 gamepad
+    // ---- Determine filter + OSD state ----
+    int osd_open_early = 0;
+    if (g.osd_status_off != 0) {
+        volatile uint32_t *osd_status =
+            (volatile uint32_t *)(g.bridge + g.osd_status_off);
+        osd_open_early = (*osd_status & 0x1u) ? 1 : 0;
+    }
+    // Filter bypassed when OSD is open — all sources contribute for menu recovery
+    osd_input_filter_t eff_filter = osd_open_early ? OSD_INPUT_FILTER_ALL : g.filter;
+
+    // ---- Assemble P1-facing state (gameplay lane — filter applies) ----
     uint32_t p1_remapped_pre = 0;
     uint32_t p1_raw_pre      = 0;
 
+    // Keyboard: always contributes to raw lane (menu recovery);
+    // contributes to gameplay lane only when filter is ALL
     if (g.sources[OSD_INPUT_SRC_KEYBOARD].connected) {
-        // Keyboard has no remap — same bitmap feeds both lanes.
         uint32_t b = g.sources[OSD_INPUT_SRC_KEYBOARD].buttons_remapped;
-        p1_remapped_pre |= b;
-        p1_raw_pre      |= b;
+        p1_raw_pre |= b;  // always in raw (menu lane)
+        if (eff_filter == OSD_INPUT_FILTER_ALL)
+            p1_remapped_pre |= b;
     }
-    if (g.sources[OSD_INPUT_SRC_P1_GAMEPAD].connected) {
+
+    // BT gamepad: contributes when filter is ALL or BT_ONLY
+    if (g.sources[OSD_INPUT_SRC_P1_GAMEPAD].connected &&
+        (eff_filter == OSD_INPUT_FILTER_ALL || eff_filter == OSD_INPUT_FILTER_BT_ONLY)) {
         p1_remapped_pre |= g.sources[OSD_INPUT_SRC_P1_GAMEPAD].buttons_remapped;
         p1_raw_pre      |= g.sources[OSD_INPUT_SRC_P1_GAMEPAD].buttons_raw;
     }
+
+    // KBD remote: same rules as keyboard
     if (g.sources[OSD_INPUT_SRC_KBD_REMOTE].connected) {
         uint32_t b = g.sources[OSD_INPUT_SRC_KBD_REMOTE].buttons_remapped;
+        p1_raw_pre |= b;
+        if (eff_filter == OSD_INPUT_FILTER_ALL)
+            p1_remapped_pre |= b;
+    }
+
+    // DS2 wired: contributes when filter is ALL or DS2_ONLY
+    if (g.sources[OSD_INPUT_SRC_DS2_WIRED].connected &&
+        (eff_filter == OSD_INPUT_FILTER_ALL || eff_filter == OSD_INPUT_FILTER_DS2_ONLY)) {
+        uint32_t b = g.sources[OSD_INPUT_SRC_DS2_WIRED].buttons_remapped;
         p1_remapped_pre |= b;
-        p1_raw_pre      |= b;
+        p1_raw_pre      |= b;  // DS2 has no remap — same for both lanes
     }
 
     // ---- Assemble P2-facing state ----
     uint32_t p2_remapped_pre = 0;
-    if (g.sources[OSD_INPUT_SRC_P2_GAMEPAD].connected) {
+    if (g.sources[OSD_INPUT_SRC_P2_GAMEPAD].connected &&
+        (eff_filter == OSD_INPUT_FILTER_ALL || eff_filter == OSD_INPUT_FILTER_BT_ONLY)) {
         p2_remapped_pre |= g.sources[OSD_INPUT_SRC_P2_GAMEPAD].buttons_remapped;
     }
 
     // ---- Debounce gate: skip entirely when OSD is open ----
-    // Release debounce exists to paper over Bluetooth dropouts during
-    // gameplay. Menu interaction is human-paced (hundreds of ms between
-    // intentional presses) and must see immediate edges so that tapping
-    // A twice in a row really does register as two actions (e.g. cycling
-    // the ao486 CPU-speed options).
-    //
-    // OSD_STATUS's bridge offset varies per core: common ABI puts it at
-    // 0x104, legacy ao486 at 0x404. Retrodesd supplies the correct offset
-    // via osd_input_init() / osd_input_rebind(). If for any reason the
-    // offset is unset (e.g. init fallback path), we skip the read and
-    // default to "OSD closed" — debounce applies as usual, which matches
-    // the pre-gate behavior.
-    //
-    // A stale-read race with the FSM's own osd_active transition is
-    // benign: worst case a single update's worth of input gets the wrong
-    // debounce treatment, which a human can't notice.
-    int osd_open = 0;
-    if (g.osd_status_off != 0) {
-        volatile uint32_t *osd_status =
-            (volatile uint32_t *)(g.bridge + g.osd_status_off);
-        osd_open = (*osd_status & 0x1u) ? 1 : 0;
-    }
-
     uint32_t p1_remapped, p1_raw, p2_remapped;
-    if (osd_open) {
+    if (osd_open_early) {
         // Pass-through: reset the per-lane debounce edge state so the
         // first release event AFTER the OSD closes is treated as a
         // fresh edge, not a continuation of a stale window.
@@ -231,6 +249,7 @@ static void recompute_and_write_locked(void)
     *reg_p1  = p1_remapped;
     *reg_p2  = p2_remapped;
     *reg_raw = p1_raw;
+    DMB_OSHST();  // ensure all bridge writes are visible before mutex release
 
     g.last_p1  = p1_remapped;
     g.last_p2  = p2_remapped;
@@ -243,6 +262,37 @@ static void recompute_and_write_locked(void)
 void osd_input_update_local(osd_input_src_t src, uint32_t buttons)
 {
     osd_input_update_local_ext(src, buttons, buttons);
+}
+
+// ---------------------------------------------------------------
+// Analog-stick update (unused by most cores; CoCo2 is the first consumer)
+// ---------------------------------------------------------------
+void osd_input_update_analog(osd_input_src_t src, uint8_t x, uint8_t y)
+{
+    if ((unsigned)src >= OSD_INPUT_SRC_COUNT) return;
+    pthread_mutex_lock(&g.lock);
+    g.sources[src].analog_x = x;
+    g.sources[src].analog_y = y;
+    // Don't flip `connected` from analog — buttons_* path is the canonical
+    // presence indicator. Don't recompute register writes either; analog
+    // isn't merged into the button registers, it's read per-core through
+    // osd_input_get_analog() below.
+    pthread_mutex_unlock(&g.lock);
+}
+
+// Read the analog axes for a given source. If the source is disconnected
+// or has never reported, returns centered (128, 128). Thread-safe.
+void osd_input_get_analog(osd_input_src_t src, uint8_t *x_out, uint8_t *y_out)
+{
+    uint8_t x = 128, y = 128;
+    if ((unsigned)src < OSD_INPUT_SRC_COUNT) {
+        pthread_mutex_lock(&g.lock);
+        x = g.sources[src].analog_x;
+        y = g.sources[src].analog_y;
+        pthread_mutex_unlock(&g.lock);
+    }
+    if (x_out) *x_out = x;
+    if (y_out) *y_out = y;
 }
 
 void osd_input_update_local_ext(osd_input_src_t src,
@@ -275,6 +325,91 @@ void osd_input_reset_all(void)
     memset(&g.debounce_p1_remapped, 0, sizeof(g.debounce_p1_remapped));
     memset(&g.debounce_p1_raw,      0, sizeof(g.debounce_p1_raw));
     memset(&g.debounce_p2,          0, sizeof(g.debounce_p2));
+    recompute_and_write_locked();
+    pthread_mutex_unlock(&g.lock);
+}
+
+// ---------------------------------------------------------------
+// Active debounce tick
+// ---------------------------------------------------------------
+// Check all three debounce lanes for expired timers. If any timer
+// expired, recompute and rewrite the bridge registers so the held
+// bit finally drops. Called every poll iteration from the input thread.
+void osd_input_tick(void)
+{
+#if OSD_INPUT_RELEASE_DEBOUNCE_MS == 0
+    return;  // debounce disabled — nothing to expire
+#endif
+    uint64_t ms = now_ms();
+    int any_expired = 0;
+
+    pthread_mutex_lock(&g.lock);
+
+    // Scan all three lanes for active timers that have expired
+    osd_input_debounce_t *lanes[] = {
+        &g.debounce_p1_remapped,
+        &g.debounce_p1_raw,
+        &g.debounce_p2,
+    };
+    for (int lane = 0; lane < 3; lane++) {
+        for (int i = 0; i < DEBOUNCE_BIT_COUNT; i++) {
+            if (lanes[lane]->release_at_ms[i] != 0 &&
+                ms >= lanes[lane]->release_at_ms[i]) {
+                lanes[lane]->release_at_ms[i] = 0;
+                any_expired = 1;
+            }
+        }
+    }
+
+    if (any_expired)
+        recompute_and_write_locked();
+
+    pthread_mutex_unlock(&g.lock);
+}
+
+// ---------------------------------------------------------------
+// DS2 wired controller helpers
+// ---------------------------------------------------------------
+int osd_input_read_ds2_regs(uint32_t *status_out, uint32_t *buttons_out)
+{
+    pthread_mutex_lock(&g.lock);
+    if (!g.bridge) {
+        pthread_mutex_unlock(&g.lock);
+        return 0;
+    }
+    volatile uint32_t *ds2_status  = (volatile uint32_t *)(g.bridge + DS2_STATUS_OFF);
+    volatile uint32_t *ds2_buttons = (volatile uint32_t *)(g.bridge + DS2_BUTTONS_OFF);
+    *status_out  = *ds2_status;
+    *buttons_out = *ds2_buttons;
+    pthread_mutex_unlock(&g.lock);
+    return 1;
+}
+
+void osd_input_update_ds2(uint32_t buttons)
+{
+    pthread_mutex_lock(&g.lock);
+    g.sources[OSD_INPUT_SRC_DS2_WIRED].buttons_remapped = buttons;
+    g.sources[OSD_INPUT_SRC_DS2_WIRED].buttons_raw      = buttons;
+    g.sources[OSD_INPUT_SRC_DS2_WIRED].connected        = 1;
+    g.sources[OSD_INPUT_SRC_DS2_WIRED].last_update_ms   = now_ms();
+    recompute_and_write_locked();
+    pthread_mutex_unlock(&g.lock);
+}
+
+void osd_input_disconnect_ds2(void)
+{
+    pthread_mutex_lock(&g.lock);
+    g.sources[OSD_INPUT_SRC_DS2_WIRED].buttons_remapped = 0;
+    g.sources[OSD_INPUT_SRC_DS2_WIRED].buttons_raw      = 0;
+    g.sources[OSD_INPUT_SRC_DS2_WIRED].connected        = 0;
+    recompute_and_write_locked();
+    pthread_mutex_unlock(&g.lock);
+}
+
+void osd_input_set_filter(osd_input_filter_t mode)
+{
+    pthread_mutex_lock(&g.lock);
+    g.filter = mode;
     recompute_and_write_locked();
     pthread_mutex_unlock(&g.lock);
 }

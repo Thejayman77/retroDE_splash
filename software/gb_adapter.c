@@ -326,5 +326,6 @@ core_adapter_t gb_adapter = {
     .print_info     = gb_print_info,
     .get_save_size_from_header = gb_get_save_size_from_header,
     .free_info      = gb_free_info,
-    .get_menu_items = NULL,
+    .get_menu_items     = NULL,
+    .get_video_settings = NULL,
 };

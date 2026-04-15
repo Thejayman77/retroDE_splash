@@ -10,8 +10,7 @@
 // been removed. Gamepad handling is now the sole responsibility of
 // input_daemon, which forwards events to retrodesd over a unix socket, and
 // INPUT_P1_RAW writes go through osd_input_update_local(). See
-// /home/ubuntu/FPGA_Projects/retroDE_splash/docs/phase_a_audit.md for the
-// full rationale.
+// docs/phase_a_audit.md for the full rationale.
 //
 // All state via ao486_session_t *s — no globals.
 // ============================================================================

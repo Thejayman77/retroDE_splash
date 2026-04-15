@@ -1,3 +1,4 @@
+set_global_assignment -name BOARD default
 #============================================================
 # RetroDE Splash Core - Quartus Settings File
 # DE25-Nano Rev B (Agilex 5)
@@ -215,6 +216,10 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to HDMI_TX_D[23]
 set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to HDMI_TX_DE
 set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to HDMI_I2C_SCL
 set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to HDMI_I2C_SDA
+# Open-drain I2C: enable FPGA internal weak pull-ups on both lines.
+# Safe even if the DE25-Nano has external pull-ups on these signals.
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to HDMI_I2C_SCL
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to HDMI_I2C_SDA
 set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to HDMI_TX_INT
 set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to HDMI_I2S
 set_location_assignment PIN_BR6  -to HDMI_LRCLK
@@ -359,47 +364,23 @@ set_global_assignment -name ON_CHIP_BITSTREAM_DECOMPRESSION OFF
 #============================================================
 # Source files
 #============================================================
-set_global_assignment -name SYSTEMVERILOG_FILE retroDE_splash.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/splash_hps_bridge.sv
 
 # Platform shared RTL (canonical copies, owned by this project)
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/osd_overlay.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/osd_font_rom.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/osd_menu_fsm.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/video_timing.sv
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/i2s_tx.sv
-set_global_assignment -name VERILOG_FILE rtl/platform/I2C_HDMI_Config.v
-set_global_assignment -name VERILOG_FILE rtl/platform/I2C_Controller.v
-set_global_assignment -name MIF_FILE rtl/platform/cp437_8x8.mem
-set_global_assignment -name VERILOG_FILE rtl/platform/debounce.v
-set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/glitchless_clkmux.sv
 
 #============================================================
 # Platform Designer / Qsys (local copies, owned by this project)
 #============================================================
-set_global_assignment -name IP_FILE ip/sys_pll.ip
-set_global_assignment -name IP_FILE ip/audio_pll.ip
-set_global_assignment -name IP_FILE qsys/ip/qsys_top/clk_100.ip
-set_global_assignment -name IP_FILE qsys/ip/qsys_top/rst_in.ip
-set_global_assignment -name IP_FILE qsys/ip/qsys_top/user_rst_clkgate_0.ip
-set_global_assignment -name IP_FILE qsys/ip/qsys_top/ext_hps_f2sdram_master.ip
-set_global_assignment -name IP_FILE qsys/hps_subsys/ip/hps_subsys/agilex_hps.ip
-set_global_assignment -name IP_FILE qsys/hps_subsys/ip/qsys_top/emif_io96b_hps.ip
-set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/sysid.ip
-set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/led_pio.ip
-set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/button_pio.ip
-set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/dipsw_pio.ip
-set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0.ip
-set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/periph_clk.ip
-set_global_assignment -name IP_FILE qsys/peripheral_subsys/ip/peripheral_subsys/periph_rst_in.ip
-set_global_assignment -name QSYS_FILE qsys/qsys_top.qsys
-set_global_assignment -name QSYS_FILE qsys/hps_subsys/hps_subsys.qsys
-set_global_assignment -name QSYS_FILE qsys/peripheral_subsys/peripheral_subsys.qsys
 
 #============================================================
 # Timing constraints
 #============================================================
-set_global_assignment -name SDC_FILE retroDE_splash.sdc
+
+#============================================================
+# Preserve f2sdram path — prevent optimization of the ready
+# latency adapter and MPFE hard block connections
+#============================================================
+set_instance_assignment -name PRESERVE_REGISTER ON -to soc_inst|subsys_hps|agilex_hps|intel_agilex_5_soc_inst|sm_mpfe|sundancemesa_mpfe_ready_latency_adp_inst_f2sdram|* -entity retroDE_splash
+set_instance_assignment -name PRESERVE_FANOUT_FREE_NODE ON -to soc_inst|subsys_hps|agilex_hps|intel_agilex_5_soc_inst|sm_mpfe|*f2sdram* -entity retroDE_splash
 
 #============================================================
 # Post-flow RBF generation
@@ -411,7 +392,7 @@ set_global_assignment -name POST_FLOW_SCRIPT_FILE "quartus_sh:post_flow.tcl"
 #============================================================
 set_global_assignment -name FLOW_DISABLE_ASSEMBLER OFF
 set_global_assignment -name FLOW_ENABLE_POWER_ANALYZER ON
-set_global_assignment -name LAST_QUARTUS_VERSION "25.3.1 SP1.02 Pro Edition"
+set_global_assignment -name LAST_QUARTUS_VERSION "26.1.0 Pro Edition"
 set_global_assignment -name POWER_APPLY_THERMAL_MARGIN ADDITIONAL
 set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
 set_global_assignment -name OPTIMIZATION_TECHNIQUE SPEED
@@ -420,3 +401,47 @@ set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
 set_global_assignment -name PWRMGT_VOLTAGE_OUTPUT_FORMAT "LINEAR FORMAT"
 set_global_assignment -name PWRMGT_LINEAR_FORMAT_N "-12"
+set_global_assignment -name SYSTEMVERILOG_FILE retroDE_splash.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/splash_hps_bridge.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/osd_overlay.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/osd_font_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/osd_menu_fsm.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/video_timing.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/i2s_tx.sv
+set_global_assignment -name VERILOG_FILE rtl/platform/I2C_HDMI_Config.v
+set_global_assignment -name VERILOG_FILE rtl/platform/I2C_Controller.v
+set_global_assignment -name MIF_FILE rtl/platform/cp437_8x8.mem
+set_global_assignment -name VERILOG_FILE rtl/platform/debounce.v
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/glitchless_clkmux.sv
+set_global_assignment -name IP_FILE ip/sys_pll.ip
+set_global_assignment -name IP_FILE ip/audio_pll.ip
+set_global_assignment -name IP_FILE ip/qsys_top/clk_100.ip
+set_global_assignment -name IP_FILE ip/qsys_top/rst_in.ip
+set_global_assignment -name IP_FILE ip/qsys_top/user_rst_clkgate_0.ip
+set_global_assignment -name IP_FILE hps_subsys/ip/hps_subsys/agilex_hps.ip
+set_global_assignment -name IP_FILE hps_subsys/ip/qsys_top/emif_io96b_hps.ip
+set_global_assignment -name IP_FILE peripheral_subsys/ip/peripheral_subsys/sysid.ip
+set_global_assignment -name IP_FILE peripheral_subsys/ip/peripheral_subsys/led_pio.ip
+set_global_assignment -name IP_FILE peripheral_subsys/ip/peripheral_subsys/button_pio.ip
+set_global_assignment -name IP_FILE peripheral_subsys/ip/peripheral_subsys/dipsw_pio.ip
+set_global_assignment -name IP_FILE peripheral_subsys/ip/peripheral_subsys/pb_cpu_0.ip
+set_global_assignment -name IP_FILE peripheral_subsys/ip/peripheral_subsys/periph_clk.ip
+set_global_assignment -name IP_FILE peripheral_subsys/ip/peripheral_subsys/periph_rst_in.ip
+set_global_assignment -name QSYS_FILE qsys_top.qsys
+set_global_assignment -name QSYS_FILE hps_subsys/hps_subsys.qsys
+set_global_assignment -name QSYS_FILE peripheral_subsys/peripheral_subsys.qsys
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/platform/ds2_controller.sv
+set_global_assignment -name SDC_FILE retroDE_splash.sdc
+
+#============================================================
+# DS2 Wired Controller (GPIO 0 header, JP1)
+#============================================================
+set_location_assignment PIN_H16 -to GPIO_0_DS2_CLK
+set_location_assignment PIN_Y1  -to GPIO_0_DS2_CMD
+set_location_assignment PIN_C2  -to GPIO_0_DS2_DATA
+set_location_assignment PIN_P1  -to GPIO_0_DS2_ATTN
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to GPIO_0_DS2_CLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to GPIO_0_DS2_CMD
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to GPIO_0_DS2_DATA
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to GPIO_0_DS2_ATTN
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to GPIO_0_DS2_DATA

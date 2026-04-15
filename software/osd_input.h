@@ -47,15 +47,25 @@
 // ---------------------------------------------------------------
 // Source enum (internal identity of each input lane)
 // ---------------------------------------------------------------
-// Wire-compatible numeric values — must match OSD_INPUT_SRC_* in
-// osd_input_proto.h. Keep the two in sync.
 typedef enum {
-    OSD_INPUT_SRC_KEYBOARD       = 0,  // local, fed via osd_input_update_local()
-    OSD_INPUT_SRC_P1_GAMEPAD     = 1,  // remote, fed via socket from input_daemon
-    OSD_INPUT_SRC_P2_GAMEPAD     = 2,  // remote, fed via socket from input_daemon
-    OSD_INPUT_SRC_KBD_REMOTE     = 3,  // reserved for future: kbd-over-socket
-    OSD_INPUT_SRC_COUNT          = 4,
+    OSD_INPUT_SRC_KEYBOARD       = 0,  // local keyboard
+    OSD_INPUT_SRC_P1_GAMEPAD     = 1,  // BT/USB gamepad player 1
+    OSD_INPUT_SRC_P2_GAMEPAD     = 2,  // BT/USB gamepad player 2
+    OSD_INPUT_SRC_KBD_REMOTE     = 3,  // keyboard-over-socket (future)
+    OSD_INPUT_SRC_DS2_WIRED      = 4,  // DS2 wired controller via FPGA bridge
+    OSD_INPUT_SRC_COUNT          = 5,
 } osd_input_src_t;
+
+// ---------------------------------------------------------------
+// Input source filter (for diagnostic isolation)
+// ---------------------------------------------------------------
+typedef enum {
+    OSD_INPUT_FILTER_ALL,         // all sources contribute (default)
+    OSD_INPUT_FILTER_DS2_ONLY,    // only DS2 wired source (gameplay lane)
+    OSD_INPUT_FILTER_BT_ONLY,     // only BT gamepad sources (gameplay lane)
+} osd_input_filter_t;
+
+void osd_input_set_filter(osd_input_filter_t mode);
 
 // ---------------------------------------------------------------
 // Lifecycle
@@ -123,6 +133,41 @@ void osd_input_update_local_ext(osd_input_src_t src,
                                   uint32_t buttons_raw);
 
 // ---------------------------------------------------------------
+// Analog-stick state (currently used only by CoCo2)
+// ---------------------------------------------------------------
+// Thread-safe. The input thread calls osd_input_update_analog() from
+// its ABS_X/ABS_Y handler; per-core backends call osd_input_get_analog()
+// to read the current centered-0..255 value and write it to whatever
+// bridge register their core exposes. Values are 8-bit, 128 = centered.
+// Stored per-source, not merged across sources (unlike buttons).
+void osd_input_update_analog(osd_input_src_t src, uint8_t x, uint8_t y);
+void osd_input_get_analog(osd_input_src_t src, uint8_t *x_out, uint8_t *y_out);
+
+// ---------------------------------------------------------------
+// Active debounce tick — call periodically (every poll iteration)
+// ---------------------------------------------------------------
+// Expires stale release-debounce timers and rewrites bridge registers
+// if any timer expired. This is the active half of the debounce model:
+// debounce_apply() starts timers on button release, and osd_input_tick()
+// ensures they expire even when no new input events arrive.
+//
+// Thread-safe. Intended to be called from the input thread's poll loop.
+void osd_input_tick(void);
+
+// ---------------------------------------------------------------
+// DS2 wired controller helpers
+// ---------------------------------------------------------------
+// Read DS2 bridge registers under the lock (bridge-lifecycle safe).
+// Returns 1 on success, 0 if bridge is unmapped.
+int osd_input_read_ds2_regs(uint32_t *status_out, uint32_t *buttons_out);
+
+// Update DS2 source with new button state (sets connected=1).
+void osd_input_update_ds2(uint32_t buttons);
+
+// Disconnect DS2 source (clears buttons, sets connected=0).
+void osd_input_disconnect_ds2(void);
+
+// ---------------------------------------------------------------
 // Diagnostics / tests
 // ---------------------------------------------------------------
 // Read the last-written value of each merged register. Used by the
@@ -165,6 +210,6 @@ void osd_input_test_advance_clock(int ms);
 // state for this many milliseconds after the source reports release.
 // Absorbs Bluetooth radio dropouts and sub-frame taps. D-pad excluded
 // (L+R / U+D conflicts are worse than a missed tap).
-#define OSD_INPUT_RELEASE_DEBOUNCE_MS 40
+#define OSD_INPUT_RELEASE_DEBOUNCE_MS 12  // 12ms — absorbs Bluetooth radio dropouts
 
 #endif // OSD_INPUT_H
