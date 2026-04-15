@@ -49,6 +49,7 @@ typedef enum {
     ROM_OSD_BROWSER,        // file browser
     ROM_OSD_MAIN_MENU,      // main menu (ROM loaded or not)
     ROM_OSD_SAVE_SELECT,    // save state slot picker
+    ROM_OSD_SAVE_CONFIRM,   // confirm overwrite of occupied save slot
     ROM_OSD_LOAD_SELECT,    // load state slot picker
     ROM_OSD_VIDEO,          // video settings submenu
     ROM_OSD_INPUT,          // input settings submenu
@@ -129,6 +130,9 @@ typedef struct {
     // Adapter-provided video settings (replaces generic video submenu)
     video_setting_t video_settings[MAX_ADAPTER_VIDEO_ITEMS];
     int             video_setting_count;
+
+    // Pending slot for save-overwrite confirm dialog
+    int pending_save_slot;
 
     // File browser state
     char browse_dir[512];
@@ -337,6 +341,22 @@ static void rom_draw_file_browser(rom_session_t *s)
     // Footer
     osd_draw_puts(&ctx, ROM_OSD_ROWS - 2, 2,
                    "A: select   B: back", OSD_LGRAY, bg, 0);
+
+    // Position indicator: N-M of T (or N of T if only one visible)
+    if (s->file_count > 0) {
+        int first = s->file_scroll + 1;
+        int last  = s->file_scroll + visible;
+        if (last > s->file_count) last = s->file_count;
+        char pos[20];
+        if (first == last)
+            snprintf(pos, sizeof(pos), "%d of %d", first, s->file_count);
+        else
+            snprintf(pos, sizeof(pos), "%d-%d of %d", first, last, s->file_count);
+        int plen = (int)strlen(pos);
+        int pcol = ROM_OSD_COLS - 2 - plen;
+        if (pcol < 22) pcol = 22;
+        osd_draw_puts(&ctx, ROM_OSD_ROWS - 2, pcol, pos, OSD_LGRAY, bg, 0);
+    }
 }
 
 // Draw a menu item with optional right-aligned value or submenu arrow
@@ -406,7 +426,7 @@ static void rom_draw_menu(rom_session_t *s)
         const char *core_name = s->adapter ? s->adapter->name : "Core";
         char title[48];
         snprintf(title, sizeof(title), "%s Core", core_name);
-        rom_draw_menu_frame(&ctx, title, "A: select   B: back", fg, bg);
+        rom_draw_menu_frame(&ctx, title, "A: select   B: loader", fg, bg);
 
         rom_draw_item(&ctx, MENU_NR_LOAD_ROM,    "Load ROM",       NULL,  fg, bg);
         rom_draw_item(&ctx, MENU_NR_VIDEO,       "Video Settings", "\x10", fg, bg);
@@ -729,6 +749,50 @@ static void rom_enter_save_select(rom_session_t *s)
     int last = ROM_OSD_FIRST_ROW + s->cap_ss_slots - 1;
     rom_update_fsm_range(s, ROM_OSD_FIRST_ROW, last);
     rom_draw_ss_menu(s, "Save State");
+}
+
+// Draw overwrite-confirm dialog for an occupied save slot
+static void rom_draw_save_confirm(rom_session_t *s)
+{
+    osd_draw_ctx_t ctx = rom_draw_ctx(s);
+    uint8_t fg = OSD_WHITE, bg = OSD_BLUE;
+
+    rom_draw_menu_frame(&ctx, "Overwrite Save?",
+                        "A: overwrite   B: cancel", fg, bg);
+
+    char line[40];
+    snprintf(line, sizeof(line), "Slot %d is not empty.",
+             s->pending_save_slot + 1);
+    osd_draw_puts(&ctx, 5, 2, line, OSD_YELLOW, bg, 0);
+    osd_draw_puts(&ctx, 7, 2, "Press A to overwrite,", fg, bg, 0);
+    osd_draw_puts(&ctx, 8, 2, "B to cancel.",          fg, bg, 0);
+}
+
+// Enter overwrite-confirm state (cursor disabled; A/B are the only inputs)
+static void rom_enter_save_confirm(rom_session_t *s, int slot)
+{
+    s->pending_save_slot = slot;
+    s->osd_state = ROM_OSD_SAVE_CONFIRM;
+    rom_update_fsm_range(s, 0, 0);
+    rom_draw_save_confirm(s);
+}
+
+// Write the pending (or directly-requested) save slot and report status.
+// Caller must ensure we're on a picker screen so the status message fits.
+static void rom_perform_save(rom_session_t *s, int slot)
+{
+    printf("rom_simple: saving state to slot %d\n", slot);
+    osd_draw_ctx_t ctx = rom_draw_ctx(s);
+    osd_draw_puts(&ctx, ROM_OSD_ROWS - 2, 2,
+                  "Saving...               ", OSD_YELLOW, OSD_BLUE, 0);
+    int rc = save_save_state(s->base, s->rom_path, slot,
+                             &s->rom_info, s->adapter);
+    if (rc == 0) {
+        rom_draw_ss_menu(s, "Save State");  // refresh timestamps
+    } else {
+        osd_draw_puts(&ctx, ROM_OSD_ROWS - 2, 2,
+                      "Save failed!            ", OSD_LRED, OSD_BLUE, 0);
+    }
 }
 
 // Enter load state slot picker
@@ -1056,19 +1120,22 @@ static svr_request_t rom_osd_action(void *session, int action_row)
     if (s->osd_state == ROM_OSD_SAVE_SELECT) {
         int slot = action_row - ROM_OSD_FIRST_ROW;
         if (slot >= 0 && slot < s->cap_ss_slots) {
-            printf("rom_simple: saving state to slot %d\n", slot);
-            osd_draw_ctx_t ctx = rom_draw_ctx(s);
-            osd_draw_puts(&ctx, ROM_OSD_ROWS - 2, 2,
-                          "Saving...               ", OSD_YELLOW, OSD_BLUE, 0);
-            int rc = save_save_state(s->base, s->rom_path, slot,
-                                     &s->rom_info, s->adapter);
-            if (rc == 0) {
-                rom_draw_ss_menu(s, "Save State");  // refresh timestamps
+            if (save_ss_slot_exists(s->rom_path, slot)) {
+                rom_enter_save_confirm(s, slot);
             } else {
-                osd_draw_puts(&ctx, ROM_OSD_ROWS - 2, 2,
-                              "Save failed!            ", OSD_LRED, OSD_BLUE, 0);
+                rom_perform_save(s, slot);
             }
         }
+        return SVR_REQUEST_NONE;
+    }
+
+    // Overwrite confirm dialog — A commits the save, B cancels (handled in back-nav)
+    if (s->osd_state == ROM_OSD_SAVE_CONFIRM) {
+        int slot = s->pending_save_slot;
+        s->osd_state = ROM_OSD_SAVE_SELECT;
+        int last = ROM_OSD_FIRST_ROW + s->cap_ss_slots - 1;
+        rom_update_fsm_range(s, ROM_OSD_FIRST_ROW, last);
+        rom_perform_save(s, slot);
         return SVR_REQUEST_NONE;
     }
 
@@ -1164,6 +1231,12 @@ static int rom_osd_back(void *session)
         }
         // No ROM, B in main menu → release to supervisor
         return 1;
+    }
+
+    // B in overwrite-confirm → cancel, back to save slot picker
+    if (s->osd_state == ROM_OSD_SAVE_CONFIRM) {
+        rom_enter_save_select(s);
+        return 0;
     }
 
     // B in any submenu → back to main menu
