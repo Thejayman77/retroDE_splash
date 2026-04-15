@@ -345,7 +345,7 @@ static void rom_draw_file_browser(rom_session_t *s)
     // Position indicator: N-M of T (or N of T if only one visible)
     if (s->file_count > 0) {
         int first = s->file_scroll + 1;
-        int last  = s->file_scroll + visible;
+        int last  = s->file_scroll + BROWSER_VISIBLE;
         if (last > s->file_count) last = s->file_count;
         char pos[20];
         if (first == last)
