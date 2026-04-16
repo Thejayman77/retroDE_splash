@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // osd_test.c — Quick OSD diagnostic tool for RetroDE bridge-based OSD
 //
 // Tests the OSD render path by toggling force_open in OSD_CTRL, bypassing

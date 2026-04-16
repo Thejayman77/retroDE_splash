@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 #define _GNU_SOURCE
 // ============================================================================
 // ao486_ide_service.c — IDE Primary Channel Service for ao486 Backend

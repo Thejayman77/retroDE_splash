@@ -1,10 +1,22 @@
-// glitchless_clkmux.sv — 4:1 glitchless clock mux using vendor primitives
+// ============================================================================
+// glitchless_clkmux.sv — 4:1 glitchless clock mux using Agilex 5 primitives
+// ============================================================================
 //
-// Based on Intel's proven altera_gtr_clock_mux.v pattern (Quartus 25.3.1),
-// extended from 2:1 to 4:1.
+// Derived from Intel's altera_gtr_clock_mux.v (Quartus 25.3.1), extended
+// from the original 2:1 to a 4:1 mux. Uses tennm_clk_gate (Agilex 5
+// hardware clock gate) and altera_std_synchronizer (Intel standard 2-stage
+// synchronizer).
 //
-// Uses tennm_clk_gate (Agilex 5 hardware clock gate with negative-latch enable)
-// and altera_std_synchronizer (Intel standard 2-stage synchronizer).
+// The 2:1 cross-check pattern is Intel's; the 4:1 generalization (per-channel
+// AND of all-other-channels' delayed sync outputs) is retroDE work.
+//
+// Original Intel file is distributed by Intel/Altera as part of Quartus
+// under terms permitting reuse in user designs targeting Intel/Altera
+// FPGAs; this derivative inherits those terms.
+//
+// SPDX-License-Identifier: MIT-0
+// SPDX-FileCopyrightText: Portions Copyright (C) Intel Corporation
+// SPDX-FileCopyrightText: 4:1 generalization Copyright (c) 2025-2026 retroDE contributors
 //
 // Pattern per channel:
 //   1. Decode sel to one-hot

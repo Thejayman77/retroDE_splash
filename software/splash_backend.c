@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // splash_backend.c — Splash/Main Menu Session Backend for retrodesd
 // ============================================================================

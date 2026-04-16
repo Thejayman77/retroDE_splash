@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // ds2_poll_thread.c — DS2 Wired Controller Poll Thread
 // ============================================================================

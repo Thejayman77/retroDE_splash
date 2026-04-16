@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // splash_hps_bridge — AXI4 Slave for the RetroDE Splash/Menu Core
 // ============================================================================
@@ -12,6 +14,7 @@
 //   0x020-0x03F  Splash config (BG_COLOR at 0x020, VIDEO_MODE at 0x024)
 //   0x040-0x04F  Input         (INPUT_P1, INPUT_P2, INPUT_P1_RAW)
 //   0x060-0x07F  Video/HDMI    (VIDEO_STATUS, HDMI_DIAG)
+//   0x0F0-0x0F4  DS2 wired     (DS2_STATUS, DS2_BUTTONS — read-only platform regs)
 //   0x100-0x11F  OSD           (OSD_CTRL, OSD_STATUS, OSD_TRIGGER, -, OSD_CFG0, OSD_CFG1)
 //   0x1000-0x1FFF Tile RAM     (2048 × 16-bit cells, packed 2-per-word)
 //
@@ -120,7 +123,20 @@ module splash_hps_bridge (
 
     // Pulse outputs
     output logic         video_recover_pulse,
-    output logic         hdmi_diag_clear
+    output logic         hdmi_diag_clear,
+
+    // DS2 wired controller (read-only platform registers at 0x0F0/0x104)
+    input  logic [31:0]  ds2_buttons,
+    input  logic [31:0]  ds2_analog,
+    input  logic         ds2_connected,
+    input  logic         ds2_error,
+    input  logic [31:0]  ds2_rx_dbg0,
+    input  logic [31:0]  ds2_rx_dbg1,
+    input  logic [7:0]   ds2_rx_dbg2,
+    input  logic [7:0]   ds2_id,
+    input  logic [2:0]   ds2_cmd_phase,
+    input  logic [3:0]   ds2_init_retry,
+    input  logic [1:0]   ds2_init_variant
 );
 
     // ====================================================================
@@ -195,6 +211,13 @@ module splash_hps_bridge (
 
     function logic is_osd_reg_addr(input logic [20:0] addr);
         return (addr[20:9] == 12'd0) && addr[8] && (addr[7:5] == 3'd0) && (addr[1:0] == 2'b00);
+    endfunction
+
+    function logic is_ds2_addr(input logic [20:0] addr);
+        // 0x0F0-0x104: DS2 status/buttons/analog/raw-rx debug, aligned
+        return (addr[20:9] == 12'd0) &&
+               (((addr[8:4] == 5'h0F) || (addr[8:4] == 5'h10)) &&
+                (addr[1:0] == 2'b00));
     endfunction
 
     function logic is_tile_addr(input logic [20:0] addr);
@@ -445,7 +468,7 @@ module splash_hps_bridge (
         R_RESP
     } r_state_t;
 
-    typedef enum logic [2:0] {
+    typedef enum logic [3:0] {
         RDT_DEFAULT,
         RDT_IDENTITY,
         RDT_COMMAND,
@@ -453,7 +476,8 @@ module splash_hps_bridge (
         RDT_INPUT,
         RDT_VIDEO_STATUS,
         RDT_OSD_REG,
-        RDT_TILE
+        RDT_TILE,
+        RDT_DS2
     } rd_type_t;
 
     r_state_t  r_state;
@@ -503,6 +527,8 @@ module splash_hps_bridge (
                             rd_type <= RDT_VIDEO_STATUS;
                         else if (is_osd_reg_addr(s_axi_araddr[20:0]))
                             rd_type <= RDT_OSD_REG;
+                        else if (is_ds2_addr(s_axi_araddr[20:0]))
+                            rd_type <= RDT_DS2;
                         else if (is_tile_addr(s_axi_araddr[20:0])) begin
                             rd_type     <= RDT_TILE;
                             tile_rd_cnt <= 2'd0;
@@ -615,6 +641,30 @@ module splash_hps_bridge (
                     3'd3: read_data_32 = 32'd0;
                     3'd4: read_data_32 = reg_osd_cfg0;
                     3'd5: read_data_32 = reg_osd_cfg1;
+                    default: read_data_32 = 32'd0;
+                endcase
+            end
+
+            // DS2 wired controller
+            //   0x0F0 status, 0x0F4 buttons, 0x0F8 analog
+            //   0x0FC raw rx[3:0], 0x100 raw rx[7:4], 0x104 raw rx[8]
+            RDT_DS2: begin
+                case (ar_addr_r[4:2])
+                    3'b000: read_data_32 = ds2_rx_dbg0;           // 0x100
+                    3'b001: read_data_32 = {24'd0, ds2_rx_dbg2};  // 0x104
+                    3'b100: read_data_32 = {ds2_id,               // 0x0F0 [31:24]
+                                           8'd0,
+                                           ds2_init_retry,       // [15:12]
+                                           1'b0,
+                                           ds2_cmd_phase,        // [10:8]
+                                           2'd0,
+                                           ds2_init_variant,     // [5:4]
+                                           2'd0,
+                                           ds2_error,            // [1]
+                                           ds2_connected};       // [0]
+                    3'b101: read_data_32 = ds2_buttons;           // 0x0F4
+                    3'b110: read_data_32 = ds2_analog;            // 0x0F8
+                    3'b111: read_data_32 = ds2_rx_dbg1;           // 0x0FC
                     default: read_data_32 = 32'd0;
                 endcase
             end

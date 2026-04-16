@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // coco2_fb_diag.c — CoCo2 Framebuffer Write-Side Diagnostics
 // ============================================================================

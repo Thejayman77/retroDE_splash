@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // osd_input_proto.h — Wire Format for retrodesd ↔ input_daemon IPC
 // ============================================================================

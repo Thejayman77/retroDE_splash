@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // a2600_adapter.c — Atari 2600 core adapter for RetroDE Core Manager
 // ============================================================================

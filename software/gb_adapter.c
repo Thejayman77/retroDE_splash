@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // gb_adapter.c — Game Boy core adapter for RetroDE Core Manager
 // ============================================================================

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // coco2_bios_load.c — CoCo2 BASIC ROM staging
 // ============================================================================

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // OSD Font ROM — CP437 8×8 Character Bitmaps
 // ============================================================================

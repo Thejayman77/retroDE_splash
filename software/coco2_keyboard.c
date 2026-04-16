@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // coco2_keyboard.c — CoCo2 evdev → PS/2 scancode pump
 // ============================================================================

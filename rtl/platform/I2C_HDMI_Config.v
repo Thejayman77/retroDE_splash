@@ -1,3 +1,22 @@
+// ============================================================================
+// I2C_HDMI_Config.v — ADV7513 HDMI transmitter configuration via I2C
+// ============================================================================
+//
+// Derived from Terasic DE-series reference design (I2C_HDMI_Config.v).
+// Original copyright belongs to Terasic Technologies Inc.; this file is
+// distributed under the terms of the Terasic Reference Design license that
+// ships with the DE25-Nano System CD (free use on Terasic hardware,
+// copyright notice retained).
+//
+// retroDE modifications (2025-2026):
+//   - LUT_SIZE expanded to 38 entries
+//   - Audio configuration for I2S input @ 48 kHz, MCLK 12.288 MHz
+//   - HPD override (0xD6 = 0xC0) for monitors that misreport hot-plug
+//   - AVI InfoFrame configured for full-range RGB 444 output
+//   - Comments documenting each ADV7513 register write
+//
+// ============================================================================
+
 module I2C_HDMI_Config (	//	Host Side
 					iCLK,
 					iRST_N,

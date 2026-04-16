@@ -1,10 +1,18 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // ds2_controller.sv — PlayStation 2 (DualShock 2) Wired Controller Interface
 // ============================================================================
 // SPI master that polls a DS2 controller via GPIO pins and exposes the
 // decoded button state as a RetroDE joy bitmap.
 //
-// Based on the proven nand2mario/snestang dualshock_controller approach:
+// Independent implementation of the documented PS2/DualShock 2 protocol
+// (see https://store.curiousinventor.com/guides/PS2/ and
+// https://gamesx.com/controldata/psxcont/psxcont.htm). Validated against
+// reliability observations from nand2mario/snestang (125 kHz wire rate,
+// single-clock-domain FSM). No code is derived from snestang.
+//
+// Design summary:
 //   - 125 kHz SPI clock (reliable across all DS2 controllers/adapters)
 //   - Single always_ff block for all state + SPI clock + edge handling
 //   - ~60 Hz polling rate

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 #define _GNU_SOURCE
 // ============================================================================
 // ao486_fdd_service.c — Floppy Drive Service for ao486 Backend

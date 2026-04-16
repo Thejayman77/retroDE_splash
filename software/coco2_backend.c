@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // coco2_backend.c — CoCo2 Session Backend for retrodesd (vtable + lifecycle)
 // ============================================================================

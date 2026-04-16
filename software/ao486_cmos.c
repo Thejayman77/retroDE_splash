@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 #define _GNU_SOURCE
 // ============================================================================
 // ao486_cmos.c — Drive Init + CMOS/RTC for ao486 Backend

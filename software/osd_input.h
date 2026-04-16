@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ============================================================================
 // osd_input.h — Sole Owner of INPUT_P1 / INPUT_P2 / INPUT_P1_RAW
 // ============================================================================

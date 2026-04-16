@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // splash_test.c — quick smoke test for the splash core RBF
 // Writes OSD registers via mmap to verify the full pipeline.
 // Build: aarch64-linux-gnu-gcc -O2 -static -o splash_test splash_test.c

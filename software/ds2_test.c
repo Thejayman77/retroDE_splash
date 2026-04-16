@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // ds2_test.c — Quick standalone test for DS2 wired controller bridge registers
 // Compile: gcc -o ds2_test ds2_test.c
 // Run:     sudo ./ds2_test

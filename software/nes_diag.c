@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2025-2026 retroDE contributors
 // nes_diag.c — Read NES diagnostic registers via ABI v1.0
 //
 // Reads identity (0x000), video/HDMI status (0x060-0x064), OSD (0x100),
