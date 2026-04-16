@@ -74,6 +74,8 @@ module hps_subsys (
 		input  wire         lwhps2fpga_rlast,                      //                          .rlast
 		input  wire         lwhps2fpga_rvalid,                     //                          .rvalid
 		output wire         lwhps2fpga_rready,                     //                          .rready
+		output wire         h2f_warm_reset_handshake_reset_req,    //  h2f_warm_reset_handshake.reset_req
+		input  wire         h2f_warm_reset_handshake_reset_ack,    //                          .reset_ack
 		input  wire         hps_io_hps_osc_clk,                    //                    hps_io.hps_osc_clk
 		inout  wire         hps_io_sdmmc_data0,                    //                          .sdmmc_data0
 		inout  wire         hps_io_sdmmc_data1,                    //                          .sdmmc_data1
@@ -117,6 +119,52 @@ module hps_subsys (
 		inout  wire         hps_io_gpio41,                         //                          .gpio41
 		input  wire [31:0]  f2h_irq1_in_irq,                       //               f2h_irq1_in.irq
 		input  wire [31:0]  f2h_irq0_in_irq,                       //               f2h_irq0_in.irq
+		input  wire         f2sdram_clk_clk,                       //               f2sdram_clk.clk
+		input  wire         f2sdram_rst_reset,                     //               f2sdram_rst.reset
+		input  wire [31:0]  f2sdram_araddr,                        //                   f2sdram.araddr
+		input  wire [1:0]   f2sdram_arburst,                       //                          .arburst
+		input  wire [3:0]   f2sdram_arcache,                       //                          .arcache
+		input  wire [4:0]   f2sdram_arid,                          //                          .arid
+		input  wire [7:0]   f2sdram_arlen,                         //                          .arlen
+		input  wire         f2sdram_arlock,                        //                          .arlock
+		input  wire [2:0]   f2sdram_arprot,                        //                          .arprot
+		input  wire [3:0]   f2sdram_arqos,                         //                          .arqos
+		output wire         f2sdram_arready,                       //                          .arready
+		input  wire [2:0]   f2sdram_arsize,                        //                          .arsize
+		input  wire         f2sdram_arvalid,                       //                          .arvalid
+		input  wire [31:0]  f2sdram_awaddr,                        //                          .awaddr
+		input  wire [1:0]   f2sdram_awburst,                       //                          .awburst
+		input  wire [3:0]   f2sdram_awcache,                       //                          .awcache
+		input  wire [4:0]   f2sdram_awid,                          //                          .awid
+		input  wire [7:0]   f2sdram_awlen,                         //                          .awlen
+		input  wire         f2sdram_awlock,                        //                          .awlock
+		input  wire [2:0]   f2sdram_awprot,                        //                          .awprot
+		input  wire [3:0]   f2sdram_awqos,                         //                          .awqos
+		output wire         f2sdram_awready,                       //                          .awready
+		input  wire [2:0]   f2sdram_awsize,                        //                          .awsize
+		input  wire         f2sdram_awvalid,                       //                          .awvalid
+		output wire [4:0]   f2sdram_bid,                           //                          .bid
+		input  wire         f2sdram_bready,                        //                          .bready
+		output wire [1:0]   f2sdram_bresp,                         //                          .bresp
+		output wire         f2sdram_bvalid,                        //                          .bvalid
+		output wire [255:0] f2sdram_rdata,                         //                          .rdata
+		output wire [4:0]   f2sdram_rid,                           //                          .rid
+		output wire         f2sdram_rlast,                         //                          .rlast
+		input  wire         f2sdram_rready,                        //                          .rready
+		output wire [1:0]   f2sdram_rresp,                         //                          .rresp
+		output wire         f2sdram_rvalid,                        //                          .rvalid
+		input  wire [255:0] f2sdram_wdata,                         //                          .wdata
+		input  wire         f2sdram_wlast,                         //                          .wlast
+		output wire         f2sdram_wready,                        //                          .wready
+		input  wire [31:0]  f2sdram_wstrb,                         //                          .wstrb
+		input  wire         f2sdram_wvalid,                        //                          .wvalid
+		input  wire [7:0]   f2sdram_aruser,                        //                          .aruser
+		input  wire [7:0]   f2sdram_awuser,                        //                          .awuser
+		input  wire [7:0]   f2sdram_wuser,                         //                          .wuser
+		output wire [7:0]   f2sdram_buser,                         //                          .buser
+		input  wire [3:0]   f2sdram_arregion,                      //                          .arregion
+		output wire [7:0]   f2sdram_ruser,                         //                          .ruser
+		input  wire [3:0]   f2sdram_awregion,                      //                          .awregion
 		output wire [0:0]   emif_hps_emif_mem_0_mem_cs,            //       emif_hps_emif_mem_0.mem_cs
 		output wire [5:0]   emif_hps_emif_mem_0_mem_ca,            //                          .mem_ca
 		output wire [0:0]   emif_hps_emif_mem_0_mem_cke,           //                          .mem_cke

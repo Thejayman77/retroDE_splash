@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<simPackage>
+ <file
+   path="emif_io96b_hps_emif_io96b_hps_420_dyxenzq/sim/emif_io96b_hps_emif_io96b_hps_420_dyxenzq/emif_io96b_hps_emif_io96b_hps_420_dyxenzq.sopcinfo"
+   type="OTHER"
+   library="emif_io96b_hps_emif_io96b_hps_420_dyxenzq" />
+ <file
+   path="emif_io96b_hps_emif_io96b_hps_420_dyxenzq/sim/ip/emif_io96b_hps_emif_io96b_hps_420_dyxenzq/emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio/emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio.sopcinfo"
+   type="OTHER"
+   library="emif_io96b_hps_emif_io96b_hps_420_dyxenzq" />
+ <file
+   path="emif_io96b_hps_emif_io96b_hps_420_dyxenzq/sim/ip/emif_io96b_hps_emif_io96b_hps_420_dyxenzq/emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4/emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4.sopcinfo"
+   type="OTHER"
+   library="emif_io96b_hps_emif_io96b_hps_420_dyxenzq" />
+ <file
+   path="emif_io96b_hps_emif_io96b_hps_420_dyxenzq/sim/ip/emif_io96b_hps_emif_io96b_hps_420_dyxenzq/emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge/emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge.sopcinfo"
+   type="OTHER"
+   library="emif_io96b_hps_emif_io96b_hps_420_dyxenzq" />
+ <file
+   path="sim/emif_io96b_hps.v"
+   type="VERILOG"
+   library="emif_io96b_hps"
+   hasInlineConfiguration="true"
+   isSubsystemWrapper="true" />
+ <topLevel name="emif_io96b_hps.emif_io96b_hps" />
+ <deviceFamily name="agilex5" />
+ <device name="A5EB013BB23BE4SCS" />
+</simPackage>

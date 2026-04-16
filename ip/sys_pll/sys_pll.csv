@@ -1,0 +1,18 @@
+# system info sys_pll on 2026.04.08.11:08:18
+system_info:
+name,value
+DEVICE,A5EB013BB23BE4SCS
+DEVICE_FAMILY,Agilex 5
+GENERATION_ID,0
+#
+#
+# Files generated for sys_pll on 2026.04.08.11:08:18
+files:
+filepath,kind,attributes,module,is_top
+sim/sys_pll.v,VERILOG,CONTAINS_INLINE_CONFIGURATION,sys_pll,true
+altera_iopll_2110/sim/sys_pll_altera_iopll_2110_pck6yfi.vo,VERILOG,,sys_pll_altera_iopll_2110_pck6yfi,false
+#
+# Map from instance-path to kind of module
+instances:
+instancePath,module
+sys_pll.iopll_0,sys_pll_altera_iopll_2110_pck6yfi

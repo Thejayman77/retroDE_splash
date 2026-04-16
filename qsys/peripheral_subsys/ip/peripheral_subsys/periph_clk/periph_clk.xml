@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <deploy
- date="2026.03.13.21:09:04"
- outputDirectory="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/periph_clk/">
+ date="2026.04.07.10:23:22"
+ outputDirectory="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/periph_clk/">
  <perimeter>
   <parameter
      name="AUTO_GENERATION_ID"
@@ -84,17 +84,17 @@
   <parameter name="AUTO_IN_CLK_CLOCK_DOMAIN" value="-1" />
   <generatedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/periph_clk/synth/periph_clk.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/periph_clk/synth/periph_clk.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/periph_clk/synth/periph_clk.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/periph_clk/synth/periph_clk.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </childGeneratedFiles>
   <sourceFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/periph_clk.ip" />
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/periph_clk.ip" />
   </sourceFiles>
   <childSourceFiles/>
   <messages>

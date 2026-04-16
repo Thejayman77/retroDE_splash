@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<simPackage>
+ <file
+   path="altera_iopll_2110/sim/audio_pll_altera_iopll_2110_myzuboq.vo"
+   type="VERILOG"
+   library="altera_iopll_2110" />
+ <file
+   path="sim/audio_pll.v"
+   type="VERILOG"
+   library="audio_pll"
+   hasInlineConfiguration="true" />
+ <topLevel name="audio_pll.audio_pll" />
+ <deviceFamily name="agilex5" />
+ <device name="A5EB013BB23BE4SCS" />
+</simPackage>

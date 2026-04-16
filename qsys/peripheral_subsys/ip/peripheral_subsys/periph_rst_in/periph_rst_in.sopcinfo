@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="periph_rst_in" kind="periph_rst_in" version="1.0" fabric="QSYS">
  <!-- Format version 25.3.1 100 (Future versions may contain additional information.) -->
- <!-- 2026.03.13.21:09:05 -->
+ <!-- 2026.04.07.10:23:23 -->
  <!-- A collection of modules and connections -->
  <parameter name="AUTO_GENERATION_ID">
   <type>java.lang.Integer</type>

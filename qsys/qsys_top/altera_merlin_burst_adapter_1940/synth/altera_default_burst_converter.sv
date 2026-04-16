@@ -1,4 +1,4 @@
-// (C) 2001-2025 Altera Corporation. All rights reserved.
+// (C) 2001-2026 Altera Corporation. All rights reserved.
 // Your use of Altera Corporation's design tools, logic functions and other 
 // software and tools, and its AMPP partner logic functions, and any output 
 // files from any of the foregoing (including device programming or simulation 
@@ -11,9 +11,9 @@
 // agreement for further details.
 
 
-// $Id: //acds/rel/25.3.1/ip/iconnect/merlin/altera_merlin_burst_adapter/new_source/altera_default_burst_converter.sv#1 $
+// $Id: //acds/rel/26.1/ip/iconnect/merlin/altera_merlin_burst_adapter/new_source/altera_default_burst_converter.sv#1 $
 // $Revision: #1 $
-// $Date: 2025/10/16 $
+// $Date: 2026/02/05 $
 
 // --------------------------------------------
 // Default Burst Converter
@@ -274,5 +274,5 @@ module altera_default_burst_converter
      endgenerate
 endmodule
 `ifdef QUESTA_INTEL_OEM
-`pragma questa_oem_00 "O1RbwSTlvZs53b7ubokKp+Nk7rGuSTOkNpMjRzZzn5NMVGzd42p1NX9kuwZQA60j+tCIqS9NnHaG5nzqHtfgtp7fohrcsKUXqyIKIAKfWCed766cAct3k2ILUmpUJtEAqpV5zoOaD68srgPmTgspcQaHjNMcKROlo6DaChJ2qrvsYpyqCVhz03+4HB4j6BFEaOMRXt+UtJCkJjdgXGytUBlr6GVVsm6UQEV0q2hxPXq5TLhWN98c6hbfsBn00iUcgOD5ElHHdYffAMgpW3y6qYpQN/MTdhOt/H5AF9+yUPjmvqTpPB3WZ05XTkAVPucshhgR+58mEn+U9I1cx7b4MI/0ynBLad4Tv/VyVQ11Gb5kkLXDXFbBvBpDw/5l76Zsh+UzRdacsnoVUpM/kXb0avWn7vI11huRVDvU53+K61j5ZhxyNXcYRUh7C6lizCJ2kl9ALzObs8fsY5J5NaOlNLlma7pExOguXX/f5lmK56VqmWs+EYXgApvgiErUAC4NP9haoAbhFs9Rqkp2mWeVtplSjLWBuo7lfcSltycdob36JV9BuIs6GocazFzM5RQessKVZQ8ovULvUT6sRrQ43Dr9x+R9er5XD1G0KpQVy22r7ftXYckKw8XY4YGdw05y36WJ6LSuRg2+ZsIbE7hmCf9vfbewIM8RWCUY44br4iCkCrGzEPSYgUkW+ymBd3IDtB/LUpFQBlrlIhG/SlO6LtoGeBkIKhyPgQyZXMdypKo+UwqXr0JmSb9OPCbWm8lefGRiMW/g8DNIyi8pmsdv5qqo4HcuvW2kKdngWdvpZrUFeh2JIhXWDVBrk4ozwyRqErdkTKutVzw0xWNHwruYepeJpfPaREQp7Vl64PRrmMXqZt1CI5liLoUkF4XPRFgRSVh/gIXoHxFLHw28naer+gzwAUgBRda8jRcj4w8MHkqSw184kZ3XOHojuR0Kfk0HLDMeBPE7gm8DrGEDpEHfzVb49bkkqZyIXLjmSE7bx+eYrjGgR6Asdu565t9tcJT9"
+`pragma questa_oem_00 "mfufSZOYfNPxmSfS+FkCl32e9bHGnpakqHX1nHXvrhE4J6x8qGVCEAJRqHIBXSp/FcyWPq9/UmljeMey51E9VTMH3OCNEvZdEUSPU4/Vf6DgtU26zIfR3Ws2AtmUBXEHD5yEeHuHpEMedz5PLIdzFsBxJ/9OiyM+8A3UVG3icM2FQlZPfaXli71zX1obNH4Hi4tyLUZvYQoJv7xSQMqW1lxant16XP5C2V2aZfTOCZnXzCebnCKJTsi823h62YzED9giUrsXJJm305Cxwn/ZRLE5PqwZtvf+8ZAVJE55kNVZaV60bWlN1N0XZR9KM1WwQkKYejedngoMHZ5SvtJeJU4qT4/oQOvKek5HLy5M6ATeo0EfJB3ak4qOC206cHdjo6jQaq4jVeRzd4W9l5Hk/MsscWd3wt993nAf88yhZUaJ1/mBpRC35cYTaXNnFY84PO+FW8JiMxDjLScLm/9k8wCnKRnF0Hs5P4VIY630mFMHoKoejOV1LqpqaU/cjYNnrlSYDmB49HKeYpESgUpAw/F+kYpWqck871iv0EzYP3Z3dhwLSf70SFr5f6Z0TDE3Gr4JfN9KPx6CcPDKeGzYK+fFSJSbCsCPgEl2xC4MI7ISbMJHOcc/V7ZbFLP6r5n8kZlPYOE9L8TJoc1Vcg8UxGcxzW9pE8AgMTFCoLGmA77bKOzo4BwadS0t585NPOjoR4cRPJfC3+2qNG4cdNvwrKBS2VUO7341urJcK/l9J0S9BxiN6U+1HjmDuBCgG09cqLR8+cnmDRKpiIky8laAqXEDKzhWqlD1ganoZi7z4DWtAwMN8P+YVycreBGZgwssabwyo2LmDpP+Uitsy15PbNMCdOJfMK8bkzkIMh2N67/N3Z4HkFKETIcGtbr7Le7scupVRRszgiRj7sZNNULEGcrKiPlFzfAsmzIiqX9N0klWvUcO95LliNP8e+CZZdzfGcKxZVSLsedLYpqEWGn8MBt0cTrRUPAriDk6XjdkPIN9frlNlJ/d6l4jzxLrmAnT"
 `endif

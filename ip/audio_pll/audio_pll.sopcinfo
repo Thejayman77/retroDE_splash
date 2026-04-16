@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="audio_pll" kind="audio_pll" version="1.0" fabric="QSYS">
- <!-- Format version 25.3.1 100 (Future versions may contain additional information.) -->
- <!-- 2026.02.25.13:21:12 -->
+ <!-- Format version 26.1 110 (Future versions may contain additional information.) -->
+ <!-- 2026.04.08.11:08:23 -->
  <!-- A collection of modules and connections -->
  <parameter name="AUTO_GENERATION_ID">
   <type>java.lang.Integer</type>
@@ -107,9 +107,9 @@
  <module
    name="iopll_0"
    kind="altera_iopll"
-   version="21.0.0"
-   entity="audio_pll_altera_iopll_2100_kjq5m5y"
-   library="altera_iopll_2100"
+   version="21.1.0"
+   entity="audio_pll_altera_iopll_2110_myzuboq"
+   library="altera_iopll_2110"
    path="iopll_0"
    hpath="iopll_0"
    className="altera_iopll">
@@ -546,6 +546,14 @@ the requested settings for a module instance. -->
   <parameter name="gui_use_locked">
    <type>boolean</type>
    <value>true</value>
+   <derived>false</derived>
+   <enabled>true</enabled>
+   <visible>true</visible>
+   <valid>true</valid>
+  </parameter>
+  <parameter name="gui_set_locked_as_reset">
+   <type>boolean</type>
+   <value>false</value>
    <derived>false</derived>
    <enabled>true</enabled>
    <visible>true</visible>
@@ -6791,7 +6799,7 @@ the requested settings for a module instance. -->
    <visible>true</visible>
    <valid>true</valid>
   </parameter>
-  <interface name="refclk" kind="clock_sink" version="25.3">
+  <interface name="refclk" kind="clock_sink" version="26.1">
    <!-- The connection points exposed by a module instance for the
 particular module parameters. Connection points and their
 parameters are a RESULT of the module parameters. -->
@@ -6857,7 +6865,7 @@ parameters are a RESULT of the module parameters. -->
     <role>clk</role>
    </port>
   </interface>
-  <interface name="locked" kind="conduit_end" version="25.3">
+  <interface name="locked" kind="conduit_end" version="26.1">
    <!-- The connection points exposed by a module instance for the
 particular module parameters. Connection points and their
 parameters are a RESULT of the module parameters. -->
@@ -6915,7 +6923,7 @@ parameters are a RESULT of the module parameters. -->
     <role>export</role>
    </port>
   </interface>
-  <interface name="reset" kind="reset_sink" version="25.3">
+  <interface name="reset" kind="reset_sink" version="26.1">
    <!-- The connection points exposed by a module instance for the
 particular module parameters. Connection points and their
 parameters are a RESULT of the module parameters. -->
@@ -6965,7 +6973,7 @@ parameters are a RESULT of the module parameters. -->
     <role>reset</role>
    </port>
   </interface>
-  <interface name="outclk0" kind="clock_source" version="25.3">
+  <interface name="outclk0" kind="clock_source" version="26.1">
    <!-- The connection points exposed by a module instance for the
 particular module parameters. Connection points and their
 parameters are a RESULT of the module parameters. -->
@@ -7046,7 +7054,7 @@ parameters are a RESULT of the module parameters. -->
   <type>com.altera.entityinterfaces.IElementClass</type>
   <subtype>com.altera.entityinterfaces.IModule</subtype>
   <displayName>IOPLL IP</displayName>
-  <version>21.0.0</version>
+  <version>21.1.0</version>
  </plugin>
  <plugin>
   <instanceCount>1</instanceCount>
@@ -7054,7 +7062,7 @@ parameters are a RESULT of the module parameters. -->
   <type>com.altera.entityinterfaces.IElementClass</type>
   <subtype>com.altera.entityinterfaces.IMutableConnectionPoint</subtype>
   <displayName>Clock Input</displayName>
-  <version>25.3</version>
+  <version>26.1</version>
  </plugin>
  <plugin>
   <instanceCount>1</instanceCount>
@@ -7062,7 +7070,7 @@ parameters are a RESULT of the module parameters. -->
   <type>com.altera.entityinterfaces.IElementClass</type>
   <subtype>com.altera.entityinterfaces.IMutableConnectionPoint</subtype>
   <displayName>Conduit</displayName>
-  <version>25.3</version>
+  <version>26.1</version>
  </plugin>
  <plugin>
   <instanceCount>1</instanceCount>
@@ -7070,7 +7078,7 @@ parameters are a RESULT of the module parameters. -->
   <type>com.altera.entityinterfaces.IElementClass</type>
   <subtype>com.altera.entityinterfaces.IMutableConnectionPoint</subtype>
   <displayName>Reset Input</displayName>
-  <version>25.3</version>
+  <version>26.1</version>
  </plugin>
  <plugin>
   <instanceCount>1</instanceCount>
@@ -7078,8 +7086,8 @@ parameters are a RESULT of the module parameters. -->
   <type>com.altera.entityinterfaces.IElementClass</type>
   <subtype>com.altera.entityinterfaces.IMutableConnectionPoint</subtype>
   <displayName>Clock Output</displayName>
-  <version>25.3</version>
+  <version>26.1</version>
  </plugin>
- <reportVersion>25.3.1 100</reportVersion>
+ <reportVersion>26.1 110</reportVersion>
  <uniqueIdentifier></uniqueIdentifier>
 </EnsembleReport>

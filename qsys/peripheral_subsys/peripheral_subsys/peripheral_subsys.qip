@@ -1,5 +1,5 @@
 set_global_assignment -entity "peripheral_subsys" -library "peripheral_subsys" -name IP_TOOL_NAME "QsysPrimePro"
-set_global_assignment -entity "peripheral_subsys" -library "peripheral_subsys" -name IP_TOOL_VERSION "25.3.1"
+set_global_assignment -entity "peripheral_subsys" -library "peripheral_subsys" -name IP_TOOL_VERSION "26.1"
 set_global_assignment -entity "peripheral_subsys" -library "peripheral_subsys" -name IP_TOOL_ENV "QsysPrimePro"
 set_global_assignment -library "peripheral_subsys" -name SOPCINFO_FILE [file join $::quartus(qip_path) "peripheral_subsys.sopcinfo"]
 set_global_assignment -entity "peripheral_subsys" -library "peripheral_subsys" -name SLD_INFO "QSYS_NAME peripheral_subsys HAS_SOPCINFO 1 GENERATION_ID 0"
@@ -142,23 +142,23 @@ set_global_assignment -entity "peripheral_subsys_altera_merlin_router_1921_wxl7g
 set_global_assignment -entity "peripheral_subsys_altera_merlin_router_1921_wxl7gvy" -library "altera_merlin_router_1921" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cHM6Ly93d3cuaW50ZWwuY29tL2NvbnRlbnQvd3d3L3VzL2VuL3Byb2dyYW1tYWJsZS9kb2N1bWVudGF0aW9uL3pjbjE1MTM5ODcyODI5MzUuaHRtbCNtd2gxNDA5OTU4ODI4NzMy"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_router_1921_wxl7gvy" -library "altera_merlin_router_1921" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cHM6Ly93d3cuaW50ZWwuY29tL2NvbnRlbnQvZGFtL3d3dy9wcm9ncmFtbWFibGUvdXMvZW4vcGRmcy9saXRlcmF0dXJlL3VnL3VnLXFwcC1wbGF0Zm9ybS1kZXNpZ25lci5wZGY="
 set_global_assignment -entity "peripheral_subsys_altera_merlin_router_1921_wxl7gvy" -library "altera_merlin_router_1921" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cHM6Ly93d3cuaW50ZWwuY29tL2NvbnRlbnQvd3d3L3VzL2VuL3Byb2dyYW1tYWJsZS9kb2N1bWVudGF0aW9uL2hjbzE0MTY4MzYxNDU1NTUuaHRtbCNoY28xNDE2ODM2NjUzMjIx"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1921_a53nykq" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_NAME "cGVyaXBoZXJhbF9zdWJzeXNfYWx0ZXJhX21lcmxpbl90cmFmZmljX2xpbWl0ZXJfYWx0ZXJhX2F2YWxvbl9zY19maWZvXzE5MjFfYTUzbnlrcQ=="
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1921_a53nykq" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_DISPLAY_NAME "cGVyaXBoZXJhbF9zdWJzeXNfYWx0ZXJhX21lcmxpbl90cmFmZmljX2xpbWl0ZXJfYWx0ZXJhX2F2YWxvbl9zY19maWZvXzE5MjFfYTUzbnlrcQ=="
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1921_a53nykq" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1921_a53nykq" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_INTERNAL "Off"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1921_a53nykq" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_AUTHOR "QWx0ZXJhIENvcnBvcmF0aW9u"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1921_a53nykq" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_VERSION "MTkuMi4x"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_NAME "cGVyaXBoZXJhbF9zdWJzeXNfYWx0ZXJhX21lcmxpbl90cmFmZmljX2xpbWl0ZXJfMTkyMV9wM2Z2bGJh"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_DISPLAY_NAME "TWVtb3J5LU1hcHBlZCBUcmFmZmljIExpbWl0ZXIgSVA="
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_INTERNAL "On"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_AUTHOR "SW50ZWwgQ29ycG9yYXRpb24="
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_VERSION "MTkuMi4x"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_DESCRIPTION "RW5zdXJlcyB0aGUgcmVzcG9uc2VzIGFycml2ZSBpbiBvcmRlciwgc2ltcGxpZnlpbmcgdGhlIFFzeXMgcmVzcG9uc2UgbmV0d29yay4="
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_GROUP "SW50ZWwgRlBHQSBJbnRlcmNvbm5lY3QvTWVtb3J5LU1hcHBlZA=="
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cDovL3d3dy5hbHRlcmEuY29tL2xpdGVyYXR1cmUvaGIvcXRzL3FzeXNfaW50ZXJjb25uZWN0LnBkZg=="
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cHM6Ly93d3cuaW50ZWwuY29tL2NvbnRlbnQvZGFtL3d3dy9wcm9ncmFtbWFibGUvdXMvZW4vcGRmcy9saXRlcmF0dXJlL3VnL3VnLXFwcC1wbGF0Zm9ybS1kZXNpZ25lci5wZGY="
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cHM6Ly93d3cuaW50ZWwuY29tL2NvbnRlbnQvd3d3L3VzL2VuL3Byb2dyYW1tYWJsZS9kb2N1bWVudGF0aW9uL2hjbzE0MTY4MzYxNDU1NTUuaHRtbCNoY28xNDE2ODM2NjUzMjIx"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1922_25262sa" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_NAME "cGVyaXBoZXJhbF9zdWJzeXNfYWx0ZXJhX21lcmxpbl90cmFmZmljX2xpbWl0ZXJfYWx0ZXJhX2F2YWxvbl9zY19maWZvXzE5MjJfMjUyNjJzYQ=="
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1922_25262sa" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_DISPLAY_NAME "cGVyaXBoZXJhbF9zdWJzeXNfYWx0ZXJhX21lcmxpbl90cmFmZmljX2xpbWl0ZXJfYWx0ZXJhX2F2YWxvbl9zY19maWZvXzE5MjJfMjUyNjJzYQ=="
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1922_25262sa" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1922_25262sa" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_INTERNAL "Off"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1922_25262sa" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_AUTHOR "QWx0ZXJhIENvcnBvcmF0aW9u"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1922_25262sa" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_VERSION "MTkuMi4y"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_NAME "cGVyaXBoZXJhbF9zdWJzeXNfYWx0ZXJhX21lcmxpbl90cmFmZmljX2xpbWl0ZXJfMTkyMl95MjNmeWJx"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_DISPLAY_NAME "TWVtb3J5LU1hcHBlZCBUcmFmZmljIExpbWl0ZXIgSVA="
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_INTERNAL "On"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_AUTHOR "SW50ZWwgQ29ycG9yYXRpb24="
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_VERSION "MTkuMi4y"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_DESCRIPTION "RW5zdXJlcyB0aGUgcmVzcG9uc2VzIGFycml2ZSBpbiBvcmRlciwgc2ltcGxpZnlpbmcgdGhlIFFzeXMgcmVzcG9uc2UgbmV0d29yay4="
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_GROUP "SW50ZWwgRlBHQSBJbnRlcmNvbm5lY3QvTWVtb3J5LU1hcHBlZA=="
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cDovL3d3dy5hbHRlcmEuY29tL2xpdGVyYXR1cmUvaGIvcXRzL3FzeXNfaW50ZXJjb25uZWN0LnBkZg=="
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cHM6Ly93d3cuaW50ZWwuY29tL2NvbnRlbnQvZGFtL3d3dy9wcm9ncmFtbWFibGUvdXMvZW4vcGRmcy9saXRlcmF0dXJlL3VnL3VnLXFwcC1wbGF0Zm9ybS1kZXNpZ25lci5wZGY="
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cHM6Ly93d3cuaW50ZWwuY29tL2NvbnRlbnQvd3d3L3VzL2VuL3Byb2dyYW1tYWJsZS9kb2N1bWVudGF0aW9uL2hjbzE0MTY4MzYxNDU1NTUuaHRtbCNoY28xNDE2ODM2NjUzMjIx"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_demultiplexer_1921_uppfuvi" -library "altera_merlin_demultiplexer_1921" -name IP_COMPONENT_NAME "cGVyaXBoZXJhbF9zdWJzeXNfYWx0ZXJhX21lcmxpbl9kZW11bHRpcGxleGVyXzE5MjFfdXBwZnV2aQ=="
 set_global_assignment -entity "peripheral_subsys_altera_merlin_demultiplexer_1921_uppfuvi" -library "altera_merlin_demultiplexer_1921" -name IP_COMPONENT_DISPLAY_NAME "TWVtb3J5LU1hcHBlZCBEZW11bHRpcGxleGVyIElQ"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_demultiplexer_1921_uppfuvi" -library "altera_merlin_demultiplexer_1921" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
@@ -203,14 +203,14 @@ set_global_assignment -entity "peripheral_subsys_altera_merlin_multiplexer_1922_
 set_global_assignment -entity "peripheral_subsys_altera_merlin_multiplexer_1922_cbyifnq" -library "altera_merlin_multiplexer_1922" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cHM6Ly93d3cuaW50ZWwuY29tL2NvbnRlbnQvd3d3L3VzL2VuL3Byb2dyYW1tYWJsZS9kb2N1bWVudGF0aW9uL3pjbjE1MTM5ODcyODI5MzUuaHRtbCNtd2gxNDA5OTU4ODI4NzMy"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_multiplexer_1922_cbyifnq" -library "altera_merlin_multiplexer_1922" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cHM6Ly93d3cuaW50ZWwuY29tL2NvbnRlbnQvZGFtL3d3dy9wcm9ncmFtbWFibGUvdXMvZW4vcGRmcy9saXRlcmF0dXJlL3VnL3VnLXFwcC1wbGF0Zm9ybS1kZXNpZ25lci5wZGY="
 set_global_assignment -entity "peripheral_subsys_altera_merlin_multiplexer_1922_cbyifnq" -library "altera_merlin_multiplexer_1922" -name IP_COMPONENT_DOCUMENTATION_LINK "aHR0cHM6Ly93d3cuaW50ZWwuY29tL2NvbnRlbnQvd3d3L3VzL2VuL3Byb2dyYW1tYWJsZS9kb2N1bWVudGF0aW9uL2hjbzE0MTY4MzYxNDU1NTUuaHRtbCNoY28xNDE2ODM2NjUzMjIx"
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_NAME "cGVyaXBoZXJhbF9zdWJzeXNfYWx0ZXJhX21tX2ludGVyY29ubmVjdF8xOTIwX3BhdG9vaHE="
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_DISPLAY_NAME "TU0gSW50ZXJjb25uZWN0"
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_INTERNAL "On"
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_AUTHOR "SW50ZWwgQ29ycG9yYXRpb24="
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_VERSION "MTkuMi4w"
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_DESCRIPTION "TU0gSW50ZXJjb25uZWN0"
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_GROUP "TWVybGluIENvbXBvbmVudHM="
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_NAME "cGVyaXBoZXJhbF9zdWJzeXNfYWx0ZXJhX21tX2ludGVyY29ubmVjdF8xOTIwXzU1M2pvN2k="
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_DISPLAY_NAME "TU0gSW50ZXJjb25uZWN0"
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_INTERNAL "On"
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_AUTHOR "SW50ZWwgQ29ycG9yYXRpb24="
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_VERSION "MTkuMi4w"
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_DESCRIPTION "TU0gSW50ZXJjb25uZWN0"
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_COMPONENT_GROUP "TWVybGluIENvbXBvbmVudHM="
 set_global_assignment -entity "altera_reset_controller" -library "altera_reset_controller_1924" -name IP_COMPONENT_NAME "YWx0ZXJhX3Jlc2V0X2NvbnRyb2xsZXI="
 set_global_assignment -entity "altera_reset_controller" -library "altera_reset_controller_1924" -name IP_COMPONENT_DISPLAY_NAME "TWVybGluIFJlc2V0IENvbnRyb2xsZXIgSVA="
 set_global_assignment -entity "altera_reset_controller" -library "altera_reset_controller_1924" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
@@ -237,16 +237,16 @@ set_global_assignment -library "altera_merlin_slave_agent_1930" -name SYSTEMVERI
 set_global_assignment -library "altera_avalon_sc_fifo_1932" -name VERILOG_FILE [file join $::quartus(qip_path) "altera_avalon_sc_fifo_1932/synth/peripheral_subsys_altera_avalon_sc_fifo_1932_22gxxgi.v"]
 set_global_assignment -library "altera_merlin_router_1921" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_router_1921/synth/peripheral_subsys_altera_merlin_router_1921_iesulwy.sv"]
 set_global_assignment -library "altera_merlin_router_1921" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_router_1921/synth/peripheral_subsys_altera_merlin_router_1921_wxl7gvy.sv"]
-set_global_assignment -library "altera_merlin_traffic_limiter_1921" -name VERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_traffic_limiter_1921/synth/peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1921_a53nykq.v"]
-set_global_assignment -library "altera_merlin_traffic_limiter_1921" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_traffic_limiter_1921/synth/altera_merlin_reorder_memory.sv"]
-set_global_assignment -library "altera_merlin_traffic_limiter_1921" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_traffic_limiter_1921/synth/altera_avalon_st_pipeline_base.v"]
-set_global_assignment -library "altera_merlin_traffic_limiter_1921" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_traffic_limiter_1921/synth/peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba.sv"]
+set_global_assignment -library "altera_merlin_traffic_limiter_1922" -name VERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_traffic_limiter_1922/synth/peripheral_subsys_altera_merlin_traffic_limiter_altera_avalon_sc_fifo_1922_25262sa.v"]
+set_global_assignment -library "altera_merlin_traffic_limiter_1922" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_traffic_limiter_1922/synth/altera_merlin_reorder_memory.sv"]
+set_global_assignment -library "altera_merlin_traffic_limiter_1922" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_traffic_limiter_1922/synth/altera_avalon_st_pipeline_base.v"]
+set_global_assignment -library "altera_merlin_traffic_limiter_1922" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_traffic_limiter_1922/synth/peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq.sv"]
 set_global_assignment -library "altera_merlin_demultiplexer_1921" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_demultiplexer_1921/synth/peripheral_subsys_altera_merlin_demultiplexer_1921_uppfuvi.sv"]
 set_global_assignment -library "altera_merlin_multiplexer_1922" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_multiplexer_1922/synth/peripheral_subsys_altera_merlin_multiplexer_1922_ufdjdoq.sv"]
 set_global_assignment -library "altera_merlin_multiplexer_1922" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_multiplexer_1922/synth/altera_merlin_arbitrator.sv"]
 set_global_assignment -library "altera_merlin_demultiplexer_1921" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_demultiplexer_1921/synth/peripheral_subsys_altera_merlin_demultiplexer_1921_4xqokvi.sv"]
 set_global_assignment -library "altera_merlin_multiplexer_1922" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "altera_merlin_multiplexer_1922/synth/peripheral_subsys_altera_merlin_multiplexer_1922_cbyifnq.sv"]
-set_global_assignment -library "altera_mm_interconnect_1920" -name VERILOG_FILE [file join $::quartus(qip_path) "altera_mm_interconnect_1920/synth/peripheral_subsys_altera_mm_interconnect_1920_patoohq.v"]
+set_global_assignment -library "altera_mm_interconnect_1920" -name VERILOG_FILE [file join $::quartus(qip_path) "altera_mm_interconnect_1920/synth/peripheral_subsys_altera_mm_interconnect_1920_553jo7i.v"]
 set_global_assignment -library "altera_reset_controller_1924" -name VERILOG_FILE [file join $::quartus(qip_path) "altera_reset_controller_1924/synth/altera_reset_controller.v"]
 set_global_assignment -library "altera_reset_controller_1924" -name VERILOG_FILE [file join $::quartus(qip_path) "altera_reset_controller_1924/synth/altera_reset_synchronizer.v"]
 set_instance_assignment -entity "altera_reset_controller" -library "altera_reset_controller_1924" -name SDC_ENTITY_FILE [file join $::quartus(qip_path) "altera_reset_controller_1924/synth/altera_reset_controller.sdc"] -no_sdc_promotion 
@@ -256,9 +256,9 @@ set_global_assignment -library "peripheral_subsys" -name VERILOG_FILE [file join
 set_global_assignment -entity "altera_reset_controller" -library "altera_reset_controller_1924" -name IP_TOOL_NAME "altera_reset_controller"
 set_global_assignment -entity "altera_reset_controller" -library "altera_reset_controller_1924" -name IP_TOOL_VERSION "19.2.4"
 set_global_assignment -entity "altera_reset_controller" -library "altera_reset_controller_1924" -name IP_TOOL_ENV "QsysPrimePro"
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_TOOL_NAME "altera_mm_interconnect"
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_TOOL_VERSION "19.2.0"
-set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_patoohq" -library "altera_mm_interconnect_1920" -name IP_TOOL_ENV "QsysPrimePro"
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_TOOL_NAME "altera_mm_interconnect"
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_TOOL_VERSION "19.2.0"
+set_global_assignment -entity "peripheral_subsys_altera_mm_interconnect_1920_553jo7i" -library "altera_mm_interconnect_1920" -name IP_TOOL_ENV "QsysPrimePro"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_multiplexer_1922_cbyifnq" -library "altera_merlin_multiplexer_1922" -name IP_TOOL_NAME "altera_merlin_multiplexer"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_multiplexer_1922_cbyifnq" -library "altera_merlin_multiplexer_1922" -name IP_TOOL_VERSION "19.2.2"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_multiplexer_1922_cbyifnq" -library "altera_merlin_multiplexer_1922" -name IP_TOOL_ENV "QsysPrimePro"
@@ -271,9 +271,9 @@ set_global_assignment -entity "peripheral_subsys_altera_merlin_multiplexer_1922_
 set_global_assignment -entity "peripheral_subsys_altera_merlin_demultiplexer_1921_uppfuvi" -library "altera_merlin_demultiplexer_1921" -name IP_TOOL_NAME "altera_merlin_demultiplexer"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_demultiplexer_1921_uppfuvi" -library "altera_merlin_demultiplexer_1921" -name IP_TOOL_VERSION "19.2.1"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_demultiplexer_1921_uppfuvi" -library "altera_merlin_demultiplexer_1921" -name IP_TOOL_ENV "QsysPrimePro"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_TOOL_NAME "altera_merlin_traffic_limiter"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_TOOL_VERSION "19.2.1"
-set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1921_p3fvlba" -library "altera_merlin_traffic_limiter_1921" -name IP_TOOL_ENV "QsysPrimePro"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_TOOL_NAME "altera_merlin_traffic_limiter"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_TOOL_VERSION "19.2.2"
+set_global_assignment -entity "peripheral_subsys_altera_merlin_traffic_limiter_1922_y23fybq" -library "altera_merlin_traffic_limiter_1922" -name IP_TOOL_ENV "QsysPrimePro"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_router_1921_wxl7gvy" -library "altera_merlin_router_1921" -name IP_TOOL_NAME "altera_merlin_router"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_router_1921_wxl7gvy" -library "altera_merlin_router_1921" -name IP_TOOL_VERSION "19.2.1"
 set_global_assignment -entity "peripheral_subsys_altera_merlin_router_1921_wxl7gvy" -library "altera_merlin_router_1921" -name IP_TOOL_ENV "QsysPrimePro"

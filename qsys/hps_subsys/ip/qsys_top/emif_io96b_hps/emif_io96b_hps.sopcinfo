@@ -4,8 +4,8 @@
  kind="emif_io96b_hps"
  version="1.0"
  fabric="QSYS">
- <!-- Format version 25.3.1 100 (Future versions may contain additional information.) -->
- <!-- 2026.03.13.21:09:49 -->
+ <!-- Format version 26.1 110 (Future versions may contain additional information.) -->
+ <!-- 2026.04.08.13:06:45 -->
  <!-- A collection of modules and connections -->
  <parameter name="AUTO_GENERATION_ID">
   <type>java.lang.Integer</type>
@@ -111,9 +111,9 @@
  <module
    name="emif_io96b_hps"
    kind="emif_io96b_hps"
-   version="4.1.1"
-   entity="emif_io96b_hps_emif_io96b_hps_411_tyu27mi"
-   library="emif_io96b_hps_emif_io96b_hps_411_tyu27mi"
+   version="4.2.0"
+   entity="emif_io96b_hps_emif_io96b_hps_420_dyxenzq"
+   library="emif_io96b_hps_emif_io96b_hps_420_dyxenzq"
    path="emif_io96b_hps"
    hpath="$$HPATH"
    className="emif_io96b_hps">
@@ -289,7 +289,7 @@ the requested settings for a module instance. -->
    <visible>true</visible>
    <valid>true</valid>
   </parameter>
-  <interface name="io96b0_to_hps" kind="conduit_end" version="25.3">
+  <interface name="io96b0_to_hps" kind="conduit_end" version="26.1">
    <!-- The connection points exposed by a module instance for the
 particular module parameters. Connection points and their
 parameters are a RESULT of the module parameters. -->
@@ -709,7 +709,7 @@ parameters are a RESULT of the module parameters. -->
     <role>axi4_ch0_ruser</role>
    </port>
   </interface>
-  <interface name="mem_0" kind="conduit_end" version="25.3">
+  <interface name="mem_0" kind="conduit_end" version="26.1">
    <!-- The connection points exposed by a module instance for the
 particular module parameters. Connection points and their
 parameters are a RESULT of the module parameters. -->
@@ -799,7 +799,7 @@ parameters are a RESULT of the module parameters. -->
     <role>mem_dmi</role>
    </port>
   </interface>
-  <interface name="mem_ck_0" kind="conduit_end" version="25.3">
+  <interface name="mem_ck_0" kind="conduit_end" version="26.1">
    <!-- The connection points exposed by a module instance for the
 particular module parameters. Connection points and their
 parameters are a RESULT of the module parameters. -->
@@ -859,7 +859,7 @@ parameters are a RESULT of the module parameters. -->
     <role>mem_ck_c</role>
    </port>
   </interface>
-  <interface name="mem_reset_n" kind="conduit_end" version="25.3">
+  <interface name="mem_reset_n" kind="conduit_end" version="26.1">
    <!-- The connection points exposed by a module instance for the
 particular module parameters. Connection points and their
 parameters are a RESULT of the module parameters. -->
@@ -913,7 +913,7 @@ parameters are a RESULT of the module parameters. -->
     <role>mem_reset_n</role>
    </port>
   </interface>
-  <interface name="oct_0" kind="conduit_end" version="25.3">
+  <interface name="oct_0" kind="conduit_end" version="26.1">
    <!-- The connection points exposed by a module instance for the
 particular module parameters. Connection points and their
 parameters are a RESULT of the module parameters. -->
@@ -967,7 +967,7 @@ parameters are a RESULT of the module parameters. -->
     <role>oct_rzqin</role>
    </port>
   </interface>
-  <interface name="ref_clk" kind="clock_sink" version="25.3">
+  <interface name="ref_clk" kind="clock_sink" version="26.1">
    <!-- The connection points exposed by a module instance for the
 particular module parameters. Connection points and their
 parameters are a RESULT of the module parameters. -->
@@ -1020,7 +1020,7 @@ parameters are a RESULT of the module parameters. -->
   <type>com.altera.entityinterfaces.IElementClass</type>
   <subtype>com.altera.sopcmodel.capabilitypackage.IPackageElement</subtype>
   <displayName>External Memory Interfaces for HPS IP</displayName>
-  <version>4.1.1</version>
+  <version>4.2.0</version>
  </plugin>
  <plugin>
   <instanceCount>5</instanceCount>
@@ -1028,7 +1028,7 @@ parameters are a RESULT of the module parameters. -->
   <type>com.altera.entityinterfaces.IElementClass</type>
   <subtype>com.altera.entityinterfaces.IMutableConnectionPoint</subtype>
   <displayName>Conduit</displayName>
-  <version>25.3</version>
+  <version>26.1</version>
  </plugin>
  <plugin>
   <instanceCount>1</instanceCount>
@@ -1036,8 +1036,8 @@ parameters are a RESULT of the module parameters. -->
   <type>com.altera.entityinterfaces.IElementClass</type>
   <subtype>com.altera.entityinterfaces.IMutableConnectionPoint</subtype>
   <displayName>Clock Input</displayName>
-  <version>25.3</version>
+  <version>26.1</version>
  </plugin>
- <reportVersion>25.3.1 100</reportVersion>
+ <reportVersion>26.1 110</reportVersion>
  <uniqueIdentifier></uniqueIdentifier>
 </EnsembleReport>

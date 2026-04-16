@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <deploy
- date="2026.03.13.21:09:05"
- outputDirectory="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/periph_rst_in/">
+ date="2026.04.07.10:23:23"
+ outputDirectory="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/periph_rst_in/">
  <perimeter>
   <parameter
      name="AUTO_GENERATION_ID"
@@ -61,17 +61,17 @@
   <parameter name="AUTO_DEVICE_SPEEDGRADE" value="4" />
   <generatedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/periph_rst_in/synth/periph_rst_in.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/periph_rst_in/synth/periph_rst_in.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/periph_rst_in/synth/periph_rst_in.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/periph_rst_in/synth/periph_rst_in.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </childGeneratedFiles>
   <sourceFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/periph_rst_in.ip" />
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/periph_rst_in.ip" />
   </sourceFiles>
   <childSourceFiles/>
   <messages>

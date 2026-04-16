@@ -2329,6 +2329,10 @@
             <value>20000.0</value>
           </parameter>
           <parameter>
+            <name>gui_set_locked_as_reset</name>
+            <value>false</value>
+          </parameter>
+          <parameter>
             <name>gui_simulation_type</name>
             <value>true</value>
           </parameter>
@@ -3339,9 +3343,9 @@
         </parameters>
         <interconnectAssignments></interconnectAssignments>
         <className>altera_iopll</className>
-        <version>21.0.0</version>
+        <version>21.1.0</version>
         <name>iopll_0</name>
-        <uniqueName>audio_pll_altera_iopll_2100_kjq5m5y</uniqueName>
+        <uniqueName>audio_pll_altera_iopll_2110_myzuboq</uniqueName>
         <nonce>0</nonce>
         <incidentConnections></incidentConnections>
         <path>audio_pll.iopll_0</path>

@@ -75,6 +75,8 @@
 			lwhps2fpga_rlast                      : in    std_logic                      := 'X';             -- rlast
 			lwhps2fpga_rvalid                     : in    std_logic                      := 'X';             -- rvalid
 			lwhps2fpga_rready                     : out   std_logic;                                         -- rready
+			h2f_warm_reset_handshake_reset_req    : out   std_logic;                                         -- reset_req
+			h2f_warm_reset_handshake_reset_ack    : in    std_logic                      := 'X';             -- reset_ack
 			hps_io_hps_osc_clk                    : in    std_logic                      := 'X';             -- hps_osc_clk
 			hps_io_sdmmc_data0                    : inout std_logic                      := 'X';             -- sdmmc_data0
 			hps_io_sdmmc_data1                    : inout std_logic                      := 'X';             -- sdmmc_data1
@@ -118,6 +120,52 @@
 			hps_io_gpio41                         : inout std_logic                      := 'X';             -- gpio41
 			f2h_irq1_in_irq                       : in    std_logic_vector(31 downto 0)  := (others => 'X'); -- irq
 			f2h_irq0_in_irq                       : in    std_logic_vector(31 downto 0)  := (others => 'X'); -- irq
+			f2sdram_clk_clk                       : in    std_logic                      := 'X';             -- clk
+			f2sdram_rst_reset                     : in    std_logic                      := 'X';             -- reset
+			f2sdram_araddr                        : in    std_logic_vector(31 downto 0)  := (others => 'X'); -- araddr
+			f2sdram_arburst                       : in    std_logic_vector(1 downto 0)   := (others => 'X'); -- arburst
+			f2sdram_arcache                       : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- arcache
+			f2sdram_arid                          : in    std_logic_vector(4 downto 0)   := (others => 'X'); -- arid
+			f2sdram_arlen                         : in    std_logic_vector(7 downto 0)   := (others => 'X'); -- arlen
+			f2sdram_arlock                        : in    std_logic                      := 'X';             -- arlock
+			f2sdram_arprot                        : in    std_logic_vector(2 downto 0)   := (others => 'X'); -- arprot
+			f2sdram_arqos                         : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- arqos
+			f2sdram_arready                       : out   std_logic;                                         -- arready
+			f2sdram_arsize                        : in    std_logic_vector(2 downto 0)   := (others => 'X'); -- arsize
+			f2sdram_arvalid                       : in    std_logic                      := 'X';             -- arvalid
+			f2sdram_awaddr                        : in    std_logic_vector(31 downto 0)  := (others => 'X'); -- awaddr
+			f2sdram_awburst                       : in    std_logic_vector(1 downto 0)   := (others => 'X'); -- awburst
+			f2sdram_awcache                       : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- awcache
+			f2sdram_awid                          : in    std_logic_vector(4 downto 0)   := (others => 'X'); -- awid
+			f2sdram_awlen                         : in    std_logic_vector(7 downto 0)   := (others => 'X'); -- awlen
+			f2sdram_awlock                        : in    std_logic                      := 'X';             -- awlock
+			f2sdram_awprot                        : in    std_logic_vector(2 downto 0)   := (others => 'X'); -- awprot
+			f2sdram_awqos                         : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- awqos
+			f2sdram_awready                       : out   std_logic;                                         -- awready
+			f2sdram_awsize                        : in    std_logic_vector(2 downto 0)   := (others => 'X'); -- awsize
+			f2sdram_awvalid                       : in    std_logic                      := 'X';             -- awvalid
+			f2sdram_bid                           : out   std_logic_vector(4 downto 0);                      -- bid
+			f2sdram_bready                        : in    std_logic                      := 'X';             -- bready
+			f2sdram_bresp                         : out   std_logic_vector(1 downto 0);                      -- bresp
+			f2sdram_bvalid                        : out   std_logic;                                         -- bvalid
+			f2sdram_rdata                         : out   std_logic_vector(255 downto 0);                    -- rdata
+			f2sdram_rid                           : out   std_logic_vector(4 downto 0);                      -- rid
+			f2sdram_rlast                         : out   std_logic;                                         -- rlast
+			f2sdram_rready                        : in    std_logic                      := 'X';             -- rready
+			f2sdram_rresp                         : out   std_logic_vector(1 downto 0);                      -- rresp
+			f2sdram_rvalid                        : out   std_logic;                                         -- rvalid
+			f2sdram_wdata                         : in    std_logic_vector(255 downto 0) := (others => 'X'); -- wdata
+			f2sdram_wlast                         : in    std_logic                      := 'X';             -- wlast
+			f2sdram_wready                        : out   std_logic;                                         -- wready
+			f2sdram_wstrb                         : in    std_logic_vector(31 downto 0)  := (others => 'X'); -- wstrb
+			f2sdram_wvalid                        : in    std_logic                      := 'X';             -- wvalid
+			f2sdram_aruser                        : in    std_logic_vector(7 downto 0)   := (others => 'X'); -- aruser
+			f2sdram_awuser                        : in    std_logic_vector(7 downto 0)   := (others => 'X'); -- awuser
+			f2sdram_wuser                         : in    std_logic_vector(7 downto 0)   := (others => 'X'); -- wuser
+			f2sdram_buser                         : out   std_logic_vector(7 downto 0);                      -- buser
+			f2sdram_arregion                      : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- arregion
+			f2sdram_ruser                         : out   std_logic_vector(7 downto 0);                      -- ruser
+			f2sdram_awregion                      : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- awregion
 			emif_hps_emif_mem_0_mem_cs            : out   std_logic_vector(0 downto 0);                      -- mem_cs
 			emif_hps_emif_mem_0_mem_ca            : out   std_logic_vector(5 downto 0);                      -- mem_ca
 			emif_hps_emif_mem_0_mem_cke           : out   std_logic_vector(0 downto 0);                      -- mem_cke
@@ -210,6 +258,8 @@
 			lwhps2fpga_rlast                      => CONNECTED_TO_lwhps2fpga_rlast,                      --                          .rlast
 			lwhps2fpga_rvalid                     => CONNECTED_TO_lwhps2fpga_rvalid,                     --                          .rvalid
 			lwhps2fpga_rready                     => CONNECTED_TO_lwhps2fpga_rready,                     --                          .rready
+			h2f_warm_reset_handshake_reset_req    => CONNECTED_TO_h2f_warm_reset_handshake_reset_req,    --  h2f_warm_reset_handshake.reset_req
+			h2f_warm_reset_handshake_reset_ack    => CONNECTED_TO_h2f_warm_reset_handshake_reset_ack,    --                          .reset_ack
 			hps_io_hps_osc_clk                    => CONNECTED_TO_hps_io_hps_osc_clk,                    --                    hps_io.hps_osc_clk
 			hps_io_sdmmc_data0                    => CONNECTED_TO_hps_io_sdmmc_data0,                    --                          .sdmmc_data0
 			hps_io_sdmmc_data1                    => CONNECTED_TO_hps_io_sdmmc_data1,                    --                          .sdmmc_data1
@@ -253,6 +303,52 @@
 			hps_io_gpio41                         => CONNECTED_TO_hps_io_gpio41,                         --                          .gpio41
 			f2h_irq1_in_irq                       => CONNECTED_TO_f2h_irq1_in_irq,                       --               f2h_irq1_in.irq
 			f2h_irq0_in_irq                       => CONNECTED_TO_f2h_irq0_in_irq,                       --               f2h_irq0_in.irq
+			f2sdram_clk_clk                       => CONNECTED_TO_f2sdram_clk_clk,                       --               f2sdram_clk.clk
+			f2sdram_rst_reset                     => CONNECTED_TO_f2sdram_rst_reset,                     --               f2sdram_rst.reset
+			f2sdram_araddr                        => CONNECTED_TO_f2sdram_araddr,                        --                   f2sdram.araddr
+			f2sdram_arburst                       => CONNECTED_TO_f2sdram_arburst,                       --                          .arburst
+			f2sdram_arcache                       => CONNECTED_TO_f2sdram_arcache,                       --                          .arcache
+			f2sdram_arid                          => CONNECTED_TO_f2sdram_arid,                          --                          .arid
+			f2sdram_arlen                         => CONNECTED_TO_f2sdram_arlen,                         --                          .arlen
+			f2sdram_arlock                        => CONNECTED_TO_f2sdram_arlock,                        --                          .arlock
+			f2sdram_arprot                        => CONNECTED_TO_f2sdram_arprot,                        --                          .arprot
+			f2sdram_arqos                         => CONNECTED_TO_f2sdram_arqos,                         --                          .arqos
+			f2sdram_arready                       => CONNECTED_TO_f2sdram_arready,                       --                          .arready
+			f2sdram_arsize                        => CONNECTED_TO_f2sdram_arsize,                        --                          .arsize
+			f2sdram_arvalid                       => CONNECTED_TO_f2sdram_arvalid,                       --                          .arvalid
+			f2sdram_awaddr                        => CONNECTED_TO_f2sdram_awaddr,                        --                          .awaddr
+			f2sdram_awburst                       => CONNECTED_TO_f2sdram_awburst,                       --                          .awburst
+			f2sdram_awcache                       => CONNECTED_TO_f2sdram_awcache,                       --                          .awcache
+			f2sdram_awid                          => CONNECTED_TO_f2sdram_awid,                          --                          .awid
+			f2sdram_awlen                         => CONNECTED_TO_f2sdram_awlen,                         --                          .awlen
+			f2sdram_awlock                        => CONNECTED_TO_f2sdram_awlock,                        --                          .awlock
+			f2sdram_awprot                        => CONNECTED_TO_f2sdram_awprot,                        --                          .awprot
+			f2sdram_awqos                         => CONNECTED_TO_f2sdram_awqos,                         --                          .awqos
+			f2sdram_awready                       => CONNECTED_TO_f2sdram_awready,                       --                          .awready
+			f2sdram_awsize                        => CONNECTED_TO_f2sdram_awsize,                        --                          .awsize
+			f2sdram_awvalid                       => CONNECTED_TO_f2sdram_awvalid,                       --                          .awvalid
+			f2sdram_bid                           => CONNECTED_TO_f2sdram_bid,                           --                          .bid
+			f2sdram_bready                        => CONNECTED_TO_f2sdram_bready,                        --                          .bready
+			f2sdram_bresp                         => CONNECTED_TO_f2sdram_bresp,                         --                          .bresp
+			f2sdram_bvalid                        => CONNECTED_TO_f2sdram_bvalid,                        --                          .bvalid
+			f2sdram_rdata                         => CONNECTED_TO_f2sdram_rdata,                         --                          .rdata
+			f2sdram_rid                           => CONNECTED_TO_f2sdram_rid,                           --                          .rid
+			f2sdram_rlast                         => CONNECTED_TO_f2sdram_rlast,                         --                          .rlast
+			f2sdram_rready                        => CONNECTED_TO_f2sdram_rready,                        --                          .rready
+			f2sdram_rresp                         => CONNECTED_TO_f2sdram_rresp,                         --                          .rresp
+			f2sdram_rvalid                        => CONNECTED_TO_f2sdram_rvalid,                        --                          .rvalid
+			f2sdram_wdata                         => CONNECTED_TO_f2sdram_wdata,                         --                          .wdata
+			f2sdram_wlast                         => CONNECTED_TO_f2sdram_wlast,                         --                          .wlast
+			f2sdram_wready                        => CONNECTED_TO_f2sdram_wready,                        --                          .wready
+			f2sdram_wstrb                         => CONNECTED_TO_f2sdram_wstrb,                         --                          .wstrb
+			f2sdram_wvalid                        => CONNECTED_TO_f2sdram_wvalid,                        --                          .wvalid
+			f2sdram_aruser                        => CONNECTED_TO_f2sdram_aruser,                        --                          .aruser
+			f2sdram_awuser                        => CONNECTED_TO_f2sdram_awuser,                        --                          .awuser
+			f2sdram_wuser                         => CONNECTED_TO_f2sdram_wuser,                         --                          .wuser
+			f2sdram_buser                         => CONNECTED_TO_f2sdram_buser,                         --                          .buser
+			f2sdram_arregion                      => CONNECTED_TO_f2sdram_arregion,                      --                          .arregion
+			f2sdram_ruser                         => CONNECTED_TO_f2sdram_ruser,                         --                          .ruser
+			f2sdram_awregion                      => CONNECTED_TO_f2sdram_awregion,                      --                          .awregion
 			emif_hps_emif_mem_0_mem_cs            => CONNECTED_TO_emif_hps_emif_mem_0_mem_cs,            --       emif_hps_emif_mem_0.mem_cs
 			emif_hps_emif_mem_0_mem_ca            => CONNECTED_TO_emif_hps_emif_mem_0_mem_ca,            --                          .mem_ca
 			emif_hps_emif_mem_0_mem_cke           => CONNECTED_TO_emif_hps_emif_mem_0_mem_cke,           --                          .mem_cke

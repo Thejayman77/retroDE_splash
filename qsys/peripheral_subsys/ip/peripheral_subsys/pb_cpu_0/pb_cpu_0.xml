@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <deploy
- date="2026.03.13.21:09:05"
- outputDirectory="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/">
+ date="2026.04.07.10:23:23"
+ outputDirectory="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/">
  <perimeter>
   <parameter
      name="AUTO_GENERATION_ID"
@@ -224,17 +224,17 @@
   <parameter name="AUTO_S0_CPU_INFO_ID" value="" />
   <generatedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/synth/pb_cpu_0.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/synth/pb_cpu_0.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/synth/pb_cpu_0.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/synth/pb_cpu_0.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </childGeneratedFiles>
   <sourceFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0.ip" />
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0.ip" />
   </sourceFiles>
   <childSourceFiles>
    <file
@@ -252,24 +252,24 @@
   <parameter name="MAX_BURST_SIZE" value="1" />
   <generatedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/pb_cpu_0_altera_avalon_mm_bridge_2010_tex5a4i.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/pb_cpu_0_altera_avalon_mm_bridge_2010_tex5a4i.v"
        attributes="" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/altera_merlin_waitrequest_adapter.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/altera_merlin_waitrequest_adapter.v"
        attributes="" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/altera_avalon_sc_fifo.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/altera_avalon_sc_fifo.v"
        attributes="" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/pb_cpu_0_altera_avalon_mm_bridge_2010_tex5a4i.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/pb_cpu_0_altera_avalon_mm_bridge_2010_tex5a4i.v"
        attributes="" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/altera_merlin_waitrequest_adapter.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/altera_merlin_waitrequest_adapter.v"
        attributes="" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/altera_avalon_sc_fifo.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/pb_cpu_0/altera_avalon_mm_bridge_2010/synth/altera_avalon_sc_fifo.v"
        attributes="" />
   </childGeneratedFiles>
   <sourceFiles>

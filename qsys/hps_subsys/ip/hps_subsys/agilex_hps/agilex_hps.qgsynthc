@@ -429,7 +429,7 @@
     boot_core: 0
     l3_cache_size: HALF_ON
     f2soc_intfcsel: DISABLE
-    f2sdram_intfcsel: DISABLE</value>
+    f2sdram_intfcsel: ENABLE</value>
           </parameter>
           <parameter>
             <name>HPS_HANDOFF_STRING</name>
@@ -1509,7 +1509,7 @@ reg {
           </parameter>
           <parameter>
             <name>MPFE_f2sdram_data_width</name>
-            <value>0</value>
+            <value>256</value>
           </parameter>
           <parameter>
             <name>MPFE_is_present</name>
@@ -1689,7 +1689,7 @@ reg {
           </parameter>
           <parameter>
             <name>OPT_f2sdram_sel</name>
-            <value>0</value>
+            <value>1</value>
           </parameter>
           <parameter>
             <name>OPT_f2soc_sel</name>
@@ -2965,7 +2965,7 @@ reg {
           </parameter>
           <parameter>
             <name>f2sdram_data_width</name>
-            <value>0</value>
+            <value>256</value>
           </parameter>
           <parameter>
             <name>hps_ioa10_opd_en</name>
@@ -3162,9 +3162,9 @@ reg {
         </parameters>
         <interconnectAssignments></interconnectAssignments>
         <className>intel_agilex_5_soc</className>
-        <version>13.0.0</version>
+        <version>14.0.0</version>
         <name>intel_agilex_5_soc_inst</name>
-        <uniqueName>agilex_hps_intel_agilex_5_soc_1300_z4mxkwi</uniqueName>
+        <uniqueName>agilex_hps_intel_agilex_5_soc_1400_kdgjumq</uniqueName>
         <nonce>0</nonce>
         <incidentConnections></incidentConnections>
         <path>agilex_hps.intel_agilex_5_soc_inst</path>
@@ -3471,7 +3471,7 @@ reg {
     boot_core: 0
     l3_cache_size: HALF_ON
     f2soc_intfcsel: DISABLE
-    f2sdram_intfcsel: DISABLE</value>
+    f2sdram_intfcsel: ENABLE</value>
               </parameter>
               <parameter>
                 <name>HPS_HANDOFF_STRING</name>
@@ -4551,7 +4551,7 @@ reg {
               </parameter>
               <parameter>
                 <name>MPFE_f2sdram_data_width</name>
-                <value>0</value>
+                <value>256</value>
               </parameter>
               <parameter>
                 <name>MPFE_is_present</name>
@@ -5234,9 +5234,39 @@ reg {
             <className>intel_sundancemesa_hps</className>
             <version>1.0.0</version>
             <name>sm_hps</name>
-            <uniqueName>agilex_hps_intel_sundancemesa_hps_100_4bprkjq</uniqueName>
+            <uniqueName>agilex_hps_intel_sundancemesa_hps_100_soonmgi</uniqueName>
             <nonce>0</nonce>
             <incidentConnections>
+              <incidentConnection>
+                <parameters>
+                  <parameter>
+                    <name>startPortLSB</name>
+                    <value>0</value>
+                  </parameter>
+                  <parameter>
+                    <name>endPort</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>endPortLSB</name>
+                    <value>0</value>
+                  </parameter>
+                  <parameter>
+                    <name>startPort</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>width</name>
+                    <value>0</value>
+                  </parameter>
+                </parameters>
+                <interconnectAssignments></interconnectAssignments>
+                <className>conduit</className>
+                <version>26.1</version>
+                <name>sm_hps.hps2sdram_interconnect/sm_mpfe.sdram2hps_interconnect</name>
+                <end>sm_mpfe/sdram2hps_interconnect</end>
+                <start>sm_hps/hps2sdram_interconnect</start>
+              </incidentConnection>
               <incidentConnection>
                 <parameters>
                   <parameter>
@@ -5258,7 +5288,7 @@ reg {
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>clock</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <name>sm_hps.hps_ccu_interconnect_clk/sm_mpfe.mpfe_ccu_interconnect_clk</name>
                 <end>sm_mpfe/mpfe_ccu_interconnect_clk</end>
                 <start>sm_hps/hps_ccu_interconnect_clk</start>
@@ -5280,7 +5310,7 @@ reg {
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>reset</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <name>sm_hps.hps_ccu_interconnect_rst/sm_mpfe.mpfe_ccu_interconnect_rst</name>
                 <end>sm_mpfe/mpfe_ccu_interconnect_rst</end>
                 <start>sm_hps/hps_ccu_interconnect_rst</start>
@@ -5288,14 +5318,6 @@ reg {
               <incidentConnection>
                 <parameters>
                   <parameter>
-                    <name>defaultConnection</name>
-                    <value>false</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.piplineType</name>
-                    <value>PIPELINE_STAGE</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.insertDefaultSlave</name>
                     <value>FALSE</value>
                   </parameter>
@@ -5304,16 +5326,12 @@ reg {
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.enableInstrumentation</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>cpuInfoIdSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>domainAlias</name>
                     <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.clockCrossingAdapter</name>
+                    <value>AUTO</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.widthAdapterImplementation</name>
@@ -5324,32 +5342,8 @@ reg {
                     <value></value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.interconnectResetSource</name>
-                    <value>DEFAULT</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.burstAdapterImplementation</name>
-                    <value>GENERIC_CONVERTER</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.optimizeRdFifoSize</name>
                     <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>baseAddress</name>
-                    <value>0x0000</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.responseFifoType</name>
-                    <value>REGISTER_BASED</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.clockCrossingAdapter</name>
-                    <value>HANDSHAKE</value>
-                  </parameter>
-                  <parameter>
-                    <name>arbitrationPriority</name>
-                    <value>1</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.maxAdditionalLatency</name>
@@ -5368,25 +5362,65 @@ reg {
                     <value>-1</value>
                   </parameter>
                   <parameter>
-                    <name>addressMapSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.enableAllPipelines</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.enableEccProtection</name>
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.interconnectType</name>
                     <value>STANDARD</value>
                   </parameter>
+                  <parameter>
+                    <name>defaultConnection</name>
+                    <value>false</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.piplineType</name>
+                    <value>PIPELINE_STAGE</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableInstrumentation</name>
+                    <value>FALSE</value>
+                  </parameter>
+                  <parameter>
+                    <name>cpuInfoIdSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.interconnectResetSource</name>
+                    <value>DEFAULT</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.burstAdapterImplementation</name>
+                    <value>GENERIC_CONVERTER</value>
+                  </parameter>
+                  <parameter>
+                    <name>baseAddress</name>
+                    <value>0x0000</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.responseFifoType</name>
+                    <value>REGISTER_BASED</value>
+                  </parameter>
+                  <parameter>
+                    <name>arbitrationPriority</name>
+                    <value>1</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.fifoDepth</name>
+                    <value>8</value>
+                  </parameter>
+                  <parameter>
+                    <name>addressMapSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableEccProtection</name>
+                    <value>FALSE</value>
+                  </parameter>
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>avalon</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <name>sm_hps.hps_dmi0_interconnect/sm_mpfe.mpfe_dmi0_interconnect</name>
                 <end>sm_mpfe/mpfe_dmi0_interconnect</end>
                 <start>sm_hps/hps_dmi0_interconnect</start>
@@ -5394,14 +5428,6 @@ reg {
               <incidentConnection>
                 <parameters>
                   <parameter>
-                    <name>defaultConnection</name>
-                    <value>false</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.piplineType</name>
-                    <value>PIPELINE_STAGE</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.insertDefaultSlave</name>
                     <value>FALSE</value>
                   </parameter>
@@ -5410,16 +5436,12 @@ reg {
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.enableInstrumentation</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>cpuInfoIdSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>domainAlias</name>
                     <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.clockCrossingAdapter</name>
+                    <value>AUTO</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.widthAdapterImplementation</name>
@@ -5430,32 +5452,8 @@ reg {
                     <value></value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.interconnectResetSource</name>
-                    <value>DEFAULT</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.burstAdapterImplementation</name>
-                    <value>GENERIC_CONVERTER</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.optimizeRdFifoSize</name>
                     <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>baseAddress</name>
-                    <value>0x0000</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.responseFifoType</name>
-                    <value>REGISTER_BASED</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.clockCrossingAdapter</name>
-                    <value>HANDSHAKE</value>
-                  </parameter>
-                  <parameter>
-                    <name>arbitrationPriority</name>
-                    <value>1</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.maxAdditionalLatency</name>
@@ -5474,25 +5472,65 @@ reg {
                     <value>-1</value>
                   </parameter>
                   <parameter>
-                    <name>addressMapSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.enableAllPipelines</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.enableEccProtection</name>
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.interconnectType</name>
                     <value>STANDARD</value>
                   </parameter>
+                  <parameter>
+                    <name>defaultConnection</name>
+                    <value>false</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.piplineType</name>
+                    <value>PIPELINE_STAGE</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableInstrumentation</name>
+                    <value>FALSE</value>
+                  </parameter>
+                  <parameter>
+                    <name>cpuInfoIdSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.interconnectResetSource</name>
+                    <value>DEFAULT</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.burstAdapterImplementation</name>
+                    <value>GENERIC_CONVERTER</value>
+                  </parameter>
+                  <parameter>
+                    <name>baseAddress</name>
+                    <value>0x0000</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.responseFifoType</name>
+                    <value>REGISTER_BASED</value>
+                  </parameter>
+                  <parameter>
+                    <name>arbitrationPriority</name>
+                    <value>1</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.fifoDepth</name>
+                    <value>8</value>
+                  </parameter>
+                  <parameter>
+                    <name>addressMapSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableEccProtection</name>
+                    <value>FALSE</value>
+                  </parameter>
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>avalon</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <name>sm_hps.hps_dmi1_interconnect/sm_mpfe.mpfe_dmi1_interconnect</name>
                 <end>sm_mpfe/mpfe_dmi1_interconnect</end>
                 <start>sm_hps/hps_dmi1_interconnect</start>
@@ -5500,14 +5538,6 @@ reg {
               <incidentConnection>
                 <parameters>
                   <parameter>
-                    <name>defaultConnection</name>
-                    <value>false</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.piplineType</name>
-                    <value>PIPELINE_STAGE</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.insertDefaultSlave</name>
                     <value>FALSE</value>
                   </parameter>
@@ -5516,16 +5546,12 @@ reg {
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.enableInstrumentation</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>cpuInfoIdSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>domainAlias</name>
                     <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.clockCrossingAdapter</name>
+                    <value>AUTO</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.widthAdapterImplementation</name>
@@ -5536,32 +5562,8 @@ reg {
                     <value></value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.interconnectResetSource</name>
-                    <value>DEFAULT</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.burstAdapterImplementation</name>
-                    <value>GENERIC_CONVERTER</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.optimizeRdFifoSize</name>
                     <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>baseAddress</name>
-                    <value>0x0000</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.responseFifoType</name>
-                    <value>REGISTER_BASED</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.clockCrossingAdapter</name>
-                    <value>HANDSHAKE</value>
-                  </parameter>
-                  <parameter>
-                    <name>arbitrationPriority</name>
-                    <value>1</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.maxAdditionalLatency</name>
@@ -5580,25 +5582,65 @@ reg {
                     <value>-1</value>
                   </parameter>
                   <parameter>
-                    <name>addressMapSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.enableAllPipelines</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.enableEccProtection</name>
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.interconnectType</name>
                     <value>STANDARD</value>
                   </parameter>
+                  <parameter>
+                    <name>defaultConnection</name>
+                    <value>false</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.piplineType</name>
+                    <value>PIPELINE_STAGE</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableInstrumentation</name>
+                    <value>FALSE</value>
+                  </parameter>
+                  <parameter>
+                    <name>cpuInfoIdSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.interconnectResetSource</name>
+                    <value>DEFAULT</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.burstAdapterImplementation</name>
+                    <value>GENERIC_CONVERTER</value>
+                  </parameter>
+                  <parameter>
+                    <name>baseAddress</name>
+                    <value>0x0000</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.responseFifoType</name>
+                    <value>REGISTER_BASED</value>
+                  </parameter>
+                  <parameter>
+                    <name>arbitrationPriority</name>
+                    <value>1</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.fifoDepth</name>
+                    <value>8</value>
+                  </parameter>
+                  <parameter>
+                    <name>addressMapSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableEccProtection</name>
+                    <value>FALSE</value>
+                  </parameter>
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>avalon</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <name>sm_hps.hps_s2mpfe_interconnect/sm_mpfe.mpfe_s2mpfe_interconnect</name>
                 <end>sm_mpfe/mpfe_s2mpfe_interconnect</end>
                 <start>sm_hps/hps_s2mpfe_interconnect</start>
@@ -5633,7 +5675,7 @@ reg {
     boot_core: 0
     l3_cache_size: HALF_ON
     f2soc_intfcsel: DISABLE
-    f2sdram_intfcsel: DISABLE</value>
+    f2sdram_intfcsel: ENABLE</value>
               </parameter>
               <parameter>
                 <name>HPS_HANDOFF_STRING</name>
@@ -6249,7 +6291,7 @@ reg {
               </parameter>
               <parameter>
                 <name>MPFE_f2sdram_data_width</name>
-                <value>0</value>
+                <value>256</value>
               </parameter>
               <parameter>
                 <name>MPFE_is_present</name>
@@ -6289,16 +6331,46 @@ reg {
               </parameter>
               <parameter>
                 <name>f2sdram_data_width</name>
-                <value>0</value>
+                <value>256</value>
               </parameter>
             </parameters>
             <interconnectAssignments></interconnectAssignments>
             <className>intel_sundancemesa_mpfe</className>
             <version>1.0.0</version>
             <name>sm_mpfe</name>
-            <uniqueName>agilex_hps_intel_sundancemesa_mpfe_100_uzcowxq</uniqueName>
+            <uniqueName>agilex_hps_intel_sundancemesa_mpfe_100_d7hziti</uniqueName>
             <nonce>0</nonce>
             <incidentConnections>
+              <incidentConnection>
+                <parameters>
+                  <parameter>
+                    <name>startPortLSB</name>
+                    <value>0</value>
+                  </parameter>
+                  <parameter>
+                    <name>endPort</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>endPortLSB</name>
+                    <value>0</value>
+                  </parameter>
+                  <parameter>
+                    <name>startPort</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>width</name>
+                    <value>0</value>
+                  </parameter>
+                </parameters>
+                <interconnectAssignments></interconnectAssignments>
+                <className>conduit</className>
+                <version>26.1</version>
+                <name>sm_hps.hps2sdram_interconnect/sm_mpfe.sdram2hps_interconnect</name>
+                <end>sm_mpfe/sdram2hps_interconnect</end>
+                <start>sm_hps/hps2sdram_interconnect</start>
+              </incidentConnection>
               <incidentConnection>
                 <parameters>
                   <parameter>
@@ -6320,7 +6392,7 @@ reg {
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>clock</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <name>sm_hps.hps_ccu_interconnect_clk/sm_mpfe.mpfe_ccu_interconnect_clk</name>
                 <end>sm_mpfe/mpfe_ccu_interconnect_clk</end>
                 <start>sm_hps/hps_ccu_interconnect_clk</start>
@@ -6342,7 +6414,7 @@ reg {
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>reset</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <name>sm_hps.hps_ccu_interconnect_rst/sm_mpfe.mpfe_ccu_interconnect_rst</name>
                 <end>sm_mpfe/mpfe_ccu_interconnect_rst</end>
                 <start>sm_hps/hps_ccu_interconnect_rst</start>
@@ -6350,14 +6422,6 @@ reg {
               <incidentConnection>
                 <parameters>
                   <parameter>
-                    <name>defaultConnection</name>
-                    <value>false</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.piplineType</name>
-                    <value>PIPELINE_STAGE</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.insertDefaultSlave</name>
                     <value>FALSE</value>
                   </parameter>
@@ -6366,16 +6430,12 @@ reg {
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.enableInstrumentation</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>cpuInfoIdSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>domainAlias</name>
                     <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.clockCrossingAdapter</name>
+                    <value>AUTO</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.widthAdapterImplementation</name>
@@ -6386,32 +6446,8 @@ reg {
                     <value></value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.interconnectResetSource</name>
-                    <value>DEFAULT</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.burstAdapterImplementation</name>
-                    <value>GENERIC_CONVERTER</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.optimizeRdFifoSize</name>
                     <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>baseAddress</name>
-                    <value>0x0000</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.responseFifoType</name>
-                    <value>REGISTER_BASED</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.clockCrossingAdapter</name>
-                    <value>HANDSHAKE</value>
-                  </parameter>
-                  <parameter>
-                    <name>arbitrationPriority</name>
-                    <value>1</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.maxAdditionalLatency</name>
@@ -6430,25 +6466,65 @@ reg {
                     <value>-1</value>
                   </parameter>
                   <parameter>
-                    <name>addressMapSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.enableAllPipelines</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.enableEccProtection</name>
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.interconnectType</name>
                     <value>STANDARD</value>
                   </parameter>
+                  <parameter>
+                    <name>defaultConnection</name>
+                    <value>false</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.piplineType</name>
+                    <value>PIPELINE_STAGE</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableInstrumentation</name>
+                    <value>FALSE</value>
+                  </parameter>
+                  <parameter>
+                    <name>cpuInfoIdSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.interconnectResetSource</name>
+                    <value>DEFAULT</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.burstAdapterImplementation</name>
+                    <value>GENERIC_CONVERTER</value>
+                  </parameter>
+                  <parameter>
+                    <name>baseAddress</name>
+                    <value>0x0000</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.responseFifoType</name>
+                    <value>REGISTER_BASED</value>
+                  </parameter>
+                  <parameter>
+                    <name>arbitrationPriority</name>
+                    <value>1</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.fifoDepth</name>
+                    <value>8</value>
+                  </parameter>
+                  <parameter>
+                    <name>addressMapSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableEccProtection</name>
+                    <value>FALSE</value>
+                  </parameter>
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>avalon</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <name>sm_hps.hps_dmi0_interconnect/sm_mpfe.mpfe_dmi0_interconnect</name>
                 <end>sm_mpfe/mpfe_dmi0_interconnect</end>
                 <start>sm_hps/hps_dmi0_interconnect</start>
@@ -6456,14 +6532,6 @@ reg {
               <incidentConnection>
                 <parameters>
                   <parameter>
-                    <name>defaultConnection</name>
-                    <value>false</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.piplineType</name>
-                    <value>PIPELINE_STAGE</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.insertDefaultSlave</name>
                     <value>FALSE</value>
                   </parameter>
@@ -6472,16 +6540,12 @@ reg {
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.enableInstrumentation</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>cpuInfoIdSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>domainAlias</name>
                     <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.clockCrossingAdapter</name>
+                    <value>AUTO</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.widthAdapterImplementation</name>
@@ -6492,32 +6556,8 @@ reg {
                     <value></value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.interconnectResetSource</name>
-                    <value>DEFAULT</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.burstAdapterImplementation</name>
-                    <value>GENERIC_CONVERTER</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.optimizeRdFifoSize</name>
                     <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>baseAddress</name>
-                    <value>0x0000</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.responseFifoType</name>
-                    <value>REGISTER_BASED</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.clockCrossingAdapter</name>
-                    <value>HANDSHAKE</value>
-                  </parameter>
-                  <parameter>
-                    <name>arbitrationPriority</name>
-                    <value>1</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.maxAdditionalLatency</name>
@@ -6536,25 +6576,65 @@ reg {
                     <value>-1</value>
                   </parameter>
                   <parameter>
-                    <name>addressMapSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.enableAllPipelines</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.enableEccProtection</name>
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.interconnectType</name>
                     <value>STANDARD</value>
                   </parameter>
+                  <parameter>
+                    <name>defaultConnection</name>
+                    <value>false</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.piplineType</name>
+                    <value>PIPELINE_STAGE</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableInstrumentation</name>
+                    <value>FALSE</value>
+                  </parameter>
+                  <parameter>
+                    <name>cpuInfoIdSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.interconnectResetSource</name>
+                    <value>DEFAULT</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.burstAdapterImplementation</name>
+                    <value>GENERIC_CONVERTER</value>
+                  </parameter>
+                  <parameter>
+                    <name>baseAddress</name>
+                    <value>0x0000</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.responseFifoType</name>
+                    <value>REGISTER_BASED</value>
+                  </parameter>
+                  <parameter>
+                    <name>arbitrationPriority</name>
+                    <value>1</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.fifoDepth</name>
+                    <value>8</value>
+                  </parameter>
+                  <parameter>
+                    <name>addressMapSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableEccProtection</name>
+                    <value>FALSE</value>
+                  </parameter>
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>avalon</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <name>sm_hps.hps_dmi1_interconnect/sm_mpfe.mpfe_dmi1_interconnect</name>
                 <end>sm_mpfe/mpfe_dmi1_interconnect</end>
                 <start>sm_hps/hps_dmi1_interconnect</start>
@@ -6562,14 +6642,6 @@ reg {
               <incidentConnection>
                 <parameters>
                   <parameter>
-                    <name>defaultConnection</name>
-                    <value>false</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.piplineType</name>
-                    <value>PIPELINE_STAGE</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.insertDefaultSlave</name>
                     <value>FALSE</value>
                   </parameter>
@@ -6578,16 +6650,12 @@ reg {
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.enableInstrumentation</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>cpuInfoIdSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>domainAlias</name>
                     <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.clockCrossingAdapter</name>
+                    <value>AUTO</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.widthAdapterImplementation</name>
@@ -6598,32 +6666,8 @@ reg {
                     <value></value>
                   </parameter>
                   <parameter>
-                    <name>qsys_mm.interconnectResetSource</name>
-                    <value>DEFAULT</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.burstAdapterImplementation</name>
-                    <value>GENERIC_CONVERTER</value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.optimizeRdFifoSize</name>
                     <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>baseAddress</name>
-                    <value>0x0000</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.responseFifoType</name>
-                    <value>REGISTER_BASED</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.clockCrossingAdapter</name>
-                    <value>HANDSHAKE</value>
-                  </parameter>
-                  <parameter>
-                    <name>arbitrationPriority</name>
-                    <value>1</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.maxAdditionalLatency</name>
@@ -6642,25 +6686,65 @@ reg {
                     <value>-1</value>
                   </parameter>
                   <parameter>
-                    <name>addressMapSysInfo</name>
-                    <value></value>
-                  </parameter>
-                  <parameter>
                     <name>qsys_mm.enableAllPipelines</name>
-                    <value>FALSE</value>
-                  </parameter>
-                  <parameter>
-                    <name>qsys_mm.enableEccProtection</name>
                     <value>FALSE</value>
                   </parameter>
                   <parameter>
                     <name>qsys_mm.interconnectType</name>
                     <value>STANDARD</value>
                   </parameter>
+                  <parameter>
+                    <name>defaultConnection</name>
+                    <value>false</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.piplineType</name>
+                    <value>PIPELINE_STAGE</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableInstrumentation</name>
+                    <value>FALSE</value>
+                  </parameter>
+                  <parameter>
+                    <name>cpuInfoIdSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.interconnectResetSource</name>
+                    <value>DEFAULT</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.burstAdapterImplementation</name>
+                    <value>GENERIC_CONVERTER</value>
+                  </parameter>
+                  <parameter>
+                    <name>baseAddress</name>
+                    <value>0x0000</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.responseFifoType</name>
+                    <value>REGISTER_BASED</value>
+                  </parameter>
+                  <parameter>
+                    <name>arbitrationPriority</name>
+                    <value>1</value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.fifoDepth</name>
+                    <value>8</value>
+                  </parameter>
+                  <parameter>
+                    <name>addressMapSysInfo</name>
+                    <value></value>
+                  </parameter>
+                  <parameter>
+                    <name>qsys_mm.enableEccProtection</name>
+                    <value>FALSE</value>
+                  </parameter>
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>avalon</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <name>sm_hps.hps_s2mpfe_interconnect/sm_mpfe.mpfe_s2mpfe_interconnect</name>
                 <end>sm_mpfe/mpfe_s2mpfe_interconnect</end>
                 <start>sm_hps/hps_s2mpfe_interconnect</start>

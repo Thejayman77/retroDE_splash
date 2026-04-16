@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <deploy
- date="2026.02.25.13:21:13"
- outputDirectory="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/">
+ date="2026.04.08.11:08:23"
+ outputDirectory="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/">
  <perimeter>
   <parameter
      name="AUTO_GENERATION_ID"
@@ -24,7 +24,7 @@
   <parameter
      name="AUTO_DEVICE"
      type="String"
-     defaultValue="A5EB013BB23BE4SR1"
+     defaultValue="A5EB013BB23BE4SCS"
      onHdl="0"
      affectsHdl="1" />
   <parameter
@@ -95,30 +95,30 @@
   <parameter name="AUTO_DEVICE_SPEEDGRADE" value="4" />
   <generatedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/synth/audio_pll.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/synth/audio_pll.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/synth/audio_pll.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/synth/audio_pll.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </childGeneratedFiles>
   <sourceFiles>
-   <file path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll.ip" />
+   <file path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll.ip" />
   </sourceFiles>
   <childSourceFiles>
    <file
-       path="/home/ubuntu/altera_pro/25.3.1/ip/altera/altera_iopll/top/altera_iopll_hw.tcl" />
+       path="/opt/altera_pro/26.1/ip/altera/altera_iopll/top/altera_iopll_hw.tcl" />
   </childSourceFiles>
   <messages>
    <message level="Info" culprit="audio_pll">"Generating: audio_pll"</message>
-   <message level="Info" culprit="audio_pll">"Generating: audio_pll_altera_iopll_2100_kjq5m5y"</message>
+   <message level="Info" culprit="audio_pll">"Generating: audio_pll_altera_iopll_2110_myzuboq"</message>
   </messages>
  </entity>
  <entity
    kind="altera_iopll"
-   version="21.0.0"
-   name="audio_pll_altera_iopll_2100_kjq5m5y">
+   version="21.1.0"
+   name="audio_pll_altera_iopll_2110_myzuboq">
   <parameter name="set_phase" value="SET_PHASE_NUM_SHIFTS" />
   <parameter name="hp_actual_phase_shift_fp5" value="0.0" />
   <parameter name="hp_actual_phase_shift_fp6" value="0.0" />
@@ -776,6 +776,7 @@
   <parameter name="c_cnt_hi_div15" value="1" />
   <parameter name="c_cnt_hi_div16" value="1" />
   <parameter name="c_cnt_hi_div17" value="1" />
+  <parameter name="gui_set_locked_as_reset" value="false" />
   <parameter name="out_clk_4_core_en" value="true" />
   <parameter name="out_clk_6_phase_ps" value="1000000000" />
   <parameter name="pll_bw_sel" value="Low" />
@@ -973,46 +974,46 @@
   <parameter name="output_clock_frequency2" value="0 ps" />
   <generatedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/altera_iopll_2100/synth/audio_pll_altera_iopll_2100_kjq5m5y.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/altera_iopll_2110/synth/audio_pll_altera_iopll_2110_myzuboq.v"
        attributes="" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/altera_iopll_2100/synth/audio_pll_altera_iopll_2100_kjq5m5y_all_ip_params.tcl"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/altera_iopll_2110/synth/audio_pll_altera_iopll_2110_myzuboq_all_ip_params.tcl"
        attributes="" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/altera_iopll_2100/synth/audio_pll_altera_iopll_2100_kjq5m5y_parameters.tcl"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/altera_iopll_2110/synth/audio_pll_altera_iopll_2110_myzuboq_parameters.tcl"
        attributes="" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/altera_iopll_2100/synth/audio_pll_altera_iopll_2100_kjq5m5y.sdc"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/altera_iopll_2110/synth/audio_pll_altera_iopll_2110_myzuboq.sdc"
        attributes="NO_AUTO_INSTANCE_DISCOVERY NO_SDC_PROMOTION READ_DURING_POST_SYN_AND_POST_FIT_TIMING_ANALYSIS" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/altera_iopll_2100/synth/audio_pll_altera_iopll_2100_kjq5m5y_pin_map.tcl"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/altera_iopll_2110/synth/audio_pll_altera_iopll_2110_myzuboq_pin_map.tcl"
        attributes="" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/altera_iopll_2100/synth/audio_pll_altera_iopll_2100_kjq5m5y.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/altera_iopll_2110/synth/audio_pll_altera_iopll_2110_myzuboq.v"
        attributes="" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/altera_iopll_2100/synth/audio_pll_altera_iopll_2100_kjq5m5y_all_ip_params.tcl"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/altera_iopll_2110/synth/audio_pll_altera_iopll_2110_myzuboq_all_ip_params.tcl"
        attributes="" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/altera_iopll_2100/synth/audio_pll_altera_iopll_2100_kjq5m5y_parameters.tcl"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/altera_iopll_2110/synth/audio_pll_altera_iopll_2110_myzuboq_parameters.tcl"
        attributes="" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/altera_iopll_2100/synth/audio_pll_altera_iopll_2100_kjq5m5y.sdc"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/altera_iopll_2110/synth/audio_pll_altera_iopll_2110_myzuboq.sdc"
        attributes="NO_AUTO_INSTANCE_DISCOVERY NO_SDC_PROMOTION READ_DURING_POST_SYN_AND_POST_FIT_TIMING_ANALYSIS" />
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/ip/audio_pll/altera_iopll_2100/synth/audio_pll_altera_iopll_2100_kjq5m5y_pin_map.tcl"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/ip/audio_pll/altera_iopll_2110/synth/audio_pll_altera_iopll_2110_myzuboq_pin_map.tcl"
        attributes="" />
   </childGeneratedFiles>
   <sourceFiles>
    <file
-       path="/home/ubuntu/altera_pro/25.3.1/ip/altera/altera_iopll/top/altera_iopll_hw.tcl" />
+       path="/opt/altera_pro/26.1/ip/altera/altera_iopll/top/altera_iopll_hw.tcl" />
   </sourceFiles>
   <childSourceFiles/>
   <instantiator instantiator="audio_pll" as="iopll_0" />
   <messages>
-   <message level="Info" culprit="audio_pll">"Generating: audio_pll_altera_iopll_2100_kjq5m5y"</message>
+   <message level="Info" culprit="audio_pll">"Generating: audio_pll_altera_iopll_2110_myzuboq"</message>
   </messages>
  </entity>
 </deploy>

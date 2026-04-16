@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <deploy
- date="2026.03.13.21:09:07"
- outputDirectory="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/led_pio/">
+ date="2026.04.07.10:23:22"
+ outputDirectory="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/led_pio/">
  <perimeter>
   <parameter
      name="AUTO_GENERATION_ID"
@@ -155,17 +155,17 @@
   <parameter name="AUTO_DEVICE_SPEEDGRADE" value="4" />
   <generatedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/led_pio/synth/led_pio.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/led_pio/synth/led_pio.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/led_pio/synth/led_pio.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/led_pio/synth/led_pio.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </childGeneratedFiles>
   <sourceFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/led_pio.ip" />
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/led_pio.ip" />
   </sourceFiles>
   <childSourceFiles>
    <file
@@ -175,7 +175,7 @@
    <message level="Info" culprit="led_pio">"Generating: led_pio"</message>
    <message level="Info" culprit="led_pio">"Generating: led_pio_altera_avalon_pio_1924_yrkgeby"</message>
    <message level="Info" culprit="altera_avalon_pio_inst">Starting RTL generation for module 'led_pio_altera_avalon_pio_1924_yrkgeby'</message>
-   <message level="Info" culprit="altera_avalon_pio_inst">  Generation command is [exec /home/ubuntu/altera_pro/25.3.1/quartus/linux64//perl/bin/perl -I /home/ubuntu/altera_pro/25.3.1/quartus/linux64//perl/lib -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin/europa -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin/perl_lib -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin -I /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/sopc_builder_ip/common -I /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/eip/altera_avalon_pio -- /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/eip/altera_avalon_pio/generate_rtl.pl --name=led_pio_altera_avalon_pio_1924_yrkgeby --dir=/tmp/alt0526_11005028832960892497.dir/0003_altera_avalon_pio_inst_gen/ --quartus_dir=/home/ubuntu/altera_pro/25.3.1/quartus --verilog --config=/tmp/alt0526_11005028832960892497.dir/0003_altera_avalon_pio_inst_gen//led_pio_altera_avalon_pio_1924_yrkgeby_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="altera_avalon_pio_inst">  Generation command is [exec /home/ubuntu/altera_pro/25.3.1/quartus/linux64//perl/bin/perl -I /home/ubuntu/altera_pro/25.3.1/quartus/linux64//perl/lib -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin/europa -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin/perl_lib -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin -I /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/sopc_builder_ip/common -I /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/eip/altera_avalon_pio -- /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/eip/altera_avalon_pio/generate_rtl.pl --name=led_pio_altera_avalon_pio_1924_yrkgeby --dir=/tmp/alt0550_17316521524165785764.dir/0001_altera_avalon_pio_inst_gen/ --quartus_dir=/home/ubuntu/altera_pro/25.3.1/quartus --verilog --config=/tmp/alt0550_17316521524165785764.dir/0001_altera_avalon_pio_inst_gen//led_pio_altera_avalon_pio_1924_yrkgeby_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="altera_avalon_pio_inst">Done RTL generation for module 'led_pio_altera_avalon_pio_1924_yrkgeby'</message>
   </messages>
  </entity>
@@ -206,12 +206,12 @@
   <parameter name="direction" value="InOut" />
   <generatedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/led_pio/altera_avalon_pio_1924/synth/led_pio_altera_avalon_pio_1924_yrkgeby.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/led_pio/altera_avalon_pio_1924/synth/led_pio_altera_avalon_pio_1924_yrkgeby.v"
        attributes="" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/led_pio/altera_avalon_pio_1924/synth/led_pio_altera_avalon_pio_1924_yrkgeby.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/led_pio/altera_avalon_pio_1924/synth/led_pio_altera_avalon_pio_1924_yrkgeby.v"
        attributes="" />
   </childGeneratedFiles>
   <sourceFiles>
@@ -223,7 +223,7 @@
   <messages>
    <message level="Info" culprit="led_pio">"Generating: led_pio_altera_avalon_pio_1924_yrkgeby"</message>
    <message level="Info" culprit="altera_avalon_pio_inst">Starting RTL generation for module 'led_pio_altera_avalon_pio_1924_yrkgeby'</message>
-   <message level="Info" culprit="altera_avalon_pio_inst">  Generation command is [exec /home/ubuntu/altera_pro/25.3.1/quartus/linux64//perl/bin/perl -I /home/ubuntu/altera_pro/25.3.1/quartus/linux64//perl/lib -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin/europa -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin/perl_lib -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin -I /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/sopc_builder_ip/common -I /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/eip/altera_avalon_pio -- /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/eip/altera_avalon_pio/generate_rtl.pl --name=led_pio_altera_avalon_pio_1924_yrkgeby --dir=/tmp/alt0526_11005028832960892497.dir/0003_altera_avalon_pio_inst_gen/ --quartus_dir=/home/ubuntu/altera_pro/25.3.1/quartus --verilog --config=/tmp/alt0526_11005028832960892497.dir/0003_altera_avalon_pio_inst_gen//led_pio_altera_avalon_pio_1924_yrkgeby_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="altera_avalon_pio_inst">  Generation command is [exec /home/ubuntu/altera_pro/25.3.1/quartus/linux64//perl/bin/perl -I /home/ubuntu/altera_pro/25.3.1/quartus/linux64//perl/lib -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin/europa -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin/perl_lib -I /home/ubuntu/altera_pro/25.3.1/quartus/sopc_builder/bin -I /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/sopc_builder_ip/common -I /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/eip/altera_avalon_pio -- /home/ubuntu/altera_pro/25.3.1/quartus/../ip/altera/eip/altera_avalon_pio/generate_rtl.pl --name=led_pio_altera_avalon_pio_1924_yrkgeby --dir=/tmp/alt0550_17316521524165785764.dir/0001_altera_avalon_pio_inst_gen/ --quartus_dir=/home/ubuntu/altera_pro/25.3.1/quartus --verilog --config=/tmp/alt0550_17316521524165785764.dir/0001_altera_avalon_pio_inst_gen//led_pio_altera_avalon_pio_1924_yrkgeby_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="altera_avalon_pio_inst">Done RTL generation for module 'led_pio_altera_avalon_pio_1924_yrkgeby'</message>
   </messages>
  </entity>

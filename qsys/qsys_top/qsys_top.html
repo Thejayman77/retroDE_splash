@@ -67,7 +67,7 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
   </table>
   <table class="blueBar">
    <tr>
-    <td class="l">2026.04.06.13:13:21</td>
+    <td class="l">2026.04.08.13:05:33</td>
     <td class="r">Datasheet</td>
    </tr>
   </table>
@@ -86,9 +86,6 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
      <a href="#module_subsys_hps_agilex_hps"><b>subsys_hps_agilex_hps</b>
      </a> sm_hps 13.0.0
      <br/>All Components
-     <br/>&#160;&#160;
-     <a href="#module_ext_hps_f2sdram_master"><b>ext_hps_f2sdram_master</b>
-     </a> altera_address_span_extender 19.2.0
      <br/>&#160;&#160;
      <a href="#module_subsys_periph"><b>subsys_periph</b>
      </a> peripheral_subsys 1.0
@@ -114,10 +111,6 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
   <table class="mmap">
    <tr>
     <td class="empty" rowspan="2"></td>
-    <td class="mastermodule" colspan="1">
-     <a href="#module_ext_hps_f2sdram_master"><b>ext_hps_f2sdram_master</b>
-     </a>
-    </td>
     <td class="mastermodule" colspan="2">
      <a href="#module_subsys_hps"><b>subsys_hps</b>
      </a>
@@ -132,7 +125,6 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
     </td>
    </tr>
    <tr>
-    <td class="masterlr">&#160;expanded_master</td>
     <td class="masterl">&#160;hps2fpga</td>
     <td class="masterr">&#160;lwhps2fpga</td>
     <td class="masterl">&#160;hps2fpga</td>
@@ -141,7 +133,7 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
    </tr>
    <tr>
     <td class="slavemodule">&#160;
-     <a href="#module_ext_hps_f2sdram_master"><b>ext_hps_f2sdram_master</b>
+     <a href="#module_subsys_hps"><b>subsys_hps</b>
      </a>
     </td>
     <td class="empty"></td>
@@ -149,11 +141,28 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
     <td class="empty"></td>
     <td class="empty"></td>
     <td class="empty"></td>
+   </tr>
+   <tr>
+    <td class="slaveb">f2sdram&#160;</td>
+    <td class="empty"></td>
+    <td class="empty"></td>
+    <td class="empty"></td>
+    <td class="empty"></td>
     <td class="empty"></td>
    </tr>
    <tr>
-    <td class="slaveb">windowed_slave&#160;</td>
+    <td class="slavemodule">&#160;
+     <a href="#module_subsys_hps_agilex_hps"><b>subsys_hps_agilex_hps</b>
+     </a>
+    </td>
     <td class="empty"></td>
+    <td class="empty"></td>
+    <td class="empty"></td>
+    <td class="empty"></td>
+    <td class="empty"></td>
+   </tr>
+   <tr>
+    <td class="slaveb">f2sdram&#160;</td>
     <td class="empty"></td>
     <td class="empty"></td>
     <td class="empty"></td>
@@ -170,11 +179,9 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
     <td class="empty"></td>
     <td class="empty"></td>
     <td class="empty"></td>
-    <td class="empty"></td>
    </tr>
    <tr>
     <td class="slaveb">pb_cpu_0_s0&#160;</td>
-    <td class="empty"></td>
     <td class="empty"></td>
     <td class="empty"></td>
     <td class="empty"></td>
@@ -191,11 +198,9 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
     <td class="empty"></td>
     <td class="empty"></td>
     <td class="empty"></td>
-    <td class="empty"></td>
    </tr>
    <tr>
     <td class="slaveb">s1&#160;</td>
-    <td class="empty"></td>
     <td class="empty"></td>
     <td>0x0001_0060 - 0x0001_006f</td>
     <td class="empty"></td>
@@ -212,11 +217,9 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
     <td class="empty"></td>
     <td class="empty"></td>
     <td class="empty"></td>
-    <td class="empty"></td>
    </tr>
    <tr>
     <td class="slaveb">s1&#160;</td>
-    <td class="empty"></td>
     <td class="empty"></td>
     <td>0x0001_0070 - 0x0001_007f</td>
     <td class="empty"></td>
@@ -233,11 +236,9 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
     <td class="empty"></td>
     <td class="empty"></td>
     <td class="empty"></td>
-    <td class="empty"></td>
    </tr>
    <tr>
     <td class="slaveb">s1&#160;</td>
-    <td class="empty"></td>
     <td class="empty"></td>
     <td>0x0001_0080 - 0x0001_008f</td>
     <td class="empty"></td>
@@ -254,11 +255,9 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
     <td class="empty"></td>
     <td class="empty"></td>
     <td class="empty"></td>
-    <td class="empty"></td>
    </tr>
    <tr>
     <td class="slaveb">s0&#160;</td>
-    <td class="empty"></td>
     <td class="empty"></td>
     <td>0x0000_0000 - 0x0001_ffff</td>
     <td class="empty"></td>
@@ -275,11 +274,9 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
     <td class="empty"></td>
     <td class="empty"></td>
     <td class="empty"></td>
-    <td class="empty"></td>
    </tr>
    <tr>
     <td class="slaveb">control_slave&#160;</td>
-    <td class="empty"></td>
     <td class="empty"></td>
     <td>0x0001_0000 - 0x0001_0007</td>
     <td class="empty"></td>
@@ -311,102 +308,6 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
     <tr>
      <td class="parametersbox">
       <h2>Software Assignments</h2>(none)</td>
-    </tr>
-   </table>
-  </div>
-  <a name="module_ext_hps_f2sdram_master"> </a>
-  <div>
-   <hr/>
-   <h2>ext_hps_f2sdram_master</h2>altera_address_span_extender v19.2.0
-   <br/>
-   <div class="greydiv">
-    <table class="connectionboxes">
-     <tr>
-      <td class="neighbor" rowspan="2">
-       <a href="#module_clk_100">clk_100</a>
-      </td>
-      <td class="from">out_clk&#160;&#160;</td>
-      <td class="main" rowspan="5">ext_hps_f2sdram_master</td>
-     </tr>
-     <tr>
-      <td class="to">&#160;&#160;clock</td>
-     </tr>
-     <tr style="height:6px">
-      <td></td>
-     </tr>
-     <tr>
-      <td class="neighbor" rowspan="2">
-       <a href="#module_rst_in">rst_in</a>
-      </td>
-      <td class="from">out_reset&#160;&#160;</td>
-     </tr>
-     <tr>
-      <td class="to">&#160;&#160;reset</td>
-     </tr>
-    </table>
-   </div>
-   <br/>
-   <br/>
-   <table class="flowbox">
-    <tr>
-     <td class="parametersbox">
-      <h2>Parameters</h2>
-      <table>
-       <tr>
-        <td class="parametername">generateLegacySim</td>
-        <td class="parametervalue">false</td>
-       </tr>
-      </table>
-     </td>
-    </tr>
-   </table>&#160;&#160;
-   <table class="flowbox">
-    <tr>
-     <td class="parametersbox">
-      <h2>Software Assignments</h2>
-      <table>
-       <tr>
-        <td class="parametername">BURSTCOUNT_WIDTH</td>
-        <td class="parametervalue">1</td>
-       </tr>
-       <tr>
-        <td class="parametername">BYTEENABLE_WIDTH</td>
-        <td class="parametervalue">4</td>
-       </tr>
-       <tr>
-        <td class="parametername">CNTL_ADDRESS_WIDTH</td>
-        <td class="parametervalue">1</td>
-       </tr>
-       <tr>
-        <td class="parametername">DATA_WIDTH</td>
-        <td class="parametervalue">32</td>
-       </tr>
-       <tr>
-        <td class="parametername">MASTER_ADDRESS_WIDTH</td>
-        <td class="parametervalue">33</td>
-       </tr>
-       <tr>
-        <td class="parametername">MAX_BURST_BYTES</td>
-        <td class="parametervalue">4</td>
-       </tr>
-       <tr>
-        <td class="parametername">MAX_BURST_WORDS</td>
-        <td class="parametervalue">1</td>
-       </tr>
-       <tr>
-        <td class="parametername">SLAVE_ADDRESS_SHIFT</td>
-        <td class="parametervalue">2</td>
-       </tr>
-       <tr>
-        <td class="parametername">SLAVE_ADDRESS_WIDTH</td>
-        <td class="parametervalue">30</td>
-       </tr>
-       <tr>
-        <td class="parametername">SUB_WINDOW_COUNT</td>
-        <td class="parametervalue">1</td>
-       </tr>
-      </table>
-     </td>
     </tr>
    </table>
   </div>
@@ -503,7 +404,7 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
        <a href="#module_subsys_hps_emif_hps">subsys_hps_emif_hps</a>
       </td>
       <td class="from">io96b0_to_hps&#160;&#160;</td>
-      <td class="main" rowspan="20">subsys_hps_agilex_hps</td>
+      <td class="main" rowspan="24">subsys_hps_agilex_hps</td>
      </tr>
      <tr>
       <td class="to">&#160;&#160;io96b0_to_hps</td>
@@ -512,9 +413,15 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
       <td></td>
      </tr>
      <tr>
-      <td class="neighbor" rowspan="4">
+      <td class="neighbor" rowspan="6">
        <a href="#module_clk_100">clk_100</a>
       </td>
+      <td class="from">out_clk&#160;&#160;</td>
+     </tr>
+     <tr>
+      <td class="to">&#160;&#160;f2sdram_axi_clock</td>
+     </tr>
+     <tr>
       <td class="from">out_clk&#160;&#160;</td>
      </tr>
      <tr>
@@ -530,9 +437,15 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
       <td></td>
      </tr>
      <tr>
-      <td class="neighbor" rowspan="4">
+      <td class="neighbor" rowspan="6">
        <a href="#module_rst_in">rst_in</a>
       </td>
+      <td class="from">out_reset&#160;&#160;</td>
+     </tr>
+     <tr>
+      <td class="to">&#160;&#160;f2sdram_axi_reset</td>
+     </tr>
+     <tr>
       <td class="from">out_reset&#160;&#160;</td>
      </tr>
      <tr>
@@ -1499,7 +1412,7 @@ div.greydiv { vertical-align:top ; text-align:center ; background:#eeeeee ; bord
   <table class="blueBar">
    <tr>
     <td class="l">generation took 0.00 seconds</td>
-    <td class="r">rendering took 0.04 seconds</td>
+    <td class="r">rendering took 0.01 seconds</td>
    </tr>
   </table>
  </body>

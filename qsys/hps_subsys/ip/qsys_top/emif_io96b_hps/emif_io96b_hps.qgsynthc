@@ -87,9 +87,9 @@
         </parameters>
         <interconnectAssignments></interconnectAssignments>
         <className>emif_io96b_hps</className>
-        <version>4.1.1</version>
+        <version>4.2.0</version>
         <name>emif_io96b_hps</name>
-        <uniqueName>emif_io96b_hps_emif_io96b_hps_411_tyu27mi</uniqueName>
+        <uniqueName>emif_io96b_hps_emif_io96b_hps_420_dyxenzq</uniqueName>
         <nonce>0</nonce>
         <incidentConnections></incidentConnections>
         <path>emif_io96b_hps.emif_io96b_hps</path>
@@ -971,7 +971,7 @@
     &lt;/boundary&gt;
     &lt;originalModuleInfo&gt;
         &lt;className&gt;emif_io96b_lpddr4&lt;/className&gt;
-        &lt;version&gt;4.1.1&lt;/version&gt;
+        &lt;version&gt;4.2.0&lt;/version&gt;
         &lt;displayName&gt;LPDDR4 External Memory Interfaces (EMIF) IP&lt;/displayName&gt;
     &lt;/originalModuleInfo&gt;
     &lt;systemInfoParameterDescriptors&gt;
@@ -1076,39 +1076,39 @@
               <parameter>
                 <name>generationInfoDefinition</name>
                 <value>&lt;generationInfoDefinition&gt;
-    &lt;hdlLibraryName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_emif_0_lpddr4&lt;/hdlLibraryName&gt;
+    &lt;hdlLibraryName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4&lt;/hdlLibraryName&gt;
     &lt;fileSets&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;QUARTUS_SYNTH&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_emif_0_lpddr4&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;QUARTUS_SYNTH&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;SIM_VERILOG&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_emif_0_lpddr4&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;SIM_VERILOG&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;SIM_VHDL&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_emif_0_lpddr4&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;SIM_VHDL&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;CDC&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_emif_0_lpddr4&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;CDC&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;CDC_VHDL&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_emif_0_lpddr4&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;CDC_VHDL&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
@@ -1126,11 +1126,11 @@
               </parameter>
               <parameter>
                 <name>liveModuleName</name>
-                <value>emif_io96b_hps_emif_io96b_hps_411_tyu27mi_emif_0_lpddr4</value>
+                <value>emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4</value>
               </parameter>
               <parameter>
                 <name>logicalView</name>
-                <value>ip/emif_io96b_hps_emif_io96b_hps_411_tyu27mi/emif_io96b_hps_emif_io96b_hps_411_tyu27mi_emif_0_lpddr4.ip</value>
+                <value>ip/emif_io96b_hps_emif_io96b_hps_420_dyxenzq/emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4.ip</value>
               </parameter>
               <parameter>
                 <name>moduleAssignmentDefinition</name>
@@ -1151,8 +1151,8 @@
             <className>altera_generic_component</className>
             <version>1.0</version>
             <name>emif_0_lpddr4</name>
-            <uniqueName>emif_io96b_hps_emif_io96b_hps_411_tyu27mi_emif_0_lpddr4</uniqueName>
-            <fixedName>emif_io96b_hps_emif_io96b_hps_411_tyu27mi_emif_0_lpddr4</fixedName>
+            <uniqueName>emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4</uniqueName>
+            <fixedName>emif_io96b_hps_emif_io96b_hps_420_dyxenzq_emif_0_lpddr4</fixedName>
             <nonce>0</nonce>
             <incidentConnections>
               <incidentConnection>
@@ -1176,7 +1176,7 @@
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>clock</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <end>emif_0_lpddr4/ref_clk</end>
                 <start>refclk_bridge/refclk_out</start>
               </incidentConnection>
@@ -1383,39 +1383,39 @@
               <parameter>
                 <name>generationInfoDefinition</name>
                 <value>&lt;generationInfoDefinition&gt;
-    &lt;hdlLibraryName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_bridge&lt;/hdlLibraryName&gt;
+    &lt;hdlLibraryName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge&lt;/hdlLibraryName&gt;
     &lt;fileSets&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;QUARTUS_SYNTH&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_bridge&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;QUARTUS_SYNTH&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;SIM_VERILOG&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_bridge&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;SIM_VERILOG&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;SIM_VHDL&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_bridge&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;SIM_VHDL&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;CDC&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_bridge&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;CDC&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;CDC_VHDL&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_bridge&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;CDC_VHDL&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
@@ -1433,11 +1433,11 @@
               </parameter>
               <parameter>
                 <name>liveModuleName</name>
-                <value>emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_bridge</value>
+                <value>emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge</value>
               </parameter>
               <parameter>
                 <name>logicalView</name>
-                <value>ip/emif_io96b_hps_emif_io96b_hps_411_tyu27mi/emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_bridge.ip</value>
+                <value>ip/emif_io96b_hps_emif_io96b_hps_420_dyxenzq/emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge.ip</value>
               </parameter>
               <parameter>
                 <name>moduleAssignmentDefinition</name>
@@ -1458,8 +1458,8 @@
             <className>altera_generic_component</className>
             <version>1.0</version>
             <name>refclk_bridge</name>
-            <uniqueName>emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_bridge</uniqueName>
-            <fixedName>emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_bridge</fixedName>
+            <uniqueName>emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge</uniqueName>
+            <fixedName>emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_bridge</fixedName>
             <nonce>0</nonce>
             <incidentConnections>
               <incidentConnection>
@@ -1487,7 +1487,7 @@
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>conduit</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <end>refclk_gpio/pad_in</end>
                 <start>refclk_bridge/refclk_in_gpio</start>
               </incidentConnection>
@@ -1512,7 +1512,7 @@
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>clock</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <end>emif_0_lpddr4/ref_clk</end>
                 <start>refclk_bridge/refclk_out</start>
               </incidentConnection>
@@ -1541,7 +1541,7 @@
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>conduit</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <end>refclk_bridge/refclk_out_gpio</end>
                 <start>refclk_gpio/dout</start>
               </incidentConnection>
@@ -1731,39 +1731,39 @@
               <parameter>
                 <name>generationInfoDefinition</name>
                 <value>&lt;generationInfoDefinition&gt;
-    &lt;hdlLibraryName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_gpio&lt;/hdlLibraryName&gt;
+    &lt;hdlLibraryName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio&lt;/hdlLibraryName&gt;
     &lt;fileSets&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;QUARTUS_SYNTH&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_gpio&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;QUARTUS_SYNTH&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;SIM_VERILOG&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_gpio&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;SIM_VERILOG&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;SIM_VHDL&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_gpio&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;SIM_VHDL&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;CDC&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_gpio&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;CDC&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
             &lt;fileSetName&gt;CDC_VHDL&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_gpio&lt;/fileSetFixedName&gt;
+            &lt;fileSetFixedName&gt;emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;CDC_VHDL&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
@@ -1781,11 +1781,11 @@
               </parameter>
               <parameter>
                 <name>liveModuleName</name>
-                <value>emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_gpio</value>
+                <value>emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio</value>
               </parameter>
               <parameter>
                 <name>logicalView</name>
-                <value>ip/emif_io96b_hps_emif_io96b_hps_411_tyu27mi/emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_gpio.ip</value>
+                <value>ip/emif_io96b_hps_emif_io96b_hps_420_dyxenzq/emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio.ip</value>
               </parameter>
               <parameter>
                 <name>moduleAssignmentDefinition</name>
@@ -1806,8 +1806,8 @@
             <className>altera_generic_component</className>
             <version>1.0</version>
             <name>refclk_gpio</name>
-            <uniqueName>emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_gpio</uniqueName>
-            <fixedName>emif_io96b_hps_emif_io96b_hps_411_tyu27mi_refclk_gpio</fixedName>
+            <uniqueName>emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio</uniqueName>
+            <fixedName>emif_io96b_hps_emif_io96b_hps_420_dyxenzq_refclk_gpio</fixedName>
             <nonce>0</nonce>
             <incidentConnections>
               <incidentConnection>
@@ -1835,7 +1835,7 @@
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>conduit</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <end>refclk_gpio/pad_in</end>
                 <start>refclk_bridge/refclk_in_gpio</start>
               </incidentConnection>
@@ -1864,7 +1864,7 @@
                 </parameters>
                 <interconnectAssignments></interconnectAssignments>
                 <className>conduit</className>
-                <version>25.3</version>
+                <version>26.1</version>
                 <end>refclk_bridge/refclk_out_gpio</end>
                 <start>refclk_gpio/dout</start>
               </incidentConnection>

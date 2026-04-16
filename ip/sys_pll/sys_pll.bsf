@@ -4,7 +4,7 @@ editor if you plan to continue editing the block that represents it in
 the Block Editor! File corruption is VERY likely to occur.
 */
 /*
-Copyright (C) 2025  Altera Corporation. All rights reserved.
+Copyright (C) 2026  Altera Corporation. All rights reserved.
 Your use of Altera Corporation's design tools, logic functions 
 and other software and tools, and any partner logic 
 functions, and any output files from any of the foregoing 
@@ -70,7 +70,7 @@ on the Quartus Prime software download page.
 		(text "clk" (rect 104 121 226 252)(font "SansSerif" (color 0 0 0)))
 		(text "outclk1" (rect 120 146 282 305)(font "SansSerif" (color 128 0 0)(font_size 9)))
 		(text "clk" (rect 104 171 226 352)(font "SansSerif" (color 0 0 0)))
-		(text " system " (rect 135 201 318 412)(font "SansSerif" ))
+		(text " sys_pll " (rect 136 201 326 412)(font "SansSerif" ))
 		(line (pt 51 34)(pt 119 34)(line_width 1))
 		(line (pt 119 34)(pt 119 201)(line_width 1))
 		(line (pt 51 201)(pt 119 201)(line_width 1))

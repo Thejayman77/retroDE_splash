@@ -75,6 +75,8 @@
 			lwhps2fpga_rlast                      : in    std_logic                      := 'X';             -- rlast
 			lwhps2fpga_rvalid                     : in    std_logic                      := 'X';             -- rvalid
 			lwhps2fpga_rready                     : out   std_logic;                                         -- rready
+			h2f_warm_reset_handshake_reset_req    : out   std_logic;                                         -- reset_req
+			h2f_warm_reset_handshake_reset_ack    : in    std_logic                      := 'X';             -- reset_ack
 			hps_io_hps_osc_clk                    : in    std_logic                      := 'X';             -- hps_osc_clk
 			hps_io_sdmmc_data0                    : inout std_logic                      := 'X';             -- sdmmc_data0
 			hps_io_sdmmc_data1                    : inout std_logic                      := 'X';             -- sdmmc_data1
@@ -118,6 +120,52 @@
 			hps_io_gpio41                         : inout std_logic                      := 'X';             -- gpio41
 			f2h_irq1_in_irq                       : in    std_logic_vector(31 downto 0)  := (others => 'X'); -- irq
 			f2h_irq0_in_irq                       : in    std_logic_vector(31 downto 0)  := (others => 'X'); -- irq
+			f2sdram_clk_clk                       : in    std_logic                      := 'X';             -- clk
+			f2sdram_rst_reset                     : in    std_logic                      := 'X';             -- reset
+			f2sdram_araddr                        : in    std_logic_vector(31 downto 0)  := (others => 'X'); -- araddr
+			f2sdram_arburst                       : in    std_logic_vector(1 downto 0)   := (others => 'X'); -- arburst
+			f2sdram_arcache                       : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- arcache
+			f2sdram_arid                          : in    std_logic_vector(4 downto 0)   := (others => 'X'); -- arid
+			f2sdram_arlen                         : in    std_logic_vector(7 downto 0)   := (others => 'X'); -- arlen
+			f2sdram_arlock                        : in    std_logic                      := 'X';             -- arlock
+			f2sdram_arprot                        : in    std_logic_vector(2 downto 0)   := (others => 'X'); -- arprot
+			f2sdram_arqos                         : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- arqos
+			f2sdram_arready                       : out   std_logic;                                         -- arready
+			f2sdram_arsize                        : in    std_logic_vector(2 downto 0)   := (others => 'X'); -- arsize
+			f2sdram_arvalid                       : in    std_logic                      := 'X';             -- arvalid
+			f2sdram_awaddr                        : in    std_logic_vector(31 downto 0)  := (others => 'X'); -- awaddr
+			f2sdram_awburst                       : in    std_logic_vector(1 downto 0)   := (others => 'X'); -- awburst
+			f2sdram_awcache                       : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- awcache
+			f2sdram_awid                          : in    std_logic_vector(4 downto 0)   := (others => 'X'); -- awid
+			f2sdram_awlen                         : in    std_logic_vector(7 downto 0)   := (others => 'X'); -- awlen
+			f2sdram_awlock                        : in    std_logic                      := 'X';             -- awlock
+			f2sdram_awprot                        : in    std_logic_vector(2 downto 0)   := (others => 'X'); -- awprot
+			f2sdram_awqos                         : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- awqos
+			f2sdram_awready                       : out   std_logic;                                         -- awready
+			f2sdram_awsize                        : in    std_logic_vector(2 downto 0)   := (others => 'X'); -- awsize
+			f2sdram_awvalid                       : in    std_logic                      := 'X';             -- awvalid
+			f2sdram_bid                           : out   std_logic_vector(4 downto 0);                      -- bid
+			f2sdram_bready                        : in    std_logic                      := 'X';             -- bready
+			f2sdram_bresp                         : out   std_logic_vector(1 downto 0);                      -- bresp
+			f2sdram_bvalid                        : out   std_logic;                                         -- bvalid
+			f2sdram_rdata                         : out   std_logic_vector(255 downto 0);                    -- rdata
+			f2sdram_rid                           : out   std_logic_vector(4 downto 0);                      -- rid
+			f2sdram_rlast                         : out   std_logic;                                         -- rlast
+			f2sdram_rready                        : in    std_logic                      := 'X';             -- rready
+			f2sdram_rresp                         : out   std_logic_vector(1 downto 0);                      -- rresp
+			f2sdram_rvalid                        : out   std_logic;                                         -- rvalid
+			f2sdram_wdata                         : in    std_logic_vector(255 downto 0) := (others => 'X'); -- wdata
+			f2sdram_wlast                         : in    std_logic                      := 'X';             -- wlast
+			f2sdram_wready                        : out   std_logic;                                         -- wready
+			f2sdram_wstrb                         : in    std_logic_vector(31 downto 0)  := (others => 'X'); -- wstrb
+			f2sdram_wvalid                        : in    std_logic                      := 'X';             -- wvalid
+			f2sdram_aruser                        : in    std_logic_vector(7 downto 0)   := (others => 'X'); -- aruser
+			f2sdram_awuser                        : in    std_logic_vector(7 downto 0)   := (others => 'X'); -- awuser
+			f2sdram_wuser                         : in    std_logic_vector(7 downto 0)   := (others => 'X'); -- wuser
+			f2sdram_buser                         : out   std_logic_vector(7 downto 0);                      -- buser
+			f2sdram_arregion                      : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- arregion
+			f2sdram_ruser                         : out   std_logic_vector(7 downto 0);                      -- ruser
+			f2sdram_awregion                      : in    std_logic_vector(3 downto 0)   := (others => 'X'); -- awregion
 			emif_hps_emif_mem_0_mem_cs            : out   std_logic_vector(0 downto 0);                      -- mem_cs
 			emif_hps_emif_mem_0_mem_ca            : out   std_logic_vector(5 downto 0);                      -- mem_ca
 			emif_hps_emif_mem_0_mem_cke           : out   std_logic_vector(0 downto 0);                      -- mem_cke

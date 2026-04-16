@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <deploy
- date="2026.03.13.21:09:05"
- outputDirectory="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/sysid/">
+ date="2026.04.07.10:23:20"
+ outputDirectory="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/sysid/">
  <perimeter>
   <parameter
      name="AUTO_GENERATION_ID"
@@ -145,17 +145,17 @@
   <parameter name="AUTO_DEVICE_SPEEDGRADE" value="4" />
   <generatedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/sysid/synth/sysid.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/sysid/synth/sysid.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/sysid/synth/sysid.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/sysid/synth/sysid.v"
        attributes="CONTAINS_INLINE_CONFIGURATION" />
   </childGeneratedFiles>
   <sourceFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/sysid.ip" />
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/sysid.ip" />
   </sourceFiles>
   <childSourceFiles>
    <file
@@ -178,12 +178,12 @@
   <parameter name="id" value="-1395275010" />
   <generatedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/sysid/altera_avalon_sysid_qsys_2000/synth/altera_avalon_sysid_qsys.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/sysid/altera_avalon_sysid_qsys_2000/synth/altera_avalon_sysid_qsys.v"
        attributes="TOP_LEVEL_FILE" />
   </generatedFiles>
   <childGeneratedFiles>
    <file
-       path="/home/ubuntu/FPGA_Projects/retroDE/peripheral_subsys/ip/peripheral_subsys/sysid/altera_avalon_sysid_qsys_2000/synth/altera_avalon_sysid_qsys.v"
+       path="/home/ubuntu/FPGA_Projects/retroDE_splash/qsys/peripheral_subsys/ip/peripheral_subsys/sysid/altera_avalon_sysid_qsys_2000/synth/altera_avalon_sysid_qsys.v"
        attributes="TOP_LEVEL_FILE" />
   </childGeneratedFiles>
   <sourceFiles>
