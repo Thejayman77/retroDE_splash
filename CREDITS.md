@@ -18,10 +18,15 @@ The bulk of splash is original retroDE work:
   bring-up, HDMI TX wiring, audio I2S, HPS bridge, LEDs, GPIO, reset
   domain crossings.
 - **Platform RTL** (`rtl/platform/`) — clock-enable I2C master
-  (`I2C_Controller.v`, MIT SPDX-tagged clean-room implementation) and
-  HDMI configuration (`I2C_HDMI_Config.v`).
-- **OSD framework** — overlay rendering and menu code shared across
-  cores.
+  (`I2C_Controller.v`, MIT SPDX-tagged clean-room implementation),
+  DS2/DualShock 2 controller interface (`ds2_controller.sv`, independent
+  implementation of the public PS2 protocol), I2S transmitter (`i2s_tx.sv`),
+  SDRAM controller (`sdram_ctrl.sv`), video timing generator
+  (`video_timing.sv`).
+- **OSD framework** (`rtl/platform/osd_*.sv`) — overlay rendering, font
+  ROM, and menu FSM shared across cores.
+- **HPS bridge** (`rtl/splash_hps_bridge.sv`) — Common ABI v1.0 AXI4
+  slave for the splash core.
 - **Userspace software** (`software/`) — `retrodesd` core loader/manager,
   per-core OSD adapters (`ao486_osd.c`, `coco2_osd.c`, `coco2_backend.c`,
   `a2600_adapter.c`, `rom_simple_backend.c`), input daemon, keyboard /
@@ -34,17 +39,23 @@ Files that are 100% clean-room retroDE work may carry an
 in addition to the combined-work GPLv3 distribution. The first such file
 is `rtl/platform/I2C_Controller.v`.
 
-## Third-party components
+## Third-party / vendor-derived RTL
 
-### U-Boot SPL (GPLv2)
+These files are derived from vendor reference designs and retain the
+upstream copyright. retroDE modifications are clearly marked in each file
+header.
 
-`software/u-boot/spl/u-boot-spl-dtb.hex` — second-stage bootloader
-binary for the Agilex 5 HPS. Built from the upstream U-Boot project,
-distributed under GPLv2. GPLv2 binaries can sit alongside GPLv3 project
-sources without combination concerns; the bootloader runs before and is
-separate from the bitstream.
+- **`rtl/platform/I2C_HDMI_Config.v`** — derived from Terasic DE-series
+  ADV7513 HDMI reference design. Used under the Terasic Reference Design
+  license (free use on Terasic hardware, copyright notice retained). LUT
+  contents and audio configuration customized by retroDE for DE25-Nano.
+- **`rtl/platform/glitchless_clkmux.sv`** — derived from Intel's
+  `altera_gtr_clock_mux.v` (Quartus 25.3.1), extended from 2:1 to 4:1.
+  Distributed under MIT-0 per Intel's reference IP terms.
+- **`rtl/platform/debounce.v`** — Altera reference module (MIT-0,
+  SPDX-tagged in the file header).
 
-### Intel / Altera generated IP
+## Intel / Altera generated IP
 
 The following Quartus-generated subsystems are part of the build:
 
@@ -59,15 +70,6 @@ output is redistributable under Intel's standard terms. Source
 source RTL underneath is not (and is not present in this tree — Quartus
 fetches it during build).
 
-### DE25-Nano board support
-
-The DE25-Nano hardware is a Terasic product. Pin assignments, voltage
-levels, and reset polarity in `retroDE_splash.qsf` are derived from
-Terasic's published board reference. **No Terasic-authored source files
-are included in this tree** — the original `I2C_Controller.v` from
-Terasic's reference designs (which carried a restrictive license) has
-been replaced with a clean-room MIT implementation.
-
 To regenerate the IP catalog content from your local Quartus install:
 
 ```bash
@@ -77,6 +79,16 @@ quartus_ipgenerate retroDE_splash --clear_ip_generation_dirs --generate_ip_file
 This stamps generated artifacts with your local install paths in their
 metadata (e.g. `*.xml`, `*_generation.rpt`). That stamping is cosmetic
 and does not affect the bitstream.
+
+## DE25-Nano board support
+
+The DE25-Nano hardware is a Terasic product. Pin assignments, voltage
+levels, and reset polarity in `retroDE_splash.qsf` are derived from
+Terasic's published board reference. The HDMI configuration RTL
+(`I2C_HDMI_Config.v`) is Terasic-derived and used per their reference
+design license (see "Third-party / vendor-derived RTL" above). All other
+DE25-targeting decisions (board-pin tables, init sequences) are
+factual / non-copyrightable.
 
 ## Runtime paths on the deployed board
 
@@ -89,8 +101,9 @@ path. These paths are correct for the target.
 ## License summary
 
 - Combined work: **GPLv3** (`LICENSE` / `COPYING`).
-- U-Boot SPL: **GPLv2** — separate binary, not combined into the
-  bitstream.
-- retroDE-original files: may be **MIT** per-file (dual-hat),
-  SPDX-tagged.
+- retroDE-original files: GPLv3, with selected files dual-hat MIT
+  (SPDX-tagged per file).
+- Vendor-derived RTL: retain upstream license — Terasic reference license
+  (`I2C_HDMI_Config.v`), Intel/Altera MIT-0 (`glitchless_clkmux.sv`,
+  `debounce.v`).
 - Intel-generated IP: redistributable per Intel's generated-output terms.

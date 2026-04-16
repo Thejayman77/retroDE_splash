@@ -19,11 +19,38 @@ output_files/*.summary
 output_files/*.smsg
 output_files/*.qmsgdb
 output_files/*.rdb
+output_files/*.rpt
+output_files/*.sld
 serv_req_info.txt
 
 # Quartus workspace/session
 *.qws
 *.qpta
 
+# Quartus IP regen cruft
+*.BAK.ip
+*.BAK.qsys
+**/IpUpgradeLog.xml
+ip_upgrade_port_diff_reports/
+**/*_generation_previous.rpt
+**/sim/
+qsys/.qsys_edit/
+qsys/board.info
+
 # Compiled test binaries
 splash_test
+
+# Compiled HPS binaries / object files
+software/*.o
+software/coremgr
+software/input_daemon
+software/input_test
+software/nes_diag
+software/nes_loader
+software/retrodesd
+software/audio_play
+software/fb_test
+software/osd_test
+software/ds2_test
+software/retro_run
+software/tests/test_osd_input
