@@ -55,6 +55,33 @@ header.
 - **`rtl/platform/debounce.v`** — Altera reference module (MIT-0,
   SPDX-tagged in the file header).
 
+## U-Boot SPL (GPLv2)
+
+`software/u-boot/spl/u-boot-spl-dtb.hex` — second-stage bootloader for
+the Agilex 5 HPS. Baked into the HPS portion of the RBF by `quartus_pfg`
+during build; runs before Linux to bring up DDR, clocks, and hand off
+to the kernel.
+
+This is a verbatim redistribution of the binary shipped on the Terasic
+DE25-Nano resource CD at:
+
+```
+Demonstration/SoC_FPGA/GHRD/software/u-boot/spl/u-boot-spl-dtb.hex
+SHA256: 096f53ea0bb0ba6e7449b2acf012eae734840dbcdd2943b506567bad2f72f823
+```
+
+Distributed under **GPLv2** (see `LICENSES/GPL-2.0.txt`). Corresponding
+source is Intel's `u-boot-socfpga`:
+
+> https://github.com/altera-opensource/u-boot-socfpga
+
+(Agilex 5 board configs under `arch/arm/dts/` and `board/altera/`.)
+
+GPLv2 binaries are distributed alongside this project's GPLv3 sources
+as **aggregate works** — the SPL boots before and is functionally
+separate from the bitstream and userspace. GPLv3 explicitly permits
+this aggregation; the SPL is not "combined" into the GPLv3 work.
+
 ## Intel / Altera generated IP
 
 The following Quartus-generated subsystems are part of the build:
@@ -106,4 +133,6 @@ path. These paths are correct for the target.
 - Vendor-derived RTL: retain upstream license — Terasic reference license
   (`I2C_HDMI_Config.v`), Intel/Altera MIT-0 (`glitchless_clkmux.sv`,
   `debounce.v`).
+- U-Boot SPL: **GPLv2** (`LICENSES/GPL-2.0.txt`) — aggregated alongside,
+  not combined.
 - Intel-generated IP: redistributable per Intel's generated-output terms.
